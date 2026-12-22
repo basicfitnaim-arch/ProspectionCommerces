@@ -49,6 +49,11 @@
     "windows": {
       "allowDowngrades": false,
       "nsis": {
+        "template": "nsis/installateur.nsi",
+        "customLanguageFiles": {
+          "French": "nsis/francais.nsh"
+        },
+        "installerIcon": "icons/icon.ico",
         "installMode": "currentUser",
         "languages": [
           "French"

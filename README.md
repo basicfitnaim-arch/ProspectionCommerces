@@ -144,11 +144,14 @@ Vous n'avez pas besoin de savoir coder. Vous décrivez ce que vous voulez, Claud
 1. **Copiez ce dossier** dans un endroit à vous, par exemple `Documents`. Gardez le zip d'origine.
 2. **Installez Claude Code.** Il faut un abonnement Claude payant ou un compte Console. Au choix :
    - l'[app de bureau Claude](https://code.claude.com/docs/en/desktop-quickstart), sans terminal ;
-   - ou, dans PowerShell : `irm https://claude.ai/install.ps1 | iex`
-3. **Ouvrez ce dossier dans Claude Code**, celui qui contient `CLAUDE.md`. Dans un terminal : clic droit dans le dossier, « Ouvrir dans le Terminal », puis tapez `claude`.
+   - ou, dans PowerShell : `irm https://claude.ai/install.ps1 | iex` ;
+   - ou, dans le Terminal du Mac : `curl -fsSL https://claude.ai/install.sh | bash`
+3. **Ouvrez ce dossier dans Claude Code**, celui qui contient `CLAUDE.md`. Dans un terminal : clic droit dans le dossier, « Ouvrir dans le Terminal », puis tapez `claude`. Sur Mac : ouvrez le Terminal, tapez `cd ` avec une espace, glissez le dossier dans la fenêtre, validez, puis tapez `claude`.
 4. **Envoyez ce premier message :**
 
-> Lis CLAUDE.md. Vérifie que git, Node, Rust et les Build Tools C++ sont installés, et installe ce qui manque avec mon accord. Ensuite, fais `git init` et enregistre la version reçue, pour qu'on puisse toujours y revenir. Enfin, montre-moi l'interface dans le navigateur.
+> Lis CLAUDE.md. Vérifie que git, Node, Rust et les Build Tools C++ (sur Mac : les outils en ligne de commande Xcode) sont installés, et installe ce qui manque avec mon accord. Ensuite, fais `git init` et enregistre la version reçue, pour qu'on puisse toujours y revenir. Enfin, montre-moi l'interface dans le navigateur.
+
+Si vous avez cloné le dépôt depuis GitHub, retirez `git init` de ce message : l'historique est déjà là.
 
 Comptez 10 Go libres. Les Build Tools sont longs à installer, et la première compilation prend plusieurs minutes.
 
@@ -190,7 +193,7 @@ Claude enregistre chaque étape avec git. Vous pouvez demander :
 - « Annule le dernier changement. »
 - « Reviens à la version reçue. »
 
-Git garde le **code**, pas vos commerces. Si un changement a modifié la base, l'ancienne app ne pourra plus l'ouvrir. Demandez donc une copie de `%APPDATA%\org.prospectioncommerces.app` avant d'installer votre version.
+Git garde le **code**, pas vos commerces. Si un changement a modifié la base, l'ancienne app ne pourra plus l'ouvrir. Demandez donc une copie de `%APPDATA%\org.prospectioncommerces.app` (sur Mac, `~/Library/Application Support/org.prospectioncommerces.app`) avant d'installer votre version.
 
 ### Partager votre version
 
@@ -208,7 +211,9 @@ Donnez l'installeur, ou le dossier avec le code. Avant, demandez : « Vérifie q
 
 ## Construire l'app
 
-Il faut Rust, Node 24 ou plus, les Build Tools C++ de Visual Studio et WebView2.
+Il faut Rust et Node 24 ou plus. Sous Windows, ajoutez les Build Tools C++ de Visual Studio et WebView2. Sur Mac, les outils en ligne de commande Xcode.
+
+**Sous Windows**
 
 ```
 cd front
@@ -218,7 +223,21 @@ cd ../crates/app
 node ../../front/node_modules/@tauri-apps/cli/tauri.js build --no-sign
 ```
 
-L'installeur est rangé dans `target/release/bundle/nsis/`. Installation des outils et messages d'erreur : [docs/dev/CONSTRUIRE.md](docs/dev/CONSTRUIRE.md).
+L'installeur est rangé dans `target/release/bundle/nsis/`.
+
+**Sur Mac**
+
+```
+cd front
+npm ci
+npm run build
+cd ../crates/app
+node ../../front/node_modules/@tauri-apps/cli/tauri.js build --bundles app --config '{"bundle":{"createUpdaterArtifacts":false}}'
+```
+
+L'app est rangée dans `target/release/bundle/macos/`.
+
+Installation des outils et messages d'erreur : [docs/dev/CONSTRUIRE.md](docs/dev/CONSTRUIRE.md).
 
 Vérifier le code, depuis la racine, après `npm ci` et `npm run build` dans `front/` :
 

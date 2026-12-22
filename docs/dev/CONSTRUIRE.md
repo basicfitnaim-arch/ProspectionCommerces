@@ -1,6 +1,6 @@
 # Construire, tester et publier l'app
 
-Pour un Claude qui doit compiler l'app sur un PC Windows, ou en faire une version à diffuser. Les chemins partent de la racine du dépôt.
+Pour un Claude qui doit compiler l'app sur un PC Windows ou un Mac, ou en faire une version à diffuser. Les chemins partent de la racine du dépôt. Sur Mac, lis d'abord la partie 9 : les parties 1 à 3 donnent les commandes de Windows.
 
 ## 1. En bref
 
@@ -276,9 +276,41 @@ Une fausse clé dans un test doit porter une marque, comme `FAUX` ou `factice`. 
 - Dans une macro NSIS, un paramètre masque la couleur du même nom, sans tenir compte des majuscules : pas de paramètre `texte` ni `fond`.
 - Pour voir le résultat sans tout recompiler : `tauri.js bundle --bundles nsis --no-sign`, une fois l'exe construit.
 
-### La version Mac
+### Travailler sur un Mac
 
-- Se construit seulement sur un Mac, donc sur les machines de GitHub : `build --target universal-apple-darwin --bundles app`. Une seule app pour Apple et Intel.
+Il faut macOS 14.2 ou plus. Demande l'accord de l'utilisateur avant d'installer, puis, dans le Terminal :
+
+| Outil | Commande ou source |
+|---|---|
+| Compilateur C, éditeur de liens et git | `xcode-select --install`. Une fenêtre s'ouvre. Xcode complet n'est pas nécessaire |
+| Rust | `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \| sh`, puis un nouveau terminal |
+| Node 24 ou plus | L'installeur de https://nodejs.org |
+
+L'interface seule et les contrôles (parties 3 et 6) ont les mêmes commandes que sous Windows. La vraie app, avec un dossier d'essai :
+
+```bash
+cd front && npm ci && npm run build && cd ..
+cargo build -p prospection-app
+PROSPECTION_DONNEES="$TMPDIR/prospection-essai" ./target/debug/ProspectionCommerces
+```
+
+Une app à installer, sans la clé de l'auteur, pour le processeur de ce Mac :
+
+```bash
+cd crates/app
+node ../../front/node_modules/@tauri-apps/cli/tauri.js build --bundles app --config '{"bundle":{"createUpdaterArtifacts":false}}'
+```
+
+- Elle est dans `target/release/bundle/macos/ProspectionCommerces.app`. Ferme l'app installée, puis glisse la nouvelle dans Applications.
+- Pas de `--no-sign` ici : la signature sur place (`signingIdentity: "-"`) reste active, et la ligne `createUpdaterArtifacts` évite de demander la clé des mises à jour.
+- Les données sont dans `~/Library/Application Support/org.prospectioncommerces.app`, les clés dans le Trousseau. macOS peut demander l'accès au Trousseau à chaque nouvelle compilation.
+- Construite ainsi, l'app n'a pas d'adresse de mise à jour : elle n'en cherche pas (partie 5).
+- Les scripts de `tests/app/` et `outils/verifier-paquet.ps1` sont écrits pour Windows. Pour `captures.mjs`, la variable `EDGE` donne le chemin d'un autre navigateur, comme Chrome : pas encore essayé sur Mac.
+- Ces commandes n'ont pas encore été suivies sur le Mac d'un particulier. Les tests, eux, passent sur ceux de GitHub à chaque envoi.
+
+### La version Mac publiée
+
+- Se construit seulement sur un Mac. Pour la publier, ce sont les machines de GitHub : `build --target universal-apple-darwin --bundles app`. Une seule app pour Apple et Intel.
 - **Pas de compte développeur Apple.** `signingIdentity: "-"` signe sur place, ce que les Mac Apple exigent. macOS bloque quand même une telle app si elle vient du navigateur. L'installation passe donc par `curl`, qui ne met pas en quarantaine. Le script est fabriqué par le serveur d'apps.pansiot.com, pas dans ce dépôt.
 - Avec un compte, mets l'identité dans `signingIdentity`, ajoute les secrets `APPLE_*` à la tâche `macos`, et `dmg` à `--bundles`.
 - La signature change à chaque version : macOS peut redemander l'accès au trousseau après une mise à jour.

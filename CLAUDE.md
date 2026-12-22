@@ -83,7 +83,14 @@ $env:PROSPECTION_DONNEES = "$env:TEMP\prospection-essai"
 .\target\debug\ProspectionCommerces.exe
 ```
 
-Cette version lit les **vraies clés** du trousseau Windows. Laisse le mode test des emails actif.
+Sur Mac :
+
+```bash
+cargo build -p prospection-app
+PROSPECTION_DONNEES="$TMPDIR/prospection-essai" ./target/debug/ProspectionCommerces
+```
+
+Cette version lit les **vraies clés** du trousseau du système. Laisse le mode test des emails actif.
 
 Un installeur, dans `target/release/bundle/nsis/` :
 
@@ -91,6 +98,8 @@ Un installeur, dans `target/release/bundle/nsis/` :
 cd crates/app
 node ../../front/node_modules/@tauri-apps/cli/tauri.js build --no-sign
 ```
+
+L'app Mac se construit seulement sur un Mac : `docs/dev/CONSTRUIRE.md`, partie 9.
 
 ## Règles à ne jamais casser
 

@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.icns binary
+*.woff2 binary
+tests/fixtures/** -text
+tests/fixtures/signature/services.json -text
+tests/fixtures/signature/*.sig -text
+tests/fixtures/signature/*.pub -text
+# Notes de l'auteur et reste de l'ancienne app : absents du zip donné aux autres
+docs/SUIVI.md export-ignore
+docs/RESTE-A-FAIRE.md export-ignore
+.env.example export-ignore

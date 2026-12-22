@@ -1,0 +1,215 @@
+/* ==========================================================================
+   Prospection : jetons de design (direction C, « verre liquide »)
+   --------------------------------------------------------------------------
+   Thème clair sur :root. Thème sombre avec <html data-theme="dark">.
+   L'application pose data-theme au démarrage selon prefers-color-scheme,
+   puis selon le choix de l'utilisateur dans Réglages.
+   Toutes les valeurs de ce fichier viennent des plans C du canevas.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Typographie ------------------------------------------------------ */
+  /* Inter (licence OFL), embarquée en variable avec l'axe opsz (14 à 32).   */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --text-large-title: 30px;   --lh-large-title: 33px;   --tracking-large-title: -0.026em;
+  --text-title-2: 24px;       --lh-title-2: 28px;       --tracking-title-2: -0.022em;
+  --text-title-3: 17px;       --lh-title-3: 22px;       --tracking-title-3: -0.012em;
+  --text-headline: 15px;      --lh-headline: 20px;      --tracking-headline: -0.006em;
+  --text-nav: 13.5px;         --lh-nav: 18px;
+  --text-body: 13px;          --lh-body: 18px;
+  --text-caption: 12px;       --lh-caption: 16px;
+  --text-mini: 11px;          --lh-mini: 14px;          --tracking-mini: 0.01em;
+  --text-score: 17px;         /* chiffre dans l'anneau de score */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---- Espacements (grille de 4 px, demi-pas de 2 px) ------------------ */
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-4-5: 18px;
+  --space-5: 20px;
+  --space-5-5: 22px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ---- Gabarit ---------------------------------------------------------- */
+  --window-min-width: 1100px;
+  --window-min-height: 700px;
+  --window-inset: 10px;            /* marge entre le bord de la fenêtre et une surface flottante */
+  --sidebar-width: 220px;
+  --content-left: 240px;           /* window-inset + sidebar-width + window-inset */
+  --content-pad-x: 28px;           /* marge gauche du titre et des contenus */
+  --fiche-width: 396px;
+  --fiche-lane: 426px;             /* espace réservé à droite quand la fiche est ouverte */
+  --row-height: 36px;
+  --header-row-height: 32px;
+  --page-max-width: 880px;         /* formulaires et réglages */
+
+  --control-xs: 22px;              /* croix d'annulation, petit rond */
+  --control-sm: 26px;              /* bouton dans une ligne, segment du potentiel */
+  --control-md: 32px;              /* bouton dans une capsule */
+  --control-lg: 40px;              /* capsule de verre de l'en-tête */
+  --control-xl: 42px;              /* champ de recherche, bouton Filtres */
+  --tile-height: 64px;
+
+  /* ---- Rayons (concentriques : rayon intérieur = rayon extérieur - marge) */
+  --radius-sheet: 28px;
+  --radius-fiche: 26px;
+  --radius-sidebar: 22px;
+  --radius-field-xl: 21px;
+  --radius-capsule: 20px;
+  --radius-group: 16px;
+  --radius-tile: 16px;
+  --radius-control: 16px;
+  --radius-popover: 16px;
+  --radius-task: 14px;
+  --radius-chip: 14px;
+  --radius-row: 12px;
+  --radius-nav: 12px;
+  --radius-input: 10px;
+  --radius-badge: 9px;
+  --radius-check: 5px;
+  --radius-full: 999px;
+
+  /* ---- Couleurs : surfaces et texte ------------------------------------ */
+  --base: #f4f5f7;                         /* fond de fenêtre, sous tout le reste */
+  --surface-opaque: #ffffff;               /* impression, rendu sans transparence */
+  --text: #1d1d1f;                         /* 16,1:1 sur --base */
+  --text-2: #5f5f64;                       /* 5,9:1 sur --base, texte secondaire */
+  --ink: #1d1d1f;                          /* accent unique : graphite */
+  --on-ink: #ffffff;
+  --sep: rgba(60, 60, 67, 0.12);           /* filets entre lignes */
+  --sep-2: rgba(60, 60, 67, 0.22);         /* pistes, bordures de contrôles */
+  --hover: rgba(0, 0, 0, 0.035);
+  --chip: rgba(0, 0, 0, 0.06);             /* fond des jetons, pistes de segments */
+  --scrim: rgba(20, 22, 28, 0.18);         /* voile derrière une feuille modale */
+  --focus-ring: var(--ink);
+
+  /* ---- Couleurs d'état : réservées à l'état du site ---------------------- */
+  --state-broken: #d1222b;                 /* Cassé, 5,3:1 sur blanc */
+  --state-weak: #b45309;                   /* Faible, 5,0:1 sur blanc */
+  --state-ok: #1f7a3a;                     /* Correct, 5,4:1 sur blanc */
+  --state-none: #5f5f64;                   /* Site non trouvé : cercle vide, texte secondaire */
+  --danger: var(--state-broken);           /* actions destructrices et erreurs */
+
+  /* ---- Verre ------------------------------------------------------------ */
+  --glass-bg: rgba(255, 255, 255, 0.56);           /* barre latérale, capsules, champ */
+  --glass-bg-strong: rgba(255, 255, 255, 0.72);    /* fiche, feuilles, popovers */
+  --glass-bg-inner: rgba(255, 255, 255, 0.66);     /* groupes, tuiles et lentilles posés sur du verre */
+  --glass-blur: 22px;
+  --glass-saturate: 1.9;
+  --glass-rim: rgba(255, 255, 255, 0.9);           /* reflet du bord haut (inset 0 1px 0) */
+  --glass-edge: rgba(0, 0, 0, 0.07);               /* contour fin (inset 0 0 0 1px) */
+  --veil-bg: rgba(244, 245, 247, 0.8);             /* bandeau sous lequel le contenu défile */
+  --veil-blur: 18px;
+  --veil-saturate: 1.6;
+  --glass-opaque: #fbfbfc;                         /* rendu opaque (moins de transparence) */
+  --glass-opaque-inner: #ffffff;
+  --lens: rgba(28, 28, 32, 0.06);                  /* sélection d'une ligne (sous le verre) */
+
+  /* ---- Halos d'ambiance ------------------------------------------------- */
+  --glow-size: 560px;
+  --glow-blur: 90px;
+  --glow-alpha: 0.22;
+  --glow-cool: #8496bb;                    /* halo neutre en bas à gauche */
+  /* le halo de la fiche prend la couleur d'état du commerce sélectionné */
+
+  /* ---- Ombres ----------------------------------------------------------- */
+  --shadow-glass: 0 12px 40px -12px rgba(30, 35, 50, 0.24), 0 2px 6px -2px rgba(30, 35, 50, 0.08);
+  --shadow-lens: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-ink: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 18px -8px rgba(0, 0, 0, 0.45);
+  --shadow-sheet: 0 30px 80px -20px rgba(20, 25, 40, 0.35), 0 4px 12px -4px rgba(20, 25, 40, 0.12);
+
+  /* ---- Rayure du mode test (bord en « ruban de chantier », sans couleur) */
+  --tape: repeating-linear-gradient(135deg, var(--sep-2) 0 6px, transparent 6px 12px);
+
+  /* ---- Mouvement : courbes -------------------------------------------- */
+  /* Ressort « vif » : amortissement 0,78, réponse 0,42 s, dépassement 2 %.
+     Pour ce qui suit le geste : lentille de sélection, pastille d'un segment,
+     anneau de score, ouverture et fermeture de la fiche, feuilles.           */
+  --ease-spring: linear(0, 0.061, 0.198, 0.362, 0.523, 0.663, 0.778, 0.865, 0.927, 0.97, 0.996, 1.011, 1.018, 1.02, 1.019, 1.016, 1.013, 1.009, 1.007, 1.004, 1.003, 1.001, 1);
+  --dur-spring: 620ms;
+  /* Ressort « posé » : amortissement 0,95, réponse 0,38 s, sans dépassement.
+     Pour les entrées de contenu, le relâchement d'un appui, les largeurs.     */
+  --ease-settle: linear(0, 0.097, 0.283, 0.472, 0.631, 0.752, 0.838, 0.898, 0.937, 0.962, 0.978, 0.987, 0.993, 0.996, 0.998, 0.999, 1);
+  --dur-settle: 500ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);      /* fondus, couleurs */
+  --ease-in-out: cubic-bezier(0.45, 0, 0.2, 1);    /* reflet de la barre de progression */
+
+  /* ---- Mouvement : durées ---------------------------------------------- */
+  --dur-press: 80ms;          /* enfoncement d'un bouton (échelle 0,96) */
+  --dur-release: 350ms;       /* retour à 1 avec --ease-settle */
+  --dur-hover: 200ms;         /* fond au survol */
+  --dur-state: 300ms;         /* couleur ou fond d'un bouton qui change d'état */
+  --dur-row-in: 450ms;        /* entrée d'une ligne de tableau */
+  --stagger-row: 22ms;        /* décalage entre deux lignes */
+  --stagger-row-max: 14;      /* au-delà de 14 lignes, le décalage n'augmente plus */
+  --dur-block-in: 550ms;      /* entrée d'un bloc de la fiche */
+  --stagger-block: 45ms;      /* décalage entre deux blocs */
+  --dur-ring: 900ms;          /* anneau et chiffre du score */
+  --dur-glow: 800ms;          /* changement de couleur du halo */
+  --dur-fade: 200ms;
+  --dur-toast: 400ms;
+  --dur-sheen: 2400ms;        /* reflet qui parcourt la barre de progression */
+  --dur-shimmer: 1600ms;      /* squelettes de chargement */
+
+  /* ---- Mouvement : distances ------------------------------------------- */
+  --press-scale: 0.96;
+  --rise-row: 6px;            /* les lignes montent de 6 px en entrant */
+  --rise-block: 10px;         /* les blocs de la fiche montent de 10 px */
+  --blur-block: 6px;          /* et passent d'un flou de 6 px à net */
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --base: #0e0f11;
+  --surface-opaque: #1a1b1f;
+  --text: #f5f5f7;
+  --text-2: #a3a3a8;                       /* 7,6:1 sur --base */
+  --ink: #f5f5f7;
+  --on-ink: #111113;
+  --sep: rgba(255, 255, 255, 0.09);
+  --sep-2: rgba(255, 255, 255, 0.2);
+  --hover: rgba(255, 255, 255, 0.04);
+  --chip: rgba(255, 255, 255, 0.1);
+  --scrim: rgba(0, 0, 0, 0.5);
+
+  --state-broken: #ff6b66;
+  --state-weak: #f2a33a;
+  --state-ok: #3ccb6a;
+  --state-none: #a3a3a8;
+
+  --glass-bg: rgba(40, 41, 46, 0.5);
+  --glass-bg-strong: rgba(34, 35, 40, 0.7);
+  --glass-bg-inner: rgba(255, 255, 255, 0.07);
+  --glass-rim: rgba(255, 255, 255, 0.17);
+  --glass-edge: rgba(255, 255, 255, 0.06);
+  --veil-bg: rgba(14, 15, 17, 0.8);
+  --glass-opaque: #1f2024;
+  --glass-opaque-inner: #2a2b30;
+  --lens: rgba(255, 255, 255, 0.085);
+
+  --glow-alpha: 0.32;
+  --glow-cool: #3a4a6e;
+
+  --shadow-glass: 0 16px 48px -12px rgba(0, 0, 0, 0.7), 0 2px 8px -2px rgba(0, 0, 0, 0.5);
+  --shadow-lens: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-ink: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 18px -8px rgba(0, 0, 0, 0.6);
+  --shadow-sheet: 0 30px 80px -20px rgba(0, 0, 0, 0.8), 0 4px 12px -4px rgba(0, 0, 0, 0.5);
+}

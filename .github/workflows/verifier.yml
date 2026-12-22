@@ -1,0 +1,46 @@
+# À chaque envoi de code : style, tests et recherche de secrets.
+name: Vérifier
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --component clippy --component rustfmt
+      # Le front est inscrit dans l'exe : il est construit avant tout ce qui compile l'app.
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: front
+      - run: npm run check
+        working-directory: front
+      - run: npm run build
+        working-directory: front
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: verifier-${{ hashFiles('Cargo.lock') }}
+      - run: cargo fmt --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
+      # Sans le secret IDENTIFIANTS_EQUIPE, le contrôle ne sait pas quoi chercher : il est sauté, et le dit.
+      - shell: bash
+        run: |
+          if [ -z "$IDENTIFIANTS_EQUIPE" ]; then
+            echo "::notice::Contrôle des secrets sauté : le secret IDENTIFIANTS_EQUIPE n'existe pas."
+          else
+            cargo run --quiet --package prospection-controle -- depot
+          fi
+        env:
+          IDENTIFIANTS_EQUIPE: ${{ secrets.IDENTIFIANTS_EQUIPE }}

@@ -1,0 +1,31 @@
+[package]
+name = "prospection-app"
+description = "Fenêtre de l'app de prospection."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "ProspectionCommerces"
+path = "src/main.rs"
+
+[dependencies]
+prospection-core = { path = "../core" }
+serde.workspace = true
+serde_json.workspace = true
+tauri.workspace = true
+tauri-plugin-dialog.workspace = true
+tauri-plugin-opener.workspace = true
+tauri-plugin-single-instance.workspace = true
+tauri-plugin-updater.workspace = true
+tokio.workspace = true
+url.workspace = true
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[features]
+# Services simulés et trousseau en mémoire, pour les captures et les mesures. Jamais dans une version publiée.
+essais = ["prospection-core/essais"]

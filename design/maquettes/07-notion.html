@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notion, Prospection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../commun.css">
+<style>
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .stats div { padding: 12px 14px; border-radius: var(--radius-tile); }
+  .stats strong { display: block; font-size: 24px; line-height: 28px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stats span { font-size: var(--text-caption); color: var(--text-2); }
+  .choice { display: flex; flex-direction: column; gap: 8px; }
+  .choice label { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--radius-group); cursor: default; transition: box-shadow var(--dur-state) var(--ease-out), background-color var(--dur-state) var(--ease-out); }
+  .choice input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin: 1px 0 0; flex: none; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--sep-2); background: var(--glass-bg-inner); display: grid; place-items: center; }
+  .choice input::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--on-ink); transform: scale(0); transition: transform var(--dur-release) var(--ease-spring); }
+  .choice input:checked { background: var(--ink); box-shadow: none; }
+  .choice input:checked::after { transform: scale(1); }
+  .choice label:has(input:checked) { box-shadow: inset 0 0 0 1.5px var(--ink), inset 0 1px 0 var(--glass-rim); }
+  .choice strong { display: block; font-weight: 600; }
+</style>
+<script src="../commun.js"></script>
+<script src="../donnees.js"></script>
+</head>
+<body data-etats="normal vide chargement erreur cle long">
+<div class="glow glow-cool" aria-hidden="true"></div>
+<nav id="sidebar" data-current="notion" data-task="aucune"></nav>
+
+<main class="page">
+  <header class="page-header veil">
+    <div class="page-heading">
+      <h1 class="page-title">Notion</h1>
+      <p class="page-subtitle">Envoyer les commerces, leurs statuts et leurs notes vers la base partagée de l’équipe.</p>
+    </div>
+  </header>
+
+  <div class="page-body narrow">
+    <!-- Pas de connexion -->
+    <div class="empty" data-show="cle">
+      <div class="empty-icon lens"><i data-icon="link" class="ic-xl"></i></div>
+      <p class="empty-title">Notion n’est pas connecté</p>
+      <p class="empty-text">La synchronisation est facultative. Elle demande un jeton d’intégration Notion et le lien de la base à remplir.</p>
+      <a class="btn btn-primary btn-lg" href="08-reglages.html?etat=cle#notion"><i data-icon="link"></i>Connecter Notion</a>
+    </div>
+
+    <div data-show="normal vide chargement erreur long">
+      <section class="section" aria-labelledby="t-base">
+        <h2 class="group-title" id="t-base">Base</h2>
+        <div class="group lens">
+          <div class="row"><span class="row-label">Base Notion</span><span class="row-value" id="baseName">Prospection Atelier Verso</span><a class="btn btn-sm" href="#" aria-label="Ouvrir la base dans Notion"><i data-icon="external" class="ic-md"></i></a></div>
+          <div class="row"><span class="row-label">Colonnes reconnues<small>Statut, Personne, Relance, Note, Potentiel, Score, Téléphone, Site</small></span><span class="row-value num">8 sur 8</span></div>
+          <div class="row"><span class="row-label">Dernière synchronisation</span><span class="row-value" id="lastSync">Aujourd’hui, 09:12</span></div>
+        </div>
+        <p class="group-note">Si des colonnes ont été renommées dans Notion : <a href="08-reglages.html#notion">Réglages, mettre à jour les colonnes</a>.</p>
+      </section>
+
+      <section class="section" aria-labelledby="t-what">
+        <h2 class="group-title" id="t-what">Que synchroniser ?</h2>
+        <div class="choice">
+          <label class="lens"><input type="radio" name="what" checked><span><strong>Tous les commerces</strong><span class="muted num">1&#8239;284 commerces du centre-ville</span></span></label>
+          <label class="lens"><input type="radio" name="what"><span><strong>Seulement les résultats filtrés</strong><span class="muted num" id="filteredText">296 commerces : fort potentiel, centre-ville</span></span></label>
+        </div>
+        <div style="margin-top: 16px" data-show="normal vide erreur long"><button class="btn btn-primary btn-lg" id="syncBtn"><i data-icon="refresh"></i>Synchroniser</button></div>
+        <div class="group lens" data-show="chargement" style="padding: 16px; margin-top: 16px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><strong>Synchronisation en cours</strong><button class="btn btn-sm btn-danger" id="cancelSync">Annuler</button></div>
+          <div class="progress progress-lg" role="progressbar" aria-label="Synchronisation" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100" style="margin-top: 12px"><div class="progress-fill" style="width: 32%"></div></div>
+          <div class="hint num" style="display: flex; justify-content: space-between; margin-top: 8px"><span>412 sur 1&#8239;284 commerces</span><span>environ 2 min</span></div>
+        </div>
+        <div class="banner banner-error lens" data-show="erreur" role="alert" style="margin-top: 16px">
+          <i data-icon="wifiOff"></i>
+          <div class="banner-text"><strong>Notion ne répond pas.</strong> La synchronisation s’est arrêtée à 412 commerces sur 1&#8239;284. Les suivants seront envoyés à la reprise.</div>
+          <button class="btn btn-sm btn-lens" id="retry">Reprendre</button>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="t-bilan">
+        <h2 class="group-title" id="t-bilan">Bilan de la dernière synchronisation</h2>
+        <p class="group lens muted" data-show="vide" style="padding: 16px">Aucune synchronisation pour l’instant. Le bilan s’affichera ici : fiches créées, mises à jour, inchangées et erreurs.</p>
+        <div data-show="normal chargement erreur long">
+          <div class="stats">
+            <div class="lens"><strong>12</strong><span>fiches créées</span></div>
+            <div class="lens"><strong>230</strong><span>mises à jour</span></div>
+            <div class="lens"><strong>1&#8239;039</strong><span>inchangées</span></div>
+            <div class="lens"><strong>3</strong><span>erreurs</span></div>
+          </div>
+          <div class="group lens" id="errors"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const $ = function (id) { return document.getElementById(id); };
+  function errors(long) {
+    const e = [
+      ["Hôtel du Cours", "La colonne « Relance » n’existe plus dans la base."],
+      [long ? "Institut de beauté et d’esthétique Les Jardins de Marie-Clémence" : "Le Petit Fauriel", long ? "La note dépasse 2 000 caractères, la limite d’un champ texte de Notion. Elle a été coupée : la fin reste dans l’app." : "La personne « Inès M. » n’a pas accès à la base."],
+      ["Garage Delorme Auto", "Notion a refusé la mise à jour (limite de requêtes). Elle sera retentée à la prochaine synchronisation."]
+    ];
+    $("errors").innerHTML = e.map(function (x) {
+      return '<div class="row" style="align-items:flex-start"><i class="ic" data-icon="alert" style="color:var(--danger);margin-top:2px"></i><span class="row-label"><strong style="font-weight:500">' + x[0] + "</strong><small>" + x[1] + "</small></span></div>";
+    }).join("");
+    window.App.hydrateIcons($("errors"));
+  }
+  document.addEventListener("etat", function (e) {
+    errors(e.detail === "long");
+    $("baseName").textContent = e.detail === "long" ? "Prospection Atelier Verso, Saint-Étienne et Lyon, saison 2026-2027" : "Prospection Atelier Verso";
+    $("lastSync").textContent = e.detail === "vide" ? "Jamais" : "Aujourd’hui, 09:12";
+    window.App.setTask(e.detail === "chargement" ? window.App.TASKS.synchro : null);
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    $("syncBtn").addEventListener("click", function () { window.App.setEtat("chargement"); });
+    $("cancelSync").addEventListener("click", function () { window.App.setEtat("normal"); window.toast({ text: "Synchronisation annulée après 412 commerces. Ils sont à jour dans Notion." }); });
+    $("retry").addEventListener("click", function () { window.App.setEtat("chargement"); });
+  });
+})();
+</script>
+</body>
+</html>

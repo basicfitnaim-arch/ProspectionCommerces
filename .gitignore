@@ -1,0 +1,36 @@
+# Secrets et réglages propres à un poste
+.env
+.env.*
+!.env.example
+config.json
+*.key
+*.pem
+
+# Données
+data/
+tests/data/
+*.sqlite3
+*.sqlite3-*
+*.log
+
+# Ancienne version compilée (reste sur le disque, l'équipe s'en sert)
+_internal/
+*.exe
+*.zip
+LISEZ-MOI.txt
+legacy/
+
+# Documents qui nomment l'équipe (EXIGENCES.md, DIST-7)
+docs/public/INVENTAIRE.md
+docs/ENCHAINEMENT.md
+identifiants-equipe.txt
+
+# Produits de compilation
+target/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.pyc
+crates/app/gen/
+docs/design/captures/

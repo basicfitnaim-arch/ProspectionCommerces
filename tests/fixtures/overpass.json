@@ -1,0 +1,3013 @@
+{
+  "zones": {
+    "aire": {
+      "kind": "area",
+      "area_id": 3600117761
+    },
+    "rayon": {
+      "kind": "around",
+      "lat": 45.4401,
+      "lon": 4.38725,
+      "radius_m": 500
+    }
+  },
+  "categories": {
+    "boutiques": {
+      "libelle": "Boutiques",
+      "icone": "🛍️",
+      "filtres": [
+        "[\"shop\"][\"shop\"!~\"^(vacant|hairdresser|beauty|cosmetics|massage|tattoo|optician|hearing_aids|medical_supply|car|car_repair|car_parts|motorcycle|tyres)$\"]"
+      ],
+      "requetes": {
+        "complete_aire": "[out:json][timeout:180];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"][\"shop\"!~\"^(vacant|hairdresser|beauty|cosmetics|massage|tattoo|optician|hearing_aids|medical_supply|car|car_repair|car_parts|motorcycle|tyres)$\"][\"name\"](area.a);\n);\nout center tags;",
+        "complete_rayon": "[out:json][timeout:180];\n(\n  nwr[\"shop\"][\"shop\"!~\"^(vacant|hairdresser|beauty|cosmetics|massage|tattoo|optician|hearing_aids|medical_supply|car|car_repair|car_parts|motorcycle|tyres)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;",
+        "comptage_aire": "[out:json][timeout:90];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"][\"shop\"!~\"^(vacant|hairdresser|beauty|cosmetics|massage|tattoo|optician|hearing_aids|medical_supply|car|car_repair|car_parts|motorcycle|tyres)$\"][\"name\"](area.a);\n);\nout count;",
+        "comptage_rayon": "[out:json][timeout:90];\n(\n  nwr[\"shop\"][\"shop\"!~\"^(vacant|hairdresser|beauty|cosmetics|massage|tattoo|optician|hearing_aids|medical_supply|car|car_repair|car_parts|motorcycle|tyres)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout count;",
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"][\"shop\"!~\"^(vacant|hairdresser|beauty|cosmetics|massage|tattoo|optician|hearing_aids|medical_supply|car|car_repair|car_parts|motorcycle|tyres)$\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"][\"shop\"!~\"^(vacant|hairdresser|beauty|cosmetics|massage|tattoo|optician|hearing_aids|medical_supply|car|car_repair|car_parts|motorcycle|tyres)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "restaurants": {
+      "libelle": "Restaurants, cafés, bars",
+      "icone": "🍽️",
+      "filtres": [
+        "[\"amenity\"~\"^(restaurant|cafe|fast_food|bar|pub|ice_cream|biergarten|food_court)$\"]"
+      ],
+      "requetes": {
+        "complete_aire": "[out:json][timeout:180];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"~\"^(restaurant|cafe|fast_food|bar|pub|ice_cream|biergarten|food_court)$\"][\"name\"](area.a);\n);\nout center tags;",
+        "complete_rayon": "[out:json][timeout:180];\n(\n  nwr[\"amenity\"~\"^(restaurant|cafe|fast_food|bar|pub|ice_cream|biergarten|food_court)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;",
+        "comptage_aire": "[out:json][timeout:90];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"~\"^(restaurant|cafe|fast_food|bar|pub|ice_cream|biergarten|food_court)$\"][\"name\"](area.a);\n);\nout count;",
+        "comptage_rayon": "[out:json][timeout:90];\n(\n  nwr[\"amenity\"~\"^(restaurant|cafe|fast_food|bar|pub|ice_cream|biergarten|food_court)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout count;",
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"~\"^(restaurant|cafe|fast_food|bar|pub|ice_cream|biergarten|food_court)$\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"~\"^(restaurant|cafe|fast_food|bar|pub|ice_cream|biergarten|food_court)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "artisans": {
+      "libelle": "Artisans & auto",
+      "icone": "🔨",
+      "filtres": [
+        "[\"craft\"]",
+        "[\"shop\"~\"^(car|car_repair|car_parts|motorcycle|tyres)$\"]"
+      ],
+      "requetes": {
+        "complete_aire": "[out:json][timeout:180];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"][\"name\"](area.a);\n  nwr[\"shop\"~\"^(car|car_repair|car_parts|motorcycle|tyres)$\"][\"name\"](area.a);\n);\nout center tags;",
+        "complete_rayon": "[out:json][timeout:180];\n(\n  nwr[\"craft\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"shop\"~\"^(car|car_repair|car_parts|motorcycle|tyres)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;",
+        "comptage_aire": "[out:json][timeout:90];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"][\"name\"](area.a);\n  nwr[\"shop\"~\"^(car|car_repair|car_parts|motorcycle|tyres)$\"][\"name\"](area.a);\n);\nout count;",
+        "comptage_rayon": "[out:json][timeout:90];\n(\n  nwr[\"craft\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"shop\"~\"^(car|car_repair|car_parts|motorcycle|tyres)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout count;",
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"][\"name\"](area.a);\n  nwr[\"shop\"~\"^(car|car_repair|car_parts|motorcycle|tyres)$\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"shop\"~\"^(car|car_repair|car_parts|motorcycle|tyres)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "beaute": {
+      "libelle": "Beauté & bien-être",
+      "icone": "💇",
+      "filtres": [
+        "[\"shop\"~\"^(hairdresser|beauty|cosmetics|massage|tattoo)$\"]",
+        "[\"leisure\"~\"^(fitness_centre|sauna)$\"]"
+      ],
+      "requetes": {
+        "complete_aire": "[out:json][timeout:180];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"~\"^(hairdresser|beauty|cosmetics|massage|tattoo)$\"][\"name\"](area.a);\n  nwr[\"leisure\"~\"^(fitness_centre|sauna)$\"][\"name\"](area.a);\n);\nout center tags;",
+        "complete_rayon": "[out:json][timeout:180];\n(\n  nwr[\"shop\"~\"^(hairdresser|beauty|cosmetics|massage|tattoo)$\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"leisure\"~\"^(fitness_centre|sauna)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;",
+        "comptage_aire": "[out:json][timeout:90];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"~\"^(hairdresser|beauty|cosmetics|massage|tattoo)$\"][\"name\"](area.a);\n  nwr[\"leisure\"~\"^(fitness_centre|sauna)$\"][\"name\"](area.a);\n);\nout count;",
+        "comptage_rayon": "[out:json][timeout:90];\n(\n  nwr[\"shop\"~\"^(hairdresser|beauty|cosmetics|massage|tattoo)$\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"leisure\"~\"^(fitness_centre|sauna)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout count;",
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"~\"^(hairdresser|beauty|cosmetics|massage|tattoo)$\"][\"name\"](area.a);\n  nwr[\"leisure\"~\"^(fitness_centre|sauna)$\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"~\"^(hairdresser|beauty|cosmetics|massage|tattoo)$\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"leisure\"~\"^(fitness_centre|sauna)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "sante": {
+      "libelle": "Santé",
+      "icone": "⚕️",
+      "filtres": [
+        "[\"amenity\"~\"^(pharmacy|dentist|doctors|clinic|veterinary)$\"]",
+        "[\"healthcare\"][\"amenity\"!~\"^(hospital)$\"]",
+        "[\"shop\"~\"^(optician|hearing_aids|medical_supply)$\"]"
+      ],
+      "requetes": {
+        "complete_aire": "[out:json][timeout:180];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"~\"^(pharmacy|dentist|doctors|clinic|veterinary)$\"][\"name\"](area.a);\n  nwr[\"healthcare\"][\"amenity\"!~\"^(hospital)$\"][\"name\"](area.a);\n  nwr[\"shop\"~\"^(optician|hearing_aids|medical_supply)$\"][\"name\"](area.a);\n);\nout center tags;",
+        "complete_rayon": "[out:json][timeout:180];\n(\n  nwr[\"amenity\"~\"^(pharmacy|dentist|doctors|clinic|veterinary)$\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"healthcare\"][\"amenity\"!~\"^(hospital)$\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"shop\"~\"^(optician|hearing_aids|medical_supply)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;",
+        "comptage_aire": "[out:json][timeout:90];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"~\"^(pharmacy|dentist|doctors|clinic|veterinary)$\"][\"name\"](area.a);\n  nwr[\"healthcare\"][\"amenity\"!~\"^(hospital)$\"][\"name\"](area.a);\n  nwr[\"shop\"~\"^(optician|hearing_aids|medical_supply)$\"][\"name\"](area.a);\n);\nout count;",
+        "comptage_rayon": "[out:json][timeout:90];\n(\n  nwr[\"amenity\"~\"^(pharmacy|dentist|doctors|clinic|veterinary)$\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"healthcare\"][\"amenity\"!~\"^(hospital)$\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"shop\"~\"^(optician|hearing_aids|medical_supply)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout count;",
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"~\"^(pharmacy|dentist|doctors|clinic|veterinary)$\"][\"name\"](area.a);\n  nwr[\"healthcare\"][\"amenity\"!~\"^(hospital)$\"][\"name\"](area.a);\n  nwr[\"shop\"~\"^(optician|hearing_aids|medical_supply)$\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"~\"^(pharmacy|dentist|doctors|clinic|veterinary)$\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"healthcare\"][\"amenity\"!~\"^(hospital)$\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"shop\"~\"^(optician|hearing_aids|medical_supply)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "services": {
+      "libelle": "Services & bureaux",
+      "icone": "💼",
+      "filtres": [
+        "[\"office\"~\"^(estate_agent|insurance|lawyer|accountant|architect|notary|tax_advisor|financial|travel_agent|employment_agency|it|company|consulting|graphic_design|photographer|coworking)$\"]",
+        "[\"amenity\"~\"^(driving_school|car_wash|car_rental|bicycle_rental|language_school|music_school|dancing_school)$\"]"
+      ],
+      "requetes": {
+        "complete_aire": "[out:json][timeout:180];\narea(3600117761)->.a;\n(\n  nwr[\"office\"~\"^(estate_agent|insurance|lawyer|accountant|architect|notary|tax_advisor|financial|travel_agent|employment_agency|it|company|consulting|graphic_design|photographer|coworking)$\"][\"name\"](area.a);\n  nwr[\"amenity\"~\"^(driving_school|car_wash|car_rental|bicycle_rental|language_school|music_school|dancing_school)$\"][\"name\"](area.a);\n);\nout center tags;",
+        "complete_rayon": "[out:json][timeout:180];\n(\n  nwr[\"office\"~\"^(estate_agent|insurance|lawyer|accountant|architect|notary|tax_advisor|financial|travel_agent|employment_agency|it|company|consulting|graphic_design|photographer|coworking)$\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"amenity\"~\"^(driving_school|car_wash|car_rental|bicycle_rental|language_school|music_school|dancing_school)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;",
+        "comptage_aire": "[out:json][timeout:90];\narea(3600117761)->.a;\n(\n  nwr[\"office\"~\"^(estate_agent|insurance|lawyer|accountant|architect|notary|tax_advisor|financial|travel_agent|employment_agency|it|company|consulting|graphic_design|photographer|coworking)$\"][\"name\"](area.a);\n  nwr[\"amenity\"~\"^(driving_school|car_wash|car_rental|bicycle_rental|language_school|music_school|dancing_school)$\"][\"name\"](area.a);\n);\nout count;",
+        "comptage_rayon": "[out:json][timeout:90];\n(\n  nwr[\"office\"~\"^(estate_agent|insurance|lawyer|accountant|architect|notary|tax_advisor|financial|travel_agent|employment_agency|it|company|consulting|graphic_design|photographer|coworking)$\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"amenity\"~\"^(driving_school|car_wash|car_rental|bicycle_rental|language_school|music_school|dancing_school)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout count;",
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"office\"~\"^(estate_agent|insurance|lawyer|accountant|architect|notary|tax_advisor|financial|travel_agent|employment_agency|it|company|consulting|graphic_design|photographer|coworking)$\"][\"name\"](area.a);\n  nwr[\"amenity\"~\"^(driving_school|car_wash|car_rental|bicycle_rental|language_school|music_school|dancing_school)$\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"office\"~\"^(estate_agent|insurance|lawyer|accountant|architect|notary|tax_advisor|financial|travel_agent|employment_agency|it|company|consulting|graphic_design|photographer|coworking)$\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"amenity\"~\"^(driving_school|car_wash|car_rental|bicycle_rental|language_school|music_school|dancing_school)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "hebergement": {
+      "libelle": "Hôtels & hébergement",
+      "icone": "🛏️",
+      "filtres": [
+        "[\"tourism\"~\"^(hotel|guest_house|hostel|motel|apartment|chalet|camp_site)$\"]"
+      ],
+      "requetes": {
+        "complete_aire": "[out:json][timeout:180];\narea(3600117761)->.a;\n(\n  nwr[\"tourism\"~\"^(hotel|guest_house|hostel|motel|apartment|chalet|camp_site)$\"][\"name\"](area.a);\n);\nout center tags;",
+        "complete_rayon": "[out:json][timeout:180];\n(\n  nwr[\"tourism\"~\"^(hotel|guest_house|hostel|motel|apartment|chalet|camp_site)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;",
+        "comptage_aire": "[out:json][timeout:90];\narea(3600117761)->.a;\n(\n  nwr[\"tourism\"~\"^(hotel|guest_house|hostel|motel|apartment|chalet|camp_site)$\"][\"name\"](area.a);\n);\nout count;",
+        "comptage_rayon": "[out:json][timeout:90];\n(\n  nwr[\"tourism\"~\"^(hotel|guest_house|hostel|motel|apartment|chalet|camp_site)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout count;",
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"tourism\"~\"^(hotel|guest_house|hostel|motel|apartment|chalet|camp_site)$\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"tourism\"~\"^(hotel|guest_house|hostel|motel|apartment|chalet|camp_site)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "loisirs": {
+      "libelle": "Loisirs & culture",
+      "icone": "🎭",
+      "filtres": [
+        "[\"amenity\"~\"^(cinema|theatre|nightclub|arts_centre|events_venue)$\"]",
+        "[\"leisure\"~\"^(sports_centre|dance|escape_game|bowling_alley|amusement_arcade|trampoline_park)$\"]"
+      ],
+      "requetes": {
+        "complete_aire": "[out:json][timeout:180];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"~\"^(cinema|theatre|nightclub|arts_centre|events_venue)$\"][\"name\"](area.a);\n  nwr[\"leisure\"~\"^(sports_centre|dance|escape_game|bowling_alley|amusement_arcade|trampoline_park)$\"][\"name\"](area.a);\n);\nout center tags;",
+        "complete_rayon": "[out:json][timeout:180];\n(\n  nwr[\"amenity\"~\"^(cinema|theatre|nightclub|arts_centre|events_venue)$\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"leisure\"~\"^(sports_centre|dance|escape_game|bowling_alley|amusement_arcade|trampoline_park)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;",
+        "comptage_aire": "[out:json][timeout:90];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"~\"^(cinema|theatre|nightclub|arts_centre|events_venue)$\"][\"name\"](area.a);\n  nwr[\"leisure\"~\"^(sports_centre|dance|escape_game|bowling_alley|amusement_arcade|trampoline_park)$\"][\"name\"](area.a);\n);\nout count;",
+        "comptage_rayon": "[out:json][timeout:90];\n(\n  nwr[\"amenity\"~\"^(cinema|theatre|nightclub|arts_centre|events_venue)$\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"leisure\"~\"^(sports_centre|dance|escape_game|bowling_alley|amusement_arcade|trampoline_park)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout count;",
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"~\"^(cinema|theatre|nightclub|arts_centre|events_venue)$\"][\"name\"](area.a);\n  nwr[\"leisure\"~\"^(sports_centre|dance|escape_game|bowling_alley|amusement_arcade|trampoline_park)$\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"~\"^(cinema|theatre|nightclub|arts_centre|events_venue)$\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"leisure\"~\"^(sports_centre|dance|escape_game|bowling_alley|amusement_arcade|trampoline_park)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    }
+  },
+  "types": {
+    "shop=bakery": {
+      "libelle": "Boulangerie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"bakery\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"bakery\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=pastry": {
+      "libelle": "Pâtisserie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"pastry\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"pastry\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=butcher": {
+      "libelle": "Boucherie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"butcher\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"butcher\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=cheese": {
+      "libelle": "Fromagerie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"cheese\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"cheese\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=greengrocer": {
+      "libelle": "Primeur",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"greengrocer\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"greengrocer\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=deli": {
+      "libelle": "Épicerie fine",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"deli\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"deli\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=convenience": {
+      "libelle": "Épicerie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"convenience\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"convenience\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=supermarket": {
+      "libelle": "Supermarché",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"supermarket\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"supermarket\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=wine": {
+      "libelle": "Caviste",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"wine\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"wine\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=alcohol": {
+      "libelle": "Caviste",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"alcohol\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"alcohol\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=beverages": {
+      "libelle": "Boissons",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"beverages\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"beverages\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=chocolate": {
+      "libelle": "Chocolaterie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"chocolate\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"chocolate\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=confectionery": {
+      "libelle": "Confiserie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"confectionery\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"confectionery\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=coffee": {
+      "libelle": "Torréfacteur / café",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"coffee\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"coffee\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=tea": {
+      "libelle": "Thé",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"tea\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"tea\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=seafood": {
+      "libelle": "Poissonnerie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"seafood\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"seafood\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=organic": {
+      "libelle": "Bio",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"organic\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"organic\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=farm": {
+      "libelle": "Produits de la ferme",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"farm\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"farm\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=clothes": {
+      "libelle": "Vêtements",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"clothes\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"clothes\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=shoes": {
+      "libelle": "Chaussures",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"shoes\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"shoes\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=boutique": {
+      "libelle": "Boutique de mode",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"boutique\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"boutique\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=fashion_accessories": {
+      "libelle": "Accessoires de mode",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"fashion_accessories\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"fashion_accessories\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=bag": {
+      "libelle": "Maroquinerie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"bag\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"bag\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=jewelry": {
+      "libelle": "Bijouterie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"jewelry\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"jewelry\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=watches": {
+      "libelle": "Horlogerie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"watches\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"watches\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=florist": {
+      "libelle": "Fleuriste",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"florist\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"florist\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=gift": {
+      "libelle": "Cadeaux",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"gift\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"gift\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=books": {
+      "libelle": "Librairie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"books\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"books\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=stationery": {
+      "libelle": "Papeterie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"stationery\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"stationery\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=newsagent": {
+      "libelle": "Presse",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"newsagent\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"newsagent\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=tobacco": {
+      "libelle": "Tabac",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"tobacco\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"tobacco\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=e-cigarette": {
+      "libelle": "Cigarette électronique",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"e-cigarette\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"e-cigarette\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=furniture": {
+      "libelle": "Meubles",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"furniture\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"furniture\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=interior_decoration": {
+      "libelle": "Décoration",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"interior_decoration\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"interior_decoration\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=houseware": {
+      "libelle": "Arts de la table",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"houseware\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"houseware\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=hardware": {
+      "libelle": "Quincaillerie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"hardware\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"hardware\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=doityourself": {
+      "libelle": "Bricolage",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"doityourself\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"doityourself\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=garden_centre": {
+      "libelle": "Jardinerie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"garden_centre\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"garden_centre\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=electronics": {
+      "libelle": "Électronique",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"electronics\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"electronics\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=mobile_phone": {
+      "libelle": "Téléphonie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"mobile_phone\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"mobile_phone\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=computer": {
+      "libelle": "Informatique",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"computer\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"computer\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=sports": {
+      "libelle": "Sport",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"sports\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"sports\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=bicycle": {
+      "libelle": "Vélos",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"bicycle\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"bicycle\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=outdoor": {
+      "libelle": "Plein air",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"outdoor\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"outdoor\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=toys": {
+      "libelle": "Jouets",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"toys\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"toys\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=games": {
+      "libelle": "Jeux",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"games\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"games\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=music": {
+      "libelle": "Musique",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"music\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"music\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=musical_instrument": {
+      "libelle": "Instruments de musique",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"musical_instrument\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"musical_instrument\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=art": {
+      "libelle": "Galerie / art",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"art\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"art\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=craft": {
+      "libelle": "Loisirs créatifs",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"craft\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"craft\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=frame": {
+      "libelle": "Encadrement",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"frame\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"frame\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=photo": {
+      "libelle": "Photo",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"photo\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"photo\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=pet": {
+      "libelle": "Animalerie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"pet\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"pet\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=second_hand": {
+      "libelle": "Dépôt-vente / occasion",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"second_hand\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"second_hand\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=charity": {
+      "libelle": "Boutique solidaire",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"charity\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"charity\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=antiques": {
+      "libelle": "Antiquités",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"antiques\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"antiques\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=variety_store": {
+      "libelle": "Bazar",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"variety_store\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"variety_store\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=dry_cleaning": {
+      "libelle": "Pressing",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"dry_cleaning\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"dry_cleaning\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=laundry": {
+      "libelle": "Laverie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"laundry\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"laundry\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=tailor": {
+      "libelle": "Retouches / couture",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"tailor\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"tailor\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=copyshop": {
+      "libelle": "Reprographie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"copyshop\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"copyshop\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=travel_agency": {
+      "libelle": "Agence de voyages",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"travel_agency\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"travel_agency\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=funeral_directors": {
+      "libelle": "Pompes funèbres",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"funeral_directors\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"funeral_directors\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=locksmith": {
+      "libelle": "Serrurier",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"locksmith\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"locksmith\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=kitchen": {
+      "libelle": "Cuisines",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"kitchen\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"kitchen\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=bed": {
+      "libelle": "Literie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"bed\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"bed\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=lighting": {
+      "libelle": "Luminaires",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"lighting\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"lighting\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=fabric": {
+      "libelle": "Tissus",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"fabric\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"fabric\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=perfumery": {
+      "libelle": "Parfumerie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"perfumery\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"perfumery\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=erotic": {
+      "libelle": "Boutique érotique",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"erotic\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"erotic\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=video_games": {
+      "libelle": "Jeux vidéo",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"video_games\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"video_games\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=ticket": {
+      "libelle": "Billetterie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"ticket\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"ticket\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=lottery": {
+      "libelle": "Loterie",
+      "categorie": "boutiques",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"lottery\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"lottery\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=hairdresser": {
+      "libelle": "Coiffeur",
+      "categorie": "beaute",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"hairdresser\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"hairdresser\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=beauty": {
+      "libelle": "Institut de beauté",
+      "categorie": "beaute",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"beauty\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"beauty\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=cosmetics": {
+      "libelle": "Cosmétiques",
+      "categorie": "beaute",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"cosmetics\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"cosmetics\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=massage": {
+      "libelle": "Massage",
+      "categorie": "beaute",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"massage\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"massage\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=tattoo": {
+      "libelle": "Tatouage",
+      "categorie": "beaute",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"tattoo\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"tattoo\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=optician": {
+      "libelle": "Opticien",
+      "categorie": "sante",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"optician\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"optician\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=hearing_aids": {
+      "libelle": "Audioprothésiste",
+      "categorie": "sante",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"hearing_aids\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"hearing_aids\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=medical_supply": {
+      "libelle": "Matériel médical",
+      "categorie": "sante",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"medical_supply\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"medical_supply\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=car": {
+      "libelle": "Concession auto",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"car\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"car\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=car_repair": {
+      "libelle": "Garage",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"car_repair\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"car_repair\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=car_parts": {
+      "libelle": "Pièces auto",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"car_parts\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"car_parts\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=motorcycle": {
+      "libelle": "Moto",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"motorcycle\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"motorcycle\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "shop=tyres": {
+      "libelle": "Pneus",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"tyres\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"tyres\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=restaurant": {
+      "libelle": "Restaurant",
+      "categorie": "restaurants",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"restaurant\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"restaurant\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=cafe": {
+      "libelle": "Café",
+      "categorie": "restaurants",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"cafe\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"cafe\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=fast_food": {
+      "libelle": "Restauration rapide",
+      "categorie": "restaurants",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"fast_food\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"fast_food\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=bar": {
+      "libelle": "Bar",
+      "categorie": "restaurants",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"bar\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"bar\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=pub": {
+      "libelle": "Pub",
+      "categorie": "restaurants",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"pub\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"pub\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=ice_cream": {
+      "libelle": "Glacier",
+      "categorie": "restaurants",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"ice_cream\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"ice_cream\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=biergarten": {
+      "libelle": "Brasserie",
+      "categorie": "restaurants",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"biergarten\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"biergarten\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=food_court": {
+      "libelle": "Aire de restauration",
+      "categorie": "restaurants",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"food_court\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"food_court\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=pharmacy": {
+      "libelle": "Pharmacie",
+      "categorie": "sante",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"pharmacy\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"pharmacy\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=dentist": {
+      "libelle": "Dentiste",
+      "categorie": "sante",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"dentist\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"dentist\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=doctors": {
+      "libelle": "Cabinet médical",
+      "categorie": "sante",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"doctors\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"doctors\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=clinic": {
+      "libelle": "Clinique",
+      "categorie": "sante",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"clinic\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"clinic\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=veterinary": {
+      "libelle": "Vétérinaire",
+      "categorie": "sante",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"veterinary\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"veterinary\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=driving_school": {
+      "libelle": "Auto-école",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"driving_school\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"driving_school\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=car_wash": {
+      "libelle": "Lavage auto",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"car_wash\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"car_wash\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=car_rental": {
+      "libelle": "Location de voitures",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"car_rental\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"car_rental\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=bicycle_rental": {
+      "libelle": "Location de vélos",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"bicycle_rental\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"bicycle_rental\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=language_school": {
+      "libelle": "École de langues",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"language_school\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"language_school\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=music_school": {
+      "libelle": "École de musique",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"music_school\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"music_school\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=dancing_school": {
+      "libelle": "École de danse",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"dancing_school\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"dancing_school\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=cinema": {
+      "libelle": "Cinéma",
+      "categorie": "loisirs",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"cinema\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"cinema\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=theatre": {
+      "libelle": "Théâtre",
+      "categorie": "loisirs",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"theatre\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"theatre\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=nightclub": {
+      "libelle": "Discothèque",
+      "categorie": "loisirs",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"nightclub\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"nightclub\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=arts_centre": {
+      "libelle": "Centre culturel",
+      "categorie": "loisirs",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"arts_centre\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"arts_centre\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "amenity=events_venue": {
+      "libelle": "Salle de réception",
+      "categorie": "loisirs",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"amenity\"=\"events_venue\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"amenity\"=\"events_venue\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=carpenter": {
+      "libelle": "Menuisier",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"carpenter\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"carpenter\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=electrician": {
+      "libelle": "Électricien",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"electrician\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"electrician\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=plumber": {
+      "libelle": "Plombier",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"plumber\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"plumber\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=painter": {
+      "libelle": "Peintre",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"painter\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"painter\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=builder": {
+      "libelle": "Maçon / bâtiment",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"builder\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"builder\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=roofer": {
+      "libelle": "Couvreur",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"roofer\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"roofer\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=hvac": {
+      "libelle": "Chauffagiste",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"hvac\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"hvac\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=locksmith": {
+      "libelle": "Serrurier",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"locksmith\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"locksmith\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=shoemaker": {
+      "libelle": "Cordonnier",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"shoemaker\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"shoemaker\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=tailor": {
+      "libelle": "Couturier",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"tailor\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"tailor\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=jeweller": {
+      "libelle": "Bijoutier",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"jeweller\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"jeweller\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=watchmaker": {
+      "libelle": "Horloger",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"watchmaker\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"watchmaker\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=photographer": {
+      "libelle": "Photographe",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"photographer\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"photographer\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=gardener": {
+      "libelle": "Paysagiste",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"gardener\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"gardener\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=glaziery": {
+      "libelle": "Vitrier",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"glaziery\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"glaziery\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=key_cutter": {
+      "libelle": "Clés minute",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"key_cutter\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"key_cutter\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=upholsterer": {
+      "libelle": "Tapissier",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"upholsterer\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"upholsterer\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=metal_construction": {
+      "libelle": "Métallier",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"metal_construction\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"metal_construction\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=stonemason": {
+      "libelle": "Tailleur de pierre",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"stonemason\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"stonemason\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=confectionery": {
+      "libelle": "Confiseur",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"confectionery\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"confectionery\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=brewery": {
+      "libelle": "Brasseur",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"brewery\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"brewery\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=winery": {
+      "libelle": "Viticulteur",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"winery\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"winery\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=caterer": {
+      "libelle": "Traiteur",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"caterer\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"caterer\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=printer": {
+      "libelle": "Imprimeur",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"printer\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"printer\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=sign_maker": {
+      "libelle": "Enseignes",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"sign_maker\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"sign_maker\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=tiler": {
+      "libelle": "Carreleur",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"tiler\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"tiler\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=floorer": {
+      "libelle": "Poseur de sols",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"floorer\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"floorer\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=window_construction": {
+      "libelle": "Menuiserie fenêtres",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"window_construction\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"window_construction\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=cabinet_maker": {
+      "libelle": "Ébéniste",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"cabinet_maker\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"cabinet_maker\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=hairdresser": {
+      "libelle": "Coiffeur",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"hairdresser\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"hairdresser\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=dressmaker": {
+      "libelle": "Couturière",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"dressmaker\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"dressmaker\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "craft=pottery": {
+      "libelle": "Potier",
+      "categorie": "artisans",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"craft\"=\"pottery\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"craft\"=\"pottery\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "leisure=fitness_centre": {
+      "libelle": "Salle de sport",
+      "categorie": "beaute",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"leisure\"=\"fitness_centre\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"leisure\"=\"fitness_centre\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "leisure=sauna": {
+      "libelle": "Sauna / spa",
+      "categorie": "beaute",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"leisure\"=\"sauna\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"leisure\"=\"sauna\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "leisure=sports_centre": {
+      "libelle": "Centre sportif",
+      "categorie": "loisirs",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"leisure\"=\"sports_centre\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"leisure\"=\"sports_centre\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "leisure=dance": {
+      "libelle": "Salle de danse",
+      "categorie": "loisirs",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"leisure\"=\"dance\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"leisure\"=\"dance\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "leisure=escape_game": {
+      "libelle": "Escape game",
+      "categorie": "loisirs",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"leisure\"=\"escape_game\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"leisure\"=\"escape_game\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "leisure=bowling_alley": {
+      "libelle": "Bowling",
+      "categorie": "loisirs",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"leisure\"=\"bowling_alley\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"leisure\"=\"bowling_alley\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "leisure=amusement_arcade": {
+      "libelle": "Salle de jeux",
+      "categorie": "loisirs",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"leisure\"=\"amusement_arcade\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"leisure\"=\"amusement_arcade\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "leisure=trampoline_park": {
+      "libelle": "Trampoline park",
+      "categorie": "loisirs",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"leisure\"=\"trampoline_park\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"leisure\"=\"trampoline_park\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "tourism=hotel": {
+      "libelle": "Hôtel",
+      "categorie": "hebergement",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"tourism\"=\"hotel\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"tourism\"=\"hotel\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "tourism=guest_house": {
+      "libelle": "Chambre d'hôtes",
+      "categorie": "hebergement",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"tourism\"=\"guest_house\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"tourism\"=\"guest_house\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "tourism=hostel": {
+      "libelle": "Auberge de jeunesse",
+      "categorie": "hebergement",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"tourism\"=\"hostel\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"tourism\"=\"hostel\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "tourism=motel": {
+      "libelle": "Motel",
+      "categorie": "hebergement",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"tourism\"=\"motel\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"tourism\"=\"motel\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "tourism=apartment": {
+      "libelle": "Location meublée",
+      "categorie": "hebergement",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"tourism\"=\"apartment\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"tourism\"=\"apartment\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "tourism=chalet": {
+      "libelle": "Gîte",
+      "categorie": "hebergement",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"tourism\"=\"chalet\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"tourism\"=\"chalet\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "tourism=camp_site": {
+      "libelle": "Camping",
+      "categorie": "hebergement",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"tourism\"=\"camp_site\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"tourism\"=\"camp_site\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "office=estate_agent": {
+      "libelle": "Agence immobilière",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"office\"=\"estate_agent\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"office\"=\"estate_agent\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "office=insurance": {
+      "libelle": "Assurance",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"office\"=\"insurance\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"office\"=\"insurance\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "office=lawyer": {
+      "libelle": "Avocat",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"office\"=\"lawyer\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"office\"=\"lawyer\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "office=accountant": {
+      "libelle": "Expert-comptable",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"office\"=\"accountant\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"office\"=\"accountant\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "office=architect": {
+      "libelle": "Architecte",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"office\"=\"architect\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"office\"=\"architect\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "office=notary": {
+      "libelle": "Notaire",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"office\"=\"notary\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"office\"=\"notary\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "office=tax_advisor": {
+      "libelle": "Conseil fiscal",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"office\"=\"tax_advisor\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"office\"=\"tax_advisor\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "office=financial": {
+      "libelle": "Conseil financier",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"office\"=\"financial\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"office\"=\"financial\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "office=travel_agent": {
+      "libelle": "Agence de voyages",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"office\"=\"travel_agent\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"office\"=\"travel_agent\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "office=employment_agency": {
+      "libelle": "Agence d'intérim",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"office\"=\"employment_agency\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"office\"=\"employment_agency\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "office=it": {
+      "libelle": "Informatique",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"office\"=\"it\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"office\"=\"it\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "office=company": {
+      "libelle": "Entreprise",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"office\"=\"company\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"office\"=\"company\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "office=consulting": {
+      "libelle": "Conseil",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"office\"=\"consulting\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"office\"=\"consulting\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "office=graphic_design": {
+      "libelle": "Graphiste",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"office\"=\"graphic_design\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"office\"=\"graphic_design\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "office=photographer": {
+      "libelle": "Photographe",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"office\"=\"photographer\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"office\"=\"photographer\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "office=coworking": {
+      "libelle": "Coworking",
+      "categorie": "services",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"office\"=\"coworking\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"office\"=\"coworking\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "healthcare=physiotherapist": {
+      "libelle": "Kinésithérapeute",
+      "categorie": "sante",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"healthcare\"=\"physiotherapist\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"healthcare\"=\"physiotherapist\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "healthcare=psychotherapist": {
+      "libelle": "Psychothérapeute",
+      "categorie": "sante",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"healthcare\"=\"psychotherapist\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"healthcare\"=\"psychotherapist\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "healthcare=podiatrist": {
+      "libelle": "Podologue",
+      "categorie": "sante",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"healthcare\"=\"podiatrist\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"healthcare\"=\"podiatrist\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "healthcare=optometrist": {
+      "libelle": "Optométriste",
+      "categorie": "sante",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"healthcare\"=\"optometrist\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"healthcare\"=\"optometrist\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "healthcare=nurse": {
+      "libelle": "Infirmier",
+      "categorie": "sante",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"healthcare\"=\"nurse\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"healthcare\"=\"nurse\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "healthcare=alternative": {
+      "libelle": "Médecine douce",
+      "categorie": "sante",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"healthcare\"=\"alternative\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"healthcare\"=\"alternative\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "healthcare=laboratory": {
+      "libelle": "Laboratoire",
+      "categorie": "sante",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"healthcare\"=\"laboratory\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"healthcare\"=\"laboratory\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "healthcare=speech_therapist": {
+      "libelle": "Orthophoniste",
+      "categorie": "sante",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"healthcare\"=\"speech_therapist\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"healthcare\"=\"speech_therapist\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "healthcare=dentist": {
+      "libelle": "Dentiste",
+      "categorie": "sante",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"healthcare\"=\"dentist\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"healthcare\"=\"dentist\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "healthcare=doctor": {
+      "libelle": "Médecin",
+      "categorie": "sante",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"healthcare\"=\"doctor\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"healthcare\"=\"doctor\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    "healthcare=pharmacy": {
+      "libelle": "Pharmacie",
+      "categorie": "sante",
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"healthcare\"=\"pharmacy\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"healthcare\"=\"pharmacy\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    }
+  },
+  "selections": [
+    {
+      "cas": "plusieurs catégories",
+      "types": [],
+      "categories": [
+        "boutiques",
+        "restaurants",
+        "sante"
+      ],
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"][\"shop\"!~\"^(vacant|hairdresser|beauty|cosmetics|massage|tattoo|optician|hearing_aids|medical_supply|car|car_repair|car_parts|motorcycle|tyres)$\"][\"name\"](area.a);\n  nwr[\"amenity\"~\"^(restaurant|cafe|fast_food|bar|pub|ice_cream|biergarten|food_court)$\"][\"name\"](area.a);\n  nwr[\"amenity\"~\"^(pharmacy|dentist|doctors|clinic|veterinary)$\"][\"name\"](area.a);\n  nwr[\"healthcare\"][\"amenity\"!~\"^(hospital)$\"][\"name\"](area.a);\n  nwr[\"shop\"~\"^(optician|hearing_aids|medical_supply)$\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"][\"shop\"!~\"^(vacant|hairdresser|beauty|cosmetics|massage|tattoo|optician|hearing_aids|medical_supply|car|car_repair|car_parts|motorcycle|tyres)$\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"amenity\"~\"^(restaurant|cafe|fast_food|bar|pub|ice_cream|biergarten|food_court)$\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"amenity\"~\"^(pharmacy|dentist|doctors|clinic|veterinary)$\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"healthcare\"][\"amenity\"!~\"^(hospital)$\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"shop\"~\"^(optician|hearing_aids|medical_supply)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    {
+      "cas": "plusieurs types",
+      "types": [
+        "shop=bakery",
+        "amenity=cafe",
+        "craft=plumber"
+      ],
+      "categories": [],
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"bakery\"][\"name\"](area.a);\n  nwr[\"amenity\"=\"cafe\"][\"name\"](area.a);\n  nwr[\"craft\"=\"plumber\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"bakery\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"amenity\"=\"cafe\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"craft\"=\"plumber\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    {
+      "cas": "types inconnus ou hostiles ignorés",
+      "types": [
+        "shop=bakery",
+        "shop",
+        "shop=inconnu",
+        "shop=x\"];node(1);out;[\"y"
+      ],
+      "categories": [],
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"bakery\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"bakery\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    },
+    {
+      "cas": "types et catégorie entière",
+      "types": [
+        "shop=bakery"
+      ],
+      "categories": [
+        "restaurants"
+      ],
+      "requetes": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"bakery\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"bakery\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      },
+      "bug": "B42",
+      "attendu_rust": {
+        "assistant_aire": "[out:json][timeout:150];\narea(3600117761)->.a;\n(\n  nwr[\"shop\"=\"bakery\"][\"name\"](area.a);\n  nwr[\"amenity\"~\"^(restaurant|cafe|fast_food|bar|pub|ice_cream|biergarten|food_court)$\"][\"name\"](area.a);\n);\nout center tags;",
+        "assistant_rayon": "[out:json][timeout:30];\n(\n  nwr[\"shop\"=\"bakery\"][\"name\"](around:500,45.440100,4.387250);\n  nwr[\"amenity\"~\"^(restaurant|cafe|fast_food|bar|pub|ice_cream|biergarten|food_court)$\"][\"name\"](around:500,45.440100,4.387250);\n);\nout center tags;"
+      }
+    }
+  ],
+  "classement": [
+    {
+      "tags": {
+        "shop": "bakery"
+      },
+      "resultat": {
+        "category_group": "boutiques",
+        "category": "Boulangerie",
+        "osm_tag": "shop=bakery"
+      }
+    },
+    {
+      "tags": {
+        "shop": "yes"
+      },
+      "resultat": {
+        "category_group": "boutiques",
+        "category": "Boutique (yes)",
+        "osm_tag": "shop=yes"
+      }
+    },
+    {
+      "tags": {
+        "shop": "bakery;pastry"
+      },
+      "resultat": {
+        "category_group": "boutiques",
+        "category": "Boutique (bakery;pastry)",
+        "osm_tag": "shop=bakery;pastry"
+      }
+    },
+    {
+      "tags": {
+        "craft": "basket_maker"
+      },
+      "resultat": {
+        "category_group": "artisans",
+        "category": "Artisan (basket maker)",
+        "osm_tag": "craft=basket_maker"
+      }
+    },
+    {
+      "tags": {
+        "healthcare": "yes",
+        "amenity": "pharmacy"
+      },
+      "resultat": {
+        "category_group": "sante",
+        "category": "Pharmacie",
+        "osm_tag": "amenity=pharmacy"
+      }
+    },
+    {
+      "tags": {
+        "shop": "optician",
+        "healthcare": "optometrist"
+      },
+      "resultat": {
+        "category_group": "sante",
+        "category": "Opticien",
+        "osm_tag": "shop=optician"
+      }
+    },
+    {
+      "tags": {
+        "tourism": "hotel",
+        "amenity": "restaurant"
+      },
+      "resultat": {
+        "category_group": "restaurants",
+        "category": "Restaurant",
+        "osm_tag": "amenity=restaurant"
+      }
+    },
+    {
+      "tags": {
+        "shop": "hairdresser",
+        "craft": "hairdresser"
+      },
+      "resultat": {
+        "category_group": "beaute",
+        "category": "Coiffeur",
+        "osm_tag": "shop=hairdresser"
+      }
+    },
+    {
+      "tags": {
+        "amenity": "car_wash",
+        "shop": "car"
+      },
+      "resultat": {
+        "category_group": "artisans",
+        "category": "Concession auto",
+        "osm_tag": "shop=car"
+      }
+    },
+    {
+      "tags": {},
+      "resultat": {
+        "category_group": "loisirs",
+        "category": "Loisirs",
+        "osm_tag": ""
+      }
+    },
+    {
+      "tags": {
+        "shop": "bakery",
+        "amenity": "cafe"
+      },
+      "resultat": {
+        "category_group": "restaurants",
+        "category": "Boulangerie",
+        "osm_tag": "shop=bakery"
+      },
+      "bug": "B119",
+      "attendu_rust": {
+        "category_group": "boutiques",
+        "category": "Boulangerie",
+        "osm_tag": "shop=bakery"
+      }
+    },
+    {
+      "tags": {
+        "shop": "bakery",
+        "craft": "bakery"
+      },
+      "resultat": {
+        "category_group": "artisans",
+        "category": "Boulangerie",
+        "osm_tag": "shop=bakery"
+      },
+      "bug": "B119",
+      "attendu_rust": {
+        "category_group": "boutiques",
+        "category": "Boulangerie",
+        "osm_tag": "shop=bakery"
+      }
+    },
+    {
+      "tags": {
+        "amenity": "theatre",
+        "tourism": "attraction"
+      },
+      "resultat": {
+        "category_group": "hebergement",
+        "category": "Théâtre",
+        "osm_tag": "amenity=theatre"
+      },
+      "bug": "B119",
+      "attendu_rust": {
+        "category_group": "loisirs",
+        "category": "Théâtre",
+        "osm_tag": "amenity=theatre"
+      }
+    },
+    {
+      "tags": {
+        "amenity": "arts_centre",
+        "tourism": "gallery"
+      },
+      "resultat": {
+        "category_group": "hebergement",
+        "category": "Centre culturel",
+        "osm_tag": "amenity=arts_centre"
+      },
+      "bug": "B119",
+      "attendu_rust": {
+        "category_group": "loisirs",
+        "category": "Centre culturel",
+        "osm_tag": "amenity=arts_centre"
+      }
+    },
+    {
+      "tags": {
+        "amenity": "cinema",
+        "office": "association"
+      },
+      "resultat": {
+        "category_group": "services",
+        "category": "Cinéma",
+        "osm_tag": "amenity=cinema"
+      },
+      "bug": "B119",
+      "attendu_rust": {
+        "category_group": "loisirs",
+        "category": "Cinéma",
+        "osm_tag": "amenity=cinema"
+      }
+    },
+    {
+      "tags": {
+        "leisure": "sports_centre",
+        "healthcare": "physiotherapist"
+      },
+      "resultat": {
+        "category_group": "sante",
+        "category": "Centre sportif",
+        "osm_tag": "leisure=sports_centre"
+      },
+      "bug": "B119",
+      "attendu_rust": {
+        "category_group": "loisirs",
+        "category": "Centre sportif",
+        "osm_tag": "leisure=sports_centre"
+      }
+    }
+  ],
+  "elements": [
+    {
+      "cas": "complet",
+      "element": {
+        "type": "node",
+        "id": 101,
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "tags": {
+          "name": "Commerce",
+          "shop": "bakery",
+          "phone": "+33 4 77 00 00 00",
+          "email": "contact@exemple.test",
+          "website": "https://boulangerie-dupont.example",
+          "opening_hours": "Mo-Fr 07:00-19:00; Sa 07:00-13:00",
+          "addr:housenumber": "12",
+          "addr:street": "Rue Jacquard",
+          "addr:postcode": "42000",
+          "addr:city": "Saint-Étienne"
+        }
+      },
+      "commerce": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "boutiques",
+        "category": "Boulangerie",
+        "osm_tag": "shop=bakery",
+        "address": "12 Rue Jacquard, 42000 Saint-Étienne",
+        "phone": "+33 4 77 00 00 00",
+        "email": "contact@exemple.test",
+        "website": "https://boulangerie-dupont.example",
+        "social": "",
+        "opening_hours": "Mo-Fr 07:00-19:00; Sa 07:00-13:00",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 0,
+        "brand": ""
+      }
+    },
+    {
+      "cas": "sans nom",
+      "element": {
+        "type": "node",
+        "id": 102,
+        "lat": 45.4,
+        "lon": 4.4,
+        "tags": {
+          "shop": "bakery"
+        }
+      },
+      "commerce": null
+    },
+    {
+      "cas": "nom fait d'espaces",
+      "element": {
+        "type": "node",
+        "id": 101,
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "tags": {
+          "name": "   ",
+          "shop": "bakery"
+        }
+      },
+      "commerce": null
+    },
+    {
+      "cas": "sans tags",
+      "element": {
+        "type": "node",
+        "id": 103,
+        "lat": 45.4,
+        "lon": 4.4
+      },
+      "commerce": null
+    },
+    {
+      "cas": "way avec center",
+      "element": {
+        "type": "way",
+        "id": 201,
+        "center": {
+          "lat": 45.41,
+          "lon": 4.41
+        },
+        "tags": {
+          "name": " Garage du Pont ",
+          "shop": "car_repair"
+        }
+      },
+      "commerce": {
+        "osm_id": "way/201",
+        "name": "Garage du Pont",
+        "category_group": "artisans",
+        "category": "Garage",
+        "osm_tag": "shop=car_repair",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "",
+        "social": "",
+        "opening_hours": "",
+        "lat": 45.41,
+        "lon": 4.41,
+        "is_chain": 0,
+        "brand": ""
+      }
+    },
+    {
+      "cas": "relation avec center",
+      "element": {
+        "type": "relation",
+        "id": 301,
+        "center": {
+          "lat": 45.42,
+          "lon": 4.42
+        },
+        "tags": {
+          "name": "Hôtel du Parc",
+          "tourism": "hotel"
+        }
+      },
+      "commerce": {
+        "osm_id": "relation/301",
+        "name": "Hôtel du Parc",
+        "category_group": "hebergement",
+        "category": "Hôtel",
+        "osm_tag": "tourism=hotel",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "",
+        "social": "",
+        "opening_hours": "",
+        "lat": 45.42,
+        "lon": 4.42,
+        "is_chain": 0,
+        "brand": ""
+      }
+    },
+    {
+      "cas": "way sans center",
+      "element": {
+        "type": "way",
+        "id": 202,
+        "tags": {
+          "name": "Sans position",
+          "shop": "books"
+        }
+      },
+      "commerce": {
+        "osm_id": "way/202",
+        "name": "Sans position",
+        "category_group": "boutiques",
+        "category": "Librairie",
+        "osm_tag": "shop=books",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "",
+        "social": "",
+        "opening_hours": "",
+        "lat": null,
+        "lon": null,
+        "is_chain": 0,
+        "brand": ""
+      }
+    },
+    {
+      "cas": "plusieurs valeurs",
+      "element": {
+        "type": "node",
+        "id": 101,
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "tags": {
+          "name": "Commerce",
+          "shop": "florist",
+          "website": "fleurs.example ; https://autre.example",
+          "phone": "04 77 00 00 01;06 00 00 00 01",
+          "email": "a@exemple.test; b@exemple.test"
+        }
+      },
+      "commerce": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "boutiques",
+        "category": "Fleuriste",
+        "osm_tag": "shop=florist",
+        "address": "",
+        "phone": "04 77 00 00 01",
+        "email": "a@exemple.test",
+        "website": "http://fleurs.example",
+        "social": "",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 0,
+        "brand": ""
+      }
+    },
+    {
+      "cas": "clés contact:*",
+      "element": {
+        "type": "node",
+        "id": 101,
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "tags": {
+          "name": "Commerce",
+          "shop": "clothes",
+          "contact:website": "https://mode.example",
+          "contact:mobile": "06 00 00 00 02",
+          "contact:email": "mode@exemple.test"
+        }
+      },
+      "commerce": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "boutiques",
+        "category": "Vêtements",
+        "osm_tag": "shop=clothes",
+        "address": "",
+        "phone": "06 00 00 00 02",
+        "email": "mode@exemple.test",
+        "website": "https://mode.example",
+        "social": "",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 0,
+        "brand": ""
+      }
+    },
+    {
+      "cas": "clé url et lieu-dit",
+      "element": {
+        "type": "node",
+        "id": 101,
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "tags": {
+          "name": "Commerce",
+          "craft": "winery",
+          "url": "domaine.example",
+          "addr:place": "Le Bourg",
+          "addr:city": "Chavanay"
+        }
+      },
+      "commerce": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "artisans",
+        "category": "Viticulteur",
+        "osm_tag": "craft=winery",
+        "address": "Le Bourg, Chavanay",
+        "phone": "",
+        "email": "",
+        "website": "http://domaine.example",
+        "social": "",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 0,
+        "brand": ""
+      }
+    },
+    {
+      "cas": "Facebook en website",
+      "element": {
+        "type": "node",
+        "id": 101,
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "tags": {
+          "name": "Commerce",
+          "amenity": "restaurant",
+          "website": "facebook.com/chezpaul"
+        }
+      },
+      "commerce": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "restaurants",
+        "category": "Restaurant",
+        "osm_tag": "amenity=restaurant",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "",
+        "social": "http://facebook.com/chezpaul",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 0,
+        "brand": ""
+      }
+    },
+    {
+      "cas": "site et Facebook",
+      "element": {
+        "type": "node",
+        "id": 101,
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "tags": {
+          "name": "Commerce",
+          "amenity": "bar",
+          "website": "https://bar.example",
+          "contact:facebook": "lebar"
+        }
+      },
+      "commerce": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "restaurants",
+        "category": "Bar",
+        "osm_tag": "amenity=bar",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "https://bar.example",
+        "social": "https://www.facebook.com/lebar",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 0,
+        "brand": ""
+      }
+    },
+    {
+      "cas": "pseudo Instagram simple",
+      "element": {
+        "type": "node",
+        "id": 101,
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "tags": {
+          "name": "Commerce",
+          "shop": "beauty",
+          "contact:instagram": "@institut_belle"
+        }
+      },
+      "commerce": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "beaute",
+        "category": "Institut de beauté",
+        "osm_tag": "shop=beauty",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "",
+        "social": "https://www.instagram.com/institut_belle",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 0,
+        "brand": ""
+      }
+    },
+    {
+      "cas": "Facebook avant Instagram",
+      "element": {
+        "type": "node",
+        "id": 101,
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "tags": {
+          "name": "Commerce",
+          "shop": "beauty",
+          "instagram": "belle",
+          "facebook": "https://facebook.com/belle"
+        }
+      },
+      "commerce": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "beaute",
+        "category": "Institut de beauté",
+        "osm_tag": "shop=beauty",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "",
+        "social": "https://facebook.com/belle",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 0,
+        "brand": ""
+      }
+    },
+    {
+      "cas": "enseigne",
+      "element": {
+        "type": "node",
+        "id": 101,
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "tags": {
+          "name": "Commerce",
+          "shop": "convenience",
+          "brand": "Vival",
+          "brand:wikidata": "Q7937525"
+        }
+      },
+      "commerce": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "boutiques",
+        "category": "Épicerie",
+        "osm_tag": "shop=convenience",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "",
+        "social": "",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 1,
+        "brand": "Vival"
+      }
+    },
+    {
+      "cas": "marque sans wikidata",
+      "element": {
+        "type": "node",
+        "id": 101,
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "tags": {
+          "name": "Commerce",
+          "shop": "convenience",
+          "brand": "Vival"
+        }
+      },
+      "commerce": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "boutiques",
+        "category": "Épicerie",
+        "osm_tag": "shop=convenience",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "",
+        "social": "",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 0,
+        "brand": "Vival"
+      }
+    },
+    {
+      "cas": "exploitant avec wikidata",
+      "element": {
+        "type": "node",
+        "id": 101,
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "tags": {
+          "name": "Commerce",
+          "amenity": "theatre",
+          "operator:wikidata": "Q42716"
+        }
+      },
+      "commerce": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "loisirs",
+        "category": "Théâtre",
+        "osm_tag": "amenity=theatre",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "",
+        "social": "",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 1,
+        "brand": ""
+      }
+    },
+    {
+      "cas": "pseudo Instagram avec un point",
+      "element": {
+        "type": "node",
+        "id": 101,
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "tags": {
+          "name": "Commerce",
+          "amenity": "cafe",
+          "contact:instagram": "@le.petit.cafe"
+        }
+      },
+      "commerce": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "restaurants",
+        "category": "Café",
+        "osm_tag": "amenity=cafe",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "",
+        "social": "https://@le.petit.cafe",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 0,
+        "brand": ""
+      },
+      "bug": "B115",
+      "attendu_rust": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "restaurants",
+        "category": "Café",
+        "osm_tag": "amenity=cafe",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "",
+        "social": "https://www.instagram.com/le.petit.cafe",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 0,
+        "brand": ""
+      }
+    },
+    {
+      "cas": "pseudo Facebook avec un point",
+      "element": {
+        "type": "node",
+        "id": 101,
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "tags": {
+          "name": "Commerce",
+          "shop": "bakery",
+          "contact:facebook": "boulangerie.dupont.42"
+        }
+      },
+      "commerce": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "boutiques",
+        "category": "Boulangerie",
+        "osm_tag": "shop=bakery",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "",
+        "social": "https://boulangerie.dupont.42",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 0,
+        "brand": ""
+      },
+      "bug": "B115",
+      "attendu_rust": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "boutiques",
+        "category": "Boulangerie",
+        "osm_tag": "shop=bakery",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "",
+        "social": "https://www.facebook.com/boulangerie.dupont.42",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 0,
+        "brand": ""
+      }
+    },
+    {
+      "cas": "Facebook puis vrai site",
+      "element": {
+        "type": "node",
+        "id": 101,
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "tags": {
+          "name": "Commerce",
+          "shop": "bakery",
+          "website": "https://www.facebook.com/dupont",
+          "contact:website": "https://boulangerie-dupont.example"
+        }
+      },
+      "commerce": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "boutiques",
+        "category": "Boulangerie",
+        "osm_tag": "shop=bakery",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "",
+        "social": "https://www.facebook.com/dupont",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 0,
+        "brand": ""
+      },
+      "bug": "B116",
+      "attendu_rust": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "boutiques",
+        "category": "Boulangerie",
+        "osm_tag": "shop=bakery",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "https://boulangerie-dupont.example",
+        "social": "https://www.facebook.com/dupont",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 0,
+        "brand": ""
+      }
+    },
+    {
+      "cas": "Facebook et site dans la même clé",
+      "element": {
+        "type": "node",
+        "id": 101,
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "tags": {
+          "name": "Commerce",
+          "shop": "bakery",
+          "website": "https://www.facebook.com/dupont;https://boulangerie-dupont.example"
+        }
+      },
+      "commerce": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "boutiques",
+        "category": "Boulangerie",
+        "osm_tag": "shop=bakery",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "",
+        "social": "https://www.facebook.com/dupont",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 0,
+        "brand": ""
+      },
+      "bug": "B116",
+      "attendu_rust": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "boutiques",
+        "category": "Boulangerie",
+        "osm_tag": "shop=bakery",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "https://boulangerie-dupont.example",
+        "social": "https://www.facebook.com/dupont",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 0,
+        "brand": ""
+      }
+    },
+    {
+      "cas": "boulangerie-café",
+      "element": {
+        "type": "node",
+        "id": 101,
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "tags": {
+          "name": "Commerce",
+          "shop": "bakery",
+          "amenity": "cafe"
+        }
+      },
+      "commerce": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "restaurants",
+        "category": "Boulangerie",
+        "osm_tag": "shop=bakery",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "",
+        "social": "",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 0,
+        "brand": ""
+      },
+      "bug": "B119",
+      "attendu_rust": {
+        "osm_id": "node/101",
+        "name": "Commerce",
+        "category_group": "boutiques",
+        "category": "Boulangerie",
+        "osm_tag": "shop=bakery",
+        "address": "",
+        "phone": "",
+        "email": "",
+        "website": "",
+        "social": "",
+        "opening_hours": "",
+        "lat": 45.4401,
+        "lon": 4.3872,
+        "is_chain": 0,
+        "brand": ""
+      }
+    }
+  ],
+  "geocodage": [
+    {
+      "cas": "commune",
+      "nominatim": [
+        {
+          "osm_type": "node",
+          "osm_id": 5,
+          "category": "railway",
+          "type": "station",
+          "addresstype": "station",
+          "place_rank": 30,
+          "importance": 0.9,
+          "display_name": "Gare",
+          "lat": "45.44",
+          "lon": "4.39",
+          "boundingbox": [
+            "45.42",
+            "45.46",
+            "4.37",
+            "4.41"
+          ]
+        },
+        {
+          "osm_type": "relation",
+          "osm_id": 117761,
+          "category": "boundary",
+          "type": "administrative",
+          "addresstype": "administrative",
+          "place_rank": 16,
+          "importance": 0.6,
+          "display_name": "Saint-Étienne, Loire",
+          "lat": "45.44",
+          "lon": "4.39",
+          "boundingbox": [
+            "45.42",
+            "45.46",
+            "4.37",
+            "4.41"
+          ]
+        }
+      ],
+      "zone": {
+        "kind": "area",
+        "area_id": 3600117761,
+        "label": "Saint-Étienne, Loire",
+        "lat": 45.44,
+        "lon": 4.39,
+        "rank": 16,
+        "type": "administrative",
+        "bbox": [
+          45.42,
+          45.46,
+          4.37,
+          4.41
+        ],
+        "level": "ville"
+      }
+    },
+    {
+      "cas": "département",
+      "nominatim": [
+        {
+          "osm_type": "relation",
+          "osm_id": 7420,
+          "category": "boundary",
+          "type": "administrative",
+          "addresstype": "administrative",
+          "place_rank": 12,
+          "importance": 0.7,
+          "display_name": "Loire",
+          "lat": "45.44",
+          "lon": "4.39",
+          "boundingbox": [
+            "45.42",
+            "45.46",
+            "4.37",
+            "4.41"
+          ]
+        }
+      ],
+      "zone": {
+        "kind": "area",
+        "area_id": 3600007420,
+        "label": "Loire",
+        "lat": 45.44,
+        "lon": 4.39,
+        "rank": 12,
+        "type": "administrative",
+        "bbox": [
+          45.42,
+          45.46,
+          4.37,
+          4.41
+        ],
+        "level": "trop_grand"
+      }
+    },
+    {
+      "cas": "quartier délimité",
+      "nominatim": [
+        {
+          "osm_type": "way",
+          "osm_id": 77,
+          "category": "place",
+          "type": "neighbourhood",
+          "addresstype": "neighbourhood",
+          "place_rank": 22,
+          "importance": 0.3,
+          "display_name": "Jacquard",
+          "lat": "45.44",
+          "lon": "4.39",
+          "boundingbox": [
+            "45.42",
+            "45.46",
+            "4.37",
+            "4.41"
+          ]
+        }
+      ],
+      "zone": {
+        "kind": "area",
+        "area_id": 2400000077,
+        "label": "Jacquard",
+        "lat": 45.44,
+        "lon": 4.39,
+        "rank": 22,
+        "type": "neighbourhood",
+        "bbox": [
+          45.42,
+          45.46,
+          4.37,
+          4.41
+        ],
+        "level": "petit"
+      }
+    },
+    {
+      "cas": "quartier réduit à un point",
+      "nominatim": [
+        {
+          "osm_type": "node",
+          "osm_id": 10,
+          "category": "place",
+          "type": "quarter",
+          "addresstype": "quarter",
+          "place_rank": 20,
+          "importance": 0.35,
+          "display_name": "Bellevue, Saint-Étienne",
+          "lat": "45.44",
+          "lon": "4.39",
+          "boundingbox": [
+            "45.42",
+            "45.46",
+            "4.37",
+            "4.41"
+          ]
+        }
+      ],
+      "zone": {
+        "kind": "around",
+        "label": "Bellevue, Saint-Étienne",
+        "lat": 45.44,
+        "lon": 4.39,
+        "rank": 20,
+        "type": "quarter",
+        "bbox": [
+          45.42,
+          45.46,
+          4.37,
+          4.41
+        ],
+        "level": "petit"
+      }
+    },
+    {
+      "cas": "rue",
+      "nominatim": [
+        {
+          "osm_type": "way",
+          "osm_id": 78,
+          "category": "highway",
+          "type": "residential",
+          "addresstype": "residential",
+          "place_rank": 26,
+          "importance": 0.05,
+          "display_name": "Rue Jacquard",
+          "lat": "45.44",
+          "lon": "4.39",
+          "boundingbox": [
+            "45.42",
+            "45.46",
+            "4.37",
+            "4.41"
+          ]
+        }
+      ],
+      "zone": {
+        "kind": "around",
+        "label": "Rue Jacquard",
+        "lat": 45.44,
+        "lon": 4.39,
+        "rank": 26,
+        "type": "residential",
+        "bbox": [
+          45.42,
+          45.46,
+          4.37,
+          4.41
+        ],
+        "level": "petit"
+      }
+    },
+    {
+      "cas": "aucun résultat",
+      "nominatim": [],
+      "zone": {
+        "erreur": "Zone « la zone » introuvable. Essayez par exemple « Jacquard, Saint-Étienne »."
+      }
+    },
+    {
+      "cas": "code postal sans objet OSM",
+      "nominatim": [
+        {
+          "category": "place",
+          "type": "postcode",
+          "addresstype": "postcode",
+          "place_rank": 21,
+          "importance": 0.1,
+          "display_name": "42000, Saint-Étienne",
+          "lat": "45.44",
+          "lon": "4.39",
+          "boundingbox": [
+            "45.42",
+            "45.46",
+            "4.37",
+            "4.41"
+          ]
+        }
+      ],
+      "zone": {
+        "exception": "TypeError"
+      },
+      "bug": "B37",
+      "attendu_rust": {
+        "kind": "around",
+        "level": "petit",
+        "label": "42000, Saint-Étienne",
+        "lat": 45.44,
+        "lon": 4.39,
+        "rank": 21,
+        "type": "postcode",
+        "bbox": [
+          45.42,
+          45.46,
+          4.37,
+          4.41
+        ]
+      }
+    },
+    {
+      "cas": "quartier et hôpital homonyme",
+      "nominatim": [
+        {
+          "osm_type": "node",
+          "osm_id": 10,
+          "category": "place",
+          "type": "quarter",
+          "addresstype": "quarter",
+          "place_rank": 20,
+          "importance": 0.35,
+          "display_name": "Bellevue, Saint-Étienne",
+          "lat": "45.44",
+          "lon": "4.39",
+          "boundingbox": [
+            "45.42",
+            "45.46",
+            "4.37",
+            "4.41"
+          ]
+        },
+        {
+          "osm_type": "relation",
+          "osm_id": 11,
+          "category": "amenity",
+          "type": "hospital",
+          "addresstype": "hospital",
+          "place_rank": 30,
+          "importance": 0.1,
+          "display_name": "Hôpital Bellevue, Saint-Étienne",
+          "lat": "45.44",
+          "lon": "4.39",
+          "boundingbox": [
+            "45.42",
+            "45.46",
+            "4.37",
+            "4.41"
+          ]
+        }
+      ],
+      "zone": {
+        "kind": "area",
+        "area_id": 3600000011,
+        "label": "Hôpital Bellevue, Saint-Étienne",
+        "lat": 45.44,
+        "lon": 4.39,
+        "rank": 30,
+        "type": "hospital",
+        "bbox": [
+          45.42,
+          45.46,
+          4.37,
+          4.41
+        ],
+        "level": "petit"
+      },
+      "bug": "B38",
+      "attendu_rust": {
+        "kind": "around",
+        "level": "petit",
+        "label": "Bellevue, Saint-Étienne",
+        "lat": 45.44,
+        "lon": 4.39,
+        "rank": 20,
+        "type": "quarter",
+        "bbox": [
+          45.42,
+          45.46,
+          4.37,
+          4.41
+        ]
+      }
+    },
+    {
+      "cas": "adresse portée par un bâtiment",
+      "nominatim": [
+        {
+          "osm_type": "way",
+          "osm_id": 99,
+          "category": "place",
+          "type": "house",
+          "addresstype": "house",
+          "place_rank": 30,
+          "importance": 0.01,
+          "display_name": "12, Rue Jacquard, Saint-Étienne",
+          "lat": "45.44",
+          "lon": "4.39",
+          "boundingbox": [
+            "45.42",
+            "45.46",
+            "4.37",
+            "4.41"
+          ]
+        }
+      ],
+      "zone": {
+        "kind": "area",
+        "area_id": 2400000099,
+        "label": "12, Rue Jacquard, Saint-Étienne",
+        "lat": 45.44,
+        "lon": 4.39,
+        "rank": 30,
+        "type": "house",
+        "bbox": [
+          45.42,
+          45.46,
+          4.37,
+          4.41
+        ],
+        "level": "petit"
+      },
+      "bug": "B114",
+      "attendu_rust": {
+        "kind": "around",
+        "level": "petit",
+        "label": "12, Rue Jacquard, Saint-Étienne",
+        "lat": 45.44,
+        "lon": 4.39,
+        "rank": 30,
+        "type": "house",
+        "bbox": [
+          45.42,
+          45.46,
+          4.37,
+          4.41
+        ]
+      }
+    }
+  ]
+}

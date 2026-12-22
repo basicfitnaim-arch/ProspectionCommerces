@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bienvenue, Prospection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../commun.css">
+<style>
+  .stage { position: fixed; inset: 0; display: grid; place-items: center; overflow: auto; padding: 40px 0 60px; }
+  .card { position: relative; width: 600px; border-radius: var(--radius-sheet); padding: 28px 0 22px; }
+  .card-head { padding: 0 32px; }
+  .brand { font-weight: 600; color: var(--text-2); }
+  .dots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 16px 0 0; }
+  .dots span { height: 4px; border-radius: 2px; background: var(--sep-2); position: relative; overflow: hidden; }
+  .dots span::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-spring) var(--ease-spring); }
+  .dots span.is-done::after { transform: scaleX(1); }
+  .dots span.is-skipped::after { transform: scaleX(1); opacity: 0.3; }
+  .viewport { overflow: hidden; }
+  .track { display: flex; transition: transform var(--dur-spring) var(--ease-spring); }
+  .step { flex: 0 0 100%; padding: 22px 32px 4px; }
+  .step-kicker { color: var(--text-2); font-size: var(--text-caption); font-weight: 500; }
+  .step-title { margin-top: 4px; font-size: var(--text-title-2); line-height: var(--lh-title-2); font-weight: 700; letter-spacing: var(--tracking-title-2); }
+  .step-text { margin-top: 8px; color: var(--text-2); max-width: 500px; }
+  .fields { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+  .sig { margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-group); white-space: pre-line; line-height: 1.5; }
+  .foot { display: flex; align-items: center; gap: 8px; padding: 18px 32px 0; }
+  .keychain { display: flex; align-items: center; gap: 8px; margin: 18px 32px 0; padding-top: 14px; border-top: 1px solid var(--sep); font-size: var(--text-caption); color: var(--text-2); }
+  .optional { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: var(--radius-badge); background: var(--chip); font-size: var(--text-mini); line-height: 18px; font-weight: 500; color: var(--text-2); vertical-align: 3px; }
+  .done-list li { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--sep); }
+  .done-list li:first-child { border-top: 0; }
+</style>
+<script src="../commun.js"></script>
+<script src="../donnees.js"></script>
+</head>
+<body data-etats="normal chargement erreur long">
+<div class="glow glow-cool" aria-hidden="true"></div>
+<div class="glow glow-state" aria-hidden="true" style="background-color: var(--glow-cool)"></div>
+
+<div class="stage">
+  <div class="card glass glass-strong" role="dialog" aria-labelledby="t1" aria-describedby="keychain">
+    <div class="card-head">
+      <div class="brand">Prospection, premier lancement</div>
+      <div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="viewport">
+      <div class="track" id="track">
+        <!-- 1 -->
+        <section class="step" aria-labelledby="t1">
+          <p class="step-kicker">Étape 1 sur 5</p>
+          <h1 class="step-title" id="t1">Qui signe les emails ?</h1>
+          <p class="step-text">Ces informations forment la signature ajoutée à chaque brouillon.</p>
+          <div class="fields">
+            <div class="input-group">
+              <div class="field"><label class="label" for="prenom">Prénom</label><input class="input" id="prenom" value="Camille"></div>
+              <div class="field"><label class="label" for="nom">Nom</label><input class="input" id="nom" value="Durand"></div>
+            </div>
+            <div class="field"><label class="label" for="ent">Entreprise</label><input class="input" id="ent" value="Atelier Verso"></div>
+          </div>
+          <div class="sig lens" id="sig" aria-label="Aperçu de la signature"></div>
+        </section>
+        <!-- 2 -->
+        <section class="step" aria-labelledby="t2">
+          <p class="step-kicker">Étape 2 sur 5</p>
+          <h2 class="step-title" id="t2">Le compte qui envoie</h2>
+          <p class="step-text">L’adresse d’où partiront les emails. Le mot de passe d’application se crée dans les réglages de sécurité de votre fournisseur d’email.</p>
+          <div class="fields">
+            <div class="input-group">
+              <div class="field"><label class="label" for="smtp">Serveur SMTP</label><input class="input" id="smtp" value="smtp.example.com"></div>
+              <div class="field"><label class="label" for="port">Port</label><input class="input num" id="port" value="587"></div>
+            </div>
+            <div class="field"><label class="label" for="mail">Adresse d’envoi</label><input class="input" id="mail" value="camille@example.com"></div>
+            <div class="field"><label class="label" for="pwd">Mot de passe d’application</label><input class="input" id="pwd" type="password" value="abcdabcdabcdabcd" aria-describedby="pwdState">
+              <span class="hint" id="pwdState" data-show="normal long">Différent du mot de passe habituel du compte email.</span>
+              <span class="hint" data-show="chargement" style="display: inline-flex; gap: 8px; align-items: center"><span class="spinner" aria-hidden="true"></span>Envoi d’un email de test à camille@example.com…</span>
+              <span class="error-text" data-show="erreur" role="alert"><i data-icon="alert" class="ic-sm"></i>smtp.example.com refuse ce mot de passe. Vérifiez qu’il s’agit d’un mot de passe d’application, pas de celui du compte.</span>
+            </div>
+          </div>
+        </section>
+        <!-- 3 -->
+        <section class="step" aria-labelledby="t3">
+          <p class="step-kicker">Étape 3 sur 5</p>
+          <h2 class="step-title" id="t3">Rédaction des emails<span class="optional">Facultatif</span></h2>
+          <p class="step-text">Avec une clé API, l’app rédige un brouillon par commerce, que vous relisez avant tout envoi. Sans clé, vous écrivez les emails vous-même.</p>
+          <div class="fields">
+            <div class="field"><label class="label" for="key">Clé API</label><input class="input" id="key" type="password" placeholder="Collez la clé ici"><span class="hint">Elle se crée dans la console du fournisseur. Vous pourrez l’ajouter plus tard dans Réglages.</span></div>
+          </div>
+        </section>
+        <!-- 4 -->
+        <section class="step" aria-labelledby="t4">
+          <p class="step-kicker">Étape 4 sur 5</p>
+          <h2 class="step-title" id="t4">Connexion à Notion<span class="optional">Facultatif</span></h2>
+          <p class="step-text">Pour partager les statuts, les personnes assignées et les dates de relance avec l’équipe dans une base Notion.</p>
+          <div class="fields">
+            <div class="field"><label class="label" for="ntoken">Jeton d’intégration</label><input class="input" id="ntoken" type="password" placeholder="Collez le jeton ici"></div>
+            <div class="field"><label class="label" for="nbase">Lien de la base</label><input class="input" id="nbase" placeholder="notion.so/…"></div>
+          </div>
+        </section>
+        <!-- 5 -->
+        <section class="step" aria-labelledby="t5">
+          <p class="step-kicker">Étape 5 sur 5</p>
+          <h2 class="step-title" id="t5">Ville par défaut</h2>
+          <p class="step-text">Elle préremplit chaque recherche. Vous pourrez en chercher d’autres à tout moment.</p>
+          <div class="fields"><div class="field"><label class="label" for="ville">Ville</label><input class="input" id="ville" value="Saint-Étienne"></div></div>
+          <h3 class="group-title" style="margin: 22px 0 6px">À reprendre plus tard dans Réglages</h3>
+          <ul class="done-list group lens" id="skipped" style="padding: 4px 16px"></ul>
+        </section>
+      </div>
+    </div>
+    <div class="foot">
+      <button class="btn" id="back"><i data-icon="arrowLeft" class="ic-md"></i>Retour</button>
+      <span style="flex: 1"></span>
+      <button class="btn" id="skip">Passer cette étape</button>
+      <button class="btn btn-primary" id="next">Continuer</button>
+    </div>
+    <p class="keychain" id="keychain"><i data-icon="lock" class="ic-md"></i>Les mots de passe et les clés sont gardés dans le trousseau sécurisé du système, jamais dans un fichier de l’app.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const $ = function (id) { return document.getElementById(id); };
+  const OPTIONAL = [false, false, true, true, false];
+  let step = 0; const skipped = new Set();
+  function sig() { $("sig").textContent = $("prenom").value + " " + $("nom").value + "\n" + $("ent").value; }
+  function paint() {
+    $("track").style.transform = "translateX(" + (-100 * step) + "%)";
+    Array.from($("dots").children).forEach(function (d, i) { d.className = i < step ? (skipped.has(i) ? "is-skipped" : "is-done") : ""; });
+    $("back").style.visibility = step === 0 ? "hidden" : "visible";
+    $("skip").hidden = !OPTIONAL[step];
+    $("next").innerHTML = step === 4 ? "Commencer" : step === 1 ? "Tester et continuer" : "Continuer";
+    document.querySelectorAll(".step").forEach(function (s, i) { s.inert = i !== step; });
+    $("skipped").innerHTML = skipped.size ? Array.from(skipped).map(function (i) {
+      return "<li>" + window.App.icon("clock", "ic-md") + (i === 2 ? "Clé API pour rédiger les emails" : "Connexion à Notion") + "</li>";
+    }).join("") : "<li>" + window.App.icon("check", "ic-md") + "Rien : tout est configuré.</li>";
+  }
+  document.addEventListener("etat", function (e) {
+    if (e.detail === "chargement" || e.detail === "erreur") step = 1;
+    if (e.detail === "long") { $("ent").value = "Atelier Verso, création de sites et accompagnement numérique des commerces de la Loire"; $("mail").value = "camille.durand-de-la-roche.contact@atelier-verso-creation-de-sites.example.com"; }
+    if (e.detail === "chargement") { $("next").disabled = true; } else { $("next").disabled = false; }
+    $("pwd").setAttribute("aria-invalid", e.detail === "erreur" ? "true" : "false");
+    sig(); paint();
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    ["prenom", "nom", "ent"].forEach(function (id) { $(id).addEventListener("input", sig); });
+    $("next").addEventListener("click", function () {
+      if (step === 1 && document.body.dataset.etat !== "chargement") {
+        const b = $("next"); b.innerHTML = '<span class="spinner" aria-hidden="true"></span>Test en cours…'; b.disabled = true;
+        setTimeout(function () { b.disabled = false; skipped.delete(1); step = 2; paint(); window.toast({ text: "Email de test reçu : l’envoi fonctionne.", kind: "success" }); }, 1200);
+        return;
+      }
+      if (step === 4) { window.location.href = "02-recherche.html?etat=vide"; return; }
+      skipped.delete(step); step++; paint();
+    });
+    $("skip").addEventListener("click", function () { skipped.add(step); step++; paint(); });
+    $("back").addEventListener("click", function () { step = Math.max(0, step - 1); paint(); });
+  });
+})();
+</script>
+</body>
+</html>

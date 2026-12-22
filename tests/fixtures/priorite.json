@@ -1,0 +1,1542 @@
+{
+  "priorites": [
+    {
+      "nom": "disparu d'OSM",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Cassé",
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 1
+      },
+      "attendu": {
+        "priorite": 0,
+        "raison": "N'apparaît plus dans OpenStreetMap (fermé ou déplacé ?)"
+      }
+    },
+    {
+      "nom": "disparu d'OSM avant enseigne",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": null,
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 1,
+        "brand": "Paul",
+        "gone": 1
+      },
+      "attendu": {
+        "priorite": 0,
+        "raison": "N'apparaît plus dans OpenStreetMap (fermé ou déplacé ?)"
+      }
+    },
+    {
+      "nom": "enseigne avec marque",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Cassé",
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 1,
+        "brand": "Paul",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 2,
+        "raison": "Enseigne nationale (Paul) : le site est géré par le siège"
+      }
+    },
+    {
+      "nom": "enseigne sans marque",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Faible",
+        "score": 10,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 1,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 2,
+        "raison": "Enseigne nationale (chaîne) : le site est géré par le siège"
+      }
+    },
+    {
+      "nom": "cassé, téléphone, vitrine",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Cassé",
+        "score": 0,
+        "problems": [
+          "L'adresse du site n'existe plus (nom de domaine introuvable) : il a probablement expiré."
+        ],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 100,
+        "raison": "Site cassé (domaine expiré) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "cassé, erreur 404",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Cassé",
+        "score": 0,
+        "problems": [
+          "Le site affiche une erreur (404, page introuvable) : les clients tombent sur une page cassée."
+        ],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 100,
+        "raison": "Site cassé (erreur 404) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "cassé, hors vitrine",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Cassé",
+        "score": 0,
+        "problems": [
+          "L'adresse du site n'existe plus (nom de domaine introuvable) : il a probablement expiré."
+        ],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "services",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 95,
+        "raison": "Site cassé (domaine expiré) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "cassé, email seulement",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Cassé",
+        "score": null,
+        "problems": [
+          "L'adresse du site n'existe plus (nom de domaine introuvable) : il a probablement expiré."
+        ],
+        "phone": "",
+        "email": "a@b.test",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 93,
+        "raison": "Site cassé (domaine expiré) · email seulement"
+      }
+    },
+    {
+      "nom": "cassé, aucun contact",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Cassé",
+        "score": null,
+        "problems": [
+          "L'adresse du site n'existe plus (nom de domaine introuvable) : il a probablement expiré."
+        ],
+        "phone": "",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 75,
+        "raison": "Site cassé (domaine expiré) · pas de téléphone ni email (passer en boutique)"
+      }
+    },
+    {
+      "nom": "cassé, aucun problème noté",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Cassé",
+        "score": 0,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 100,
+        "raison": "Site cassé · téléphone dispo"
+      }
+    },
+    {
+      "nom": "cassé, libellé court absent",
+      "entree": {
+        "website": "http://",
+        "site_state": "Cassé",
+        "score": 0,
+        "problems": [
+          "L'adresse ne mène pas à une page web (contenu de type application/pdf)."
+        ],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 100,
+        "raison": "Site cassé (L'adresse ne mène pas à une page web (co) · téléphone dispo"
+      },
+      "bug": "B140",
+      "attendu_rust": {
+        "priorite": 100,
+        "raison": "Site cassé (pas une page web) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "non vérifiable",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Non vérifiable (à regarder)",
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 45,
+        "raison": "Site non vérifiable automatiquement (à regarder à la main) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "non vérifiable, hors vitrine, aucun contact",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Non vérifiable (à regarder)",
+        "score": null,
+        "problems": [],
+        "phone": "",
+        "email": "",
+        "social": "",
+        "category_group": "services",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 15,
+        "raison": "Site non vérifiable automatiquement (à regarder à la main) · pas de téléphone ni email (passer en boutique)"
+      }
+    },
+    {
+      "nom": "sans site",
+      "entree": {
+        "website": "",
+        "site_state": "Site non trouvé (à vérifier)",
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 85,
+        "raison": "Aucun site trouvé dans OSM (à vérifier) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "sans site, hors vitrine",
+      "entree": {
+        "website": "",
+        "site_state": "Site non trouvé (à vérifier)",
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "services",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 80,
+        "raison": "Aucun site trouvé dans OSM (à vérifier) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "sans site, email seulement",
+      "entree": {
+        "website": "",
+        "site_state": "Site non trouvé (à vérifier)",
+        "score": null,
+        "problems": [],
+        "phone": "",
+        "email": "a@b.test",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 78,
+        "raison": "Aucun site trouvé dans OSM (à vérifier) · email seulement"
+      }
+    },
+    {
+      "nom": "sans site, aucun contact",
+      "entree": {
+        "website": "",
+        "site_state": "Site non trouvé (à vérifier)",
+        "score": null,
+        "problems": [],
+        "phone": "",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 60,
+        "raison": "Aucun site trouvé dans OSM (à vérifier) · pas de téléphone ni email (passer en boutique)"
+      }
+    },
+    {
+      "nom": "sans site, pas encore analysé",
+      "entree": {
+        "website": "",
+        "site_state": null,
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 85,
+        "raison": "Aucun site trouvé dans OSM (à vérifier) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "sans site, état vide",
+      "entree": {
+        "website": "",
+        "site_state": "",
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 85,
+        "raison": "Aucun site trouvé dans OSM (à vérifier) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "réseau social",
+      "entree": {
+        "website": "",
+        "site_state": "Site non trouvé (à vérifier)",
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "https://www.facebook.com/martin",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 90,
+        "raison": "Pas de site, seulement une page sur les réseaux sociaux · téléphone dispo"
+      }
+    },
+    {
+      "nom": "réseau social, aucun contact",
+      "entree": {
+        "website": "",
+        "site_state": "Site non trouvé (à vérifier)",
+        "score": null,
+        "problems": [],
+        "phone": "",
+        "email": "",
+        "social": "https://fb.me/m",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 65,
+        "raison": "Pas de site, seulement une page sur les réseaux sociaux · pas de téléphone ni email (passer en boutique)"
+      }
+    },
+    {
+      "nom": "réseau social, pas encore analysé",
+      "entree": {
+        "website": "",
+        "site_state": null,
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "https://www.instagram.com/martin",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 90,
+        "raison": "Pas de site, seulement une page sur les réseaux sociaux · téléphone dispo"
+      }
+    },
+    {
+      "nom": "site qui redirige vers un réseau social",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Site non trouvé (à vérifier)",
+        "score": null,
+        "problems": [
+          "L'adresse indiquée renvoie vers un réseau social : nous n'avons pas trouvé de vrai site à son nom."
+        ],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 85,
+        "raison": "Aucun site trouvé dans OSM (à vérifier) · téléphone dispo"
+      },
+      "bug": "B142",
+      "attendu_rust": {
+        "priorite": 90,
+        "raison": "Pas de site, seulement une page sur les réseaux sociaux · téléphone dispo"
+      }
+    },
+    {
+      "nom": "site présent mais pas encore analysé",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": null,
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 85,
+        "raison": "Aucun site trouvé dans OSM (à vérifier) · téléphone dispo"
+      },
+      "bug": "B50",
+      "attendu_rust": {
+        "priorite": 45,
+        "raison": "Site pas encore analysé · téléphone dispo"
+      }
+    },
+    {
+      "nom": "site présent mais pas encore analysé, aucun contact, hors vitrine",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": null,
+        "score": null,
+        "problems": [],
+        "phone": "",
+        "email": "",
+        "social": "",
+        "category_group": "services",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 55,
+        "raison": "Aucun site trouvé dans OSM (à vérifier) · pas de téléphone ni email (passer en boutique)"
+      },
+      "bug": "B50",
+      "attendu_rust": {
+        "priorite": 15,
+        "raison": "Site pas encore analysé · pas de téléphone ni email (passer en boutique)"
+      }
+    },
+    {
+      "nom": "faible 69",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Faible",
+        "score": 69,
+        "problems": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le bas de page indique « © 2015 » : le site semble ne plus être mis à jour depuis 11 ans."
+        ],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 66,
+        "raison": "Site faible (69/100) : pas de HTTPS, copyright de 2015 · téléphone dispo"
+      }
+    },
+    {
+      "nom": "faible 65",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Faible",
+        "score": 65,
+        "problems": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le bas de page indique « © 2015 » : le site semble ne plus être mis à jour depuis 11 ans."
+        ],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 68,
+        "raison": "Site faible (65/100) : pas de HTTPS, copyright de 2015 · téléphone dispo"
+      }
+    },
+    {
+      "nom": "faible 60",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Faible",
+        "score": 60,
+        "problems": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le site n'est pas adapté aux téléphones : il s'affiche en tout petit sur mobile, alors que la majorité des clients cherchent sur leur téléphone."
+        ],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 71,
+        "raison": "Site faible (60/100) : pas de HTTPS, pas adapté au mobile · téléphone dispo"
+      }
+    },
+    {
+      "nom": "faible 55",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Faible",
+        "score": 55,
+        "problems": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le site n'est pas adapté aux téléphones : il s'affiche en tout petit sur mobile, alors que la majorité des clients cherchent sur leur téléphone."
+        ],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 74,
+        "raison": "Site faible (55/100) : pas de HTTPS, pas adapté au mobile · téléphone dispo"
+      }
+    },
+    {
+      "nom": "faible 50, hors vitrine",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Faible",
+        "score": 50,
+        "problems": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le site n'est pas adapté aux téléphones : il s'affiche en tout petit sur mobile, alors que la majorité des clients cherchent sur leur téléphone."
+        ],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "services",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 72,
+        "raison": "Site faible (50/100) : pas de HTTPS, pas adapté au mobile · téléphone dispo"
+      }
+    },
+    {
+      "nom": "faible 35, email seulement",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Faible",
+        "score": 35,
+        "problems": [
+          "Le site n'est pas adapté aux téléphones : il s'affiche en tout petit sur mobile, alors que la majorité des clients cherchent sur leur téléphone."
+        ],
+        "phone": "",
+        "email": "a@b.test",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 79,
+        "raison": "Site faible (35/100) : pas adapté au mobile · email seulement"
+      }
+    },
+    {
+      "nom": "faible 20, aucun contact",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Faible",
+        "score": 20,
+        "problems": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le site n'est pas adapté aux téléphones : il s'affiche en tout petit sur mobile, alors que la majorité des clients cherchent sur leur téléphone."
+        ],
+        "phone": "",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 70,
+        "raison": "Site faible (20/100) : pas de HTTPS, pas adapté au mobile · pas de téléphone ni email (passer en boutique)"
+      }
+    },
+    {
+      "nom": "faible 5, sous le plafond",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Faible",
+        "score": 5,
+        "problems": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le site n'est pas adapté aux téléphones : il s'affiche en tout petit sur mobile, alors que la majorité des clients cherchent sur leur téléphone."
+        ],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "services",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 99,
+        "raison": "Site faible (5/100) : pas de HTTPS, pas adapté au mobile · téléphone dispo"
+      }
+    },
+    {
+      "nom": "faible 0, plafonné à 100",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Faible",
+        "score": 0,
+        "problems": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le site n'est pas adapté aux téléphones : il s'affiche en tout petit sur mobile, alors que la majorité des clients cherchent sur leur téléphone.",
+          "Le bas de page indique « © 2015 » : le site semble ne plus être mis à jour depuis 11 ans."
+        ],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 100,
+        "raison": "Site faible (0/100) : pas de HTTPS, pas adapté au mobile · téléphone dispo"
+      }
+    },
+    {
+      "nom": "faible, un seul problème",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Faible",
+        "score": 60,
+        "problems": [
+          "Le site n'est pas adapté aux téléphones : il s'affiche en tout petit sur mobile, alors que la majorité des clients cherchent sur leur téléphone."
+        ],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 71,
+        "raison": "Site faible (60/100) : pas adapté au mobile · téléphone dispo"
+      }
+    },
+    {
+      "nom": "faible, aucun problème noté",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Faible",
+        "score": 60,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 71,
+        "raison": "Site faible (60/100) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "faible sans score",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Faible",
+        "score": null,
+        "problems": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 77,
+        "raison": "Site faible (50/100) : pas de HTTPS · téléphone dispo"
+      }
+    },
+    {
+      "nom": "faible, mentions légales en deuxième",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Faible",
+        "score": 65,
+        "problems": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Aucun lien vers les mentions légales : elles sont obligatoires en France pour tout site professionnel."
+        ],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 68,
+        "raison": "Site faible (65/100) : pas de HTTPS, Aucun lien vers les mentions légales : e · téléphone dispo"
+      },
+      "bug": "B140",
+      "attendu_rust": {
+        "priorite": 68,
+        "raison": "Site faible (65/100) : pas de HTTPS, pas de mentions légales · téléphone dispo"
+      }
+    },
+    {
+      "nom": "faible, restaurant sans carte",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Faible",
+        "score": 60,
+        "problems": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Ni carte ni réservation en ligne : c'est ce que les clients cherchent en premier pour un restaurant."
+        ],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "restaurants",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 71,
+        "raison": "Site faible (60/100) : pas de HTTPS, Ni carte ni réservation en ligne : c'est · téléphone dispo"
+      },
+      "bug": "B140",
+      "attendu_rust": {
+        "priorite": 71,
+        "raison": "Site faible (60/100) : pas de HTTPS, ni carte ni réservation · téléphone dispo"
+      }
+    },
+    {
+      "nom": "faible, lien mort dans OSM",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Faible",
+        "score": 65,
+        "problems": [
+          "Le site n'est pas adapté aux téléphones : il s'affiche en tout petit sur mobile, alors que la majorité des clients cherchent sur leur téléphone.",
+          "Le lien du site indiqué dans les annuaires (OpenStreetMap) mène à une page qui n'existe plus."
+        ],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 68,
+        "raison": "Site faible (65/100) : pas adapté au mobile, domaine expiré · téléphone dispo"
+      },
+      "bug": "B141",
+      "attendu_rust": {
+        "priorite": 68,
+        "raison": "Site faible (65/100) : pas adapté au mobile, lien périmé dans OSM · téléphone dispo"
+      }
+    },
+    {
+      "nom": "correct 70",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Correct",
+        "score": 70,
+        "problems": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 22,
+        "raison": "Site correct (70/100) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "correct 85",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Correct",
+        "score": 85,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 16,
+        "raison": "Site correct (85/100) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "correct 100",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Correct",
+        "score": 100,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 10,
+        "raison": "Site correct (100/100) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "correct 100, aucun contact : plancher 0",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Correct",
+        "score": 100,
+        "problems": [],
+        "phone": "",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 0,
+        "raison": "Site correct (100/100) · pas de téléphone ni email (passer en boutique)"
+      }
+    },
+    {
+      "nom": "correct, vitrine : pas de bonus",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Correct",
+        "score": 80,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "restaurants",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 18,
+        "raison": "Site correct (80/100) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "correct, téléphone et email",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Correct",
+        "score": 80,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "a@b.test",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 18,
+        "raison": "Site correct (80/100) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "correct sans score",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Correct",
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 10,
+        "raison": "Site correct (100/100) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "bonus vitrine : boutiques",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Non vérifiable (à regarder)",
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "boutiques",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 45,
+        "raison": "Site non vérifiable automatiquement (à regarder à la main) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "bonus vitrine : restaurants",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Non vérifiable (à regarder)",
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "restaurants",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 45,
+        "raison": "Site non vérifiable automatiquement (à regarder à la main) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "bonus vitrine : beaute",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Non vérifiable (à regarder)",
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "beaute",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 45,
+        "raison": "Site non vérifiable automatiquement (à regarder à la main) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "bonus vitrine : artisans",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Non vérifiable (à regarder)",
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "artisans",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 45,
+        "raison": "Site non vérifiable automatiquement (à regarder à la main) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "bonus vitrine : loisirs",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Non vérifiable (à regarder)",
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "loisirs",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 45,
+        "raison": "Site non vérifiable automatiquement (à regarder à la main) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "bonus vitrine : hebergement",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Non vérifiable (à regarder)",
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "hebergement",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 45,
+        "raison": "Site non vérifiable automatiquement (à regarder à la main) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "bonus vitrine : sante",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Non vérifiable (à regarder)",
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "sante",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 40,
+        "raison": "Site non vérifiable automatiquement (à regarder à la main) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "bonus vitrine : services",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Non vérifiable (à regarder)",
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": "services",
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 40,
+        "raison": "Site non vérifiable automatiquement (à regarder à la main) · téléphone dispo"
+      }
+    },
+    {
+      "nom": "bonus vitrine : None",
+      "entree": {
+        "website": "https://boulangerie.test/",
+        "site_state": "Non vérifiable (à regarder)",
+        "score": null,
+        "problems": [],
+        "phone": "+33 4 00 00 00 00",
+        "email": "",
+        "social": "",
+        "category_group": null,
+        "is_chain": 0,
+        "brand": "",
+        "gone": 0
+      },
+      "attendu": {
+        "priorite": 40,
+        "raison": "Site non vérifiable automatiquement (à regarder à la main) · téléphone dispo"
+      }
+    }
+  ],
+  "raisons_courtes": [
+    {
+      "probleme": "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+      "attendu": "pas de HTTPS"
+    },
+    {
+      "probleme": "Le certificat de sécurité du site est invalide ou expiré : les navigateurs affichent un avertissement.",
+      "attendu": "certificat invalide"
+    },
+    {
+      "probleme": "Le site n'est pas adapté aux téléphones : il s'affiche en tout petit sur mobile, alors que la majorité des clients cherchent sur leur téléphone.",
+      "attendu": "pas adapté au mobile"
+    },
+    {
+      "probleme": "Le bas de page indique « © 2015 » : le site semble ne plus être mis à jour depuis 11 ans.",
+      "attendu": "copyright de 2015"
+    },
+    {
+      "probleme": "Le bas de page indique « © 2024 » : le site n'a pas été mis à jour récemment.",
+      "attendu": "copyright de 2024"
+    },
+    {
+      "probleme": "Le site utilise Flash, une technologie qui ne fonctionne plus dans aucun navigateur depuis 2021.",
+      "attendu": "utilise Flash"
+    },
+    {
+      "probleme": "Le site est construit avec des « cadres » (technique des années 2000), mal lus par Google et les téléphones.",
+      "attendu": "technique obsolète"
+    },
+    {
+      "probleme": "Le site utilise des briques techniques très anciennes (jQuery 1.12.4), signe qu'il n'a pas été modernisé.",
+      "attendu": "technique ancienne"
+    },
+    {
+      "probleme": "Le site est sur une adresse gratuite Wix (martin.wixsite.com) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé.",
+      "attendu": "adresse gratuite"
+    },
+    {
+      "probleme": "Le site est très lent : 7 secondes pour répondre (beaucoup de visiteurs partent après 3 secondes).",
+      "attendu": "très lent"
+    },
+    {
+      "probleme": "Le site est lent : 3.5 secondes pour répondre.",
+      "attendu": "lent"
+    },
+    {
+      "probleme": "La page d'accueil ne contient presque pas de texte : rien pour convaincre le client ni pour être trouvé sur Google.",
+      "attendu": "presque vide"
+    },
+    {
+      "probleme": "La page n'a pas de titre clair : dans Google, le résultat n'indique pas le nom ni l'activité du commerce.",
+      "attendu": "pas de titre"
+    },
+    {
+      "probleme": "Pas de description pour Google : le texte affiché sous le lien dans les résultats est choisi au hasard.",
+      "attendu": "pas de description"
+    },
+    {
+      "probleme": "Pas de numéro de téléphone cliquable : sur mobile, le client ne peut pas appeler d'un simple toucher.",
+      "attendu": "pas de tél. cliquable"
+    },
+    {
+      "probleme": "Aucun lien vers les mentions légales : elles sont obligatoires en France pour tout site professionnel.",
+      "attendu": "Aucun lien vers les mentions légales : e",
+      "bug": "B140",
+      "attendu_rust": "pas de mentions légales"
+    },
+    {
+      "probleme": "Pas de page ni de formulaire de contact : le client ne peut pas écrire facilement.",
+      "attendu": "Pas de page ni de formulaire de contact ",
+      "bug": "B140",
+      "attendu_rust": "pas de contact"
+    },
+    {
+      "probleme": "Ni carte ni réservation en ligne : c'est ce que les clients cherchent en premier pour un restaurant.",
+      "attendu": "Ni carte ni réservation en ligne : c'est",
+      "bug": "B140",
+      "attendu_rust": "ni carte ni réservation"
+    },
+    {
+      "probleme": "La page d'accueil est très lourde (2 Mo de code) : lente à charger sur mobile.",
+      "attendu": "La page d'accueil est très lourde (2 Mo ",
+      "bug": "B140",
+      "attendu_rust": "page très lourde"
+    },
+    {
+      "probleme": "L'adresse du site renvoie vers un autre domaine (maison-martin.test).",
+      "attendu": "redirige ailleurs"
+    },
+    {
+      "probleme": "Le lien du site indiqué dans les annuaires (OpenStreetMap) mène à une page qui n'existe plus.",
+      "attendu": "domaine expiré",
+      "bug": "B141",
+      "attendu_rust": "lien périmé dans OSM"
+    },
+    {
+      "probleme": "Le site affiche une erreur (404, page introuvable) : les clients tombent sur une page cassée.",
+      "attendu": "erreur 404"
+    },
+    {
+      "probleme": "Le site affiche une erreur (500, erreur du serveur) : les clients tombent sur une page cassée.",
+      "attendu": "erreur 500"
+    },
+    {
+      "probleme": "Le site n'est pas en ligne : page « en construction », « domaine à vendre » ou page par défaut de l'hébergeur.",
+      "attendu": "pas en ligne"
+    },
+    {
+      "probleme": "L'adresse ne mène pas à une page web (contenu de type application/pdf).",
+      "attendu": "L'adresse ne mène pas à une page web (co",
+      "bug": "B140",
+      "attendu_rust": "pas une page web"
+    },
+    {
+      "probleme": "L'adresse du site indiquée est invalide.",
+      "attendu": "L'adresse du site indiquée est invalide.",
+      "bug": "B140",
+      "attendu_rust": "adresse invalide"
+    },
+    {
+      "probleme": "Le site ne répond pas (délai dépassé) : les clients voient une page blanche.",
+      "attendu": "ne répond pas"
+    },
+    {
+      "probleme": "L'adresse du site n'existe plus (nom de domaine introuvable) : il a probablement expiré.",
+      "attendu": "domaine expiré"
+    },
+    {
+      "probleme": "Le site a un problème de sécurité (certificat) qui empêche de l'ouvrir.",
+      "attendu": "certificat invalide"
+    },
+    {
+      "probleme": "Le site tourne en boucle (redirections infinies) et ne s'affiche jamais.",
+      "attendu": "redirections infinies"
+    },
+    {
+      "probleme": "Le site est injoignable : impossible de s'y connecter.",
+      "attendu": "injoignable"
+    }
+  ],
+  "potentiel": {
+    "remarque": "Le potentiel n'est jamais calculé : il est saisi à la main dans la fiche ou dans Notion.",
+    "valeurs": [
+      "Fort",
+      "Moyen",
+      "Faible"
+    ],
+    "proprietes_notion": [
+      {
+        "potentiel": "Fort",
+        "note": "Gérant intéressé",
+        "attendu": {
+          "Potentiel": {
+            "select": {
+              "name": "Fort"
+            }
+          },
+          "Note potentiel": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Gérant intéressé"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "potentiel": "Moyen",
+        "note": null,
+        "attendu": {
+          "Potentiel": {
+            "select": {
+              "name": "Moyen"
+            }
+          },
+          "Note potentiel": {
+            "rich_text": []
+          }
+        }
+      },
+      {
+        "potentiel": "Faible",
+        "note": "",
+        "attendu": {
+          "Potentiel": {
+            "select": {
+              "name": "Faible"
+            }
+          },
+          "Note potentiel": {
+            "rich_text": []
+          }
+        }
+      },
+      {
+        "potentiel": null,
+        "note": "Note sans potentiel",
+        "attendu": {
+          "Potentiel": {
+            "select": null
+          },
+          "Note potentiel": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Note sans potentiel"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "potentiel": null,
+        "note": null,
+        "attendu": {
+          "Potentiel": {
+            "select": null
+          },
+          "Note potentiel": {
+            "rich_text": []
+          }
+        }
+      },
+      {
+        "potentiel": "Fort",
+        "note": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+        "attendu": {
+          "Potentiel": {
+            "select": {
+              "name": "Fort"
+            }
+          },
+          "Note potentiel": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "potentiel": "fort",
+        "note": null,
+        "erreur": "Potentiel inconnu"
+      },
+      {
+        "potentiel": "Très fort",
+        "note": null,
+        "erreur": "Potentiel inconnu"
+      }
+    ],
+    "tri": {
+      "expression": "CASE b.potential WHEN 'Fort' THEN 3 WHEN 'Moyen' THEN 2 WHEN 'Faible' THEN 1 ELSE 0 END",
+      "lignes": [
+        {
+          "nom": "Bar B",
+          "potentiel": "Moyen",
+          "priorite": 50
+        },
+        {
+          "nom": "Bar A",
+          "potentiel": "Moyen",
+          "priorite": 50
+        },
+        {
+          "nom": "Café",
+          "potentiel": "Fort",
+          "priorite": 10
+        },
+        {
+          "nom": "Fleuriste",
+          "potentiel": "Faible",
+          "priorite": 90
+        },
+        {
+          "nom": "Garage",
+          "potentiel": null,
+          "priorite": 95
+        },
+        {
+          "nom": "Hôtel",
+          "potentiel": "",
+          "priorite": 40
+        },
+        {
+          "nom": "Librairie",
+          "potentiel": "Fort",
+          "priorite": 80
+        }
+      ],
+      "resultats": {
+        "desc": {
+          "clause": "ORDER BY CASE b.potential WHEN 'Fort' THEN 3 WHEN 'Moyen' THEN 2 WHEN 'Faible' THEN 1 ELSE 0 END DESC NULLS LAST, b.priority DESC, b.name COLLATE NOCASE",
+          "ordre": [
+            "Librairie",
+            "Café",
+            "Bar A",
+            "Bar B",
+            "Fleuriste",
+            "Garage",
+            "Hôtel"
+          ]
+        },
+        "asc": {
+          "clause": "ORDER BY CASE b.potential WHEN 'Fort' THEN 3 WHEN 'Moyen' THEN 2 WHEN 'Faible' THEN 1 ELSE 0 END ASC NULLS LAST, b.priority DESC, b.name COLLATE NOCASE",
+          "ordre": [
+            "Garage",
+            "Hôtel",
+            "Fleuriste",
+            "Bar A",
+            "Bar B",
+            "Librairie",
+            "Café"
+          ]
+        }
+      }
+    }
+  }
+}

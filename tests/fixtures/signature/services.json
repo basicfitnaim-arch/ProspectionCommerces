@@ -1,0 +1,6 @@
+{
+  "numero": 3,
+  "services": {
+    "nominatim": "https://nominatim.exemple.test"
+  }
+}

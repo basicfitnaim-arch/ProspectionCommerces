@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composants, Prospection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../commun.css">
+<style>
+  .page { left: 0; }
+  .page-header { padding-left: 40px; }
+  .page-body { padding: 8px 40px 72px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .spec { padding: 18px 20px 20px; border-radius: var(--radius-group); }
+  .spec.wide { grid-column: 1 / -1; }
+  .spec h2 { font-size: var(--text-headline); font-weight: 600; letter-spacing: var(--tracking-headline); }
+  .spec > p { margin-top: 4px; color: var(--text-2); font-size: var(--text-caption); }
+  .variants { display: flex; flex-wrap: wrap; gap: 18px 22px; align-items: flex-end; margin-top: 16px; }
+  .variant { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .variant > small { font-size: var(--text-caption); color: var(--text-2); }
+  .is-focus { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .input.is-focus { outline: none; box-shadow: inset 0 0 0 2px var(--ink); }
+  .is-hover { background: var(--hover) !important; }
+  .demo-table td.is-hover-cell { background: var(--hover); }
+  .demo-wrap { position: relative; padding-left: 0; }
+  .demo-fiche { position: relative !important; inset: auto !important; width: 396px; height: 560px; }
+  .demo-sheet { position: relative !important; left: auto !important; top: auto !important; transform: none !important; opacity: 1 !important; pointer-events: auto !important; width: 420px; }
+  .demo-toast { animation: none; }
+  .sidebar-demo { position: relative !important; inset: auto !important; height: 420px; }
+  .score-demo { display: flex; gap: 18px; align-items: center; }
+</style>
+<script src="../commun.js"></script>
+<script src="../donnees.js"></script>
+</head>
+<body data-etats="normal">
+<div class="glow glow-cool" aria-hidden="true"></div>
+
+
+<main class="page">
+  <header class="page-header veil">
+    <div class="page-heading">
+      <h1 class="page-title">Composants</h1>
+      <p class="page-subtitle">Chaque composant avec ses états. Les valeurs sont dans tokens.css, les règles dans DESIGN.md.</p>
+    </div>
+  </header>
+  <div class="page-body">
+    <div class="grid">
+
+      <section class="spec lens wide" aria-labelledby="c-btn">
+        <h2 id="c-btn">Bouton</h2>
+        <p>Principal (encre), secondaire (lentille), discret, destructif. Appui : échelle 0,96 en 80 ms, retour à ressort en 350 ms.</p>
+        <div class="variants">
+          <div class="variant"><button class="btn btn-primary"><i data-icon="play" class="ic-md"></i>Lancer</button><small>Principal</small></div>
+          <div class="variant"><button class="btn btn-lens"><i data-icon="eye"></i>Voir l’aperçu</button><small>Secondaire</small></div>
+          <div class="variant"><button class="btn">Annuler</button><small>Discret</small></div>
+          <div class="variant"><button class="btn is-hover">Annuler</button><small>Discret, survol</small></div>
+          <div class="variant"><button class="btn btn-lens is-focus">Focus clavier</button><small>Focus</small></div>
+          <div class="variant"><button class="btn btn-danger"><i data-icon="trash"></i>Retirer</button><small>Destructif</small></div>
+          <div class="variant"><button class="btn btn-primary btn-danger">Désactiver le mode test</button><small>Destructif principal</small></div>
+          <div class="variant"><button class="btn btn-primary" disabled>Lancer</button><small>Désactivé</small></div>
+          <div class="variant"><button class="btn btn-lens is-loading"><span class="spinner" aria-hidden="true"></span>Test en cours…</button><small>En cours</small></div>
+          <div class="variant"><button class="btn btn-sm btn-lens">Petit</button><small>Petit, 26 px</small></div>
+          <div class="variant"><button class="btn btn-lg btn-primary">Grand</button><small>Grand, 42 px</small></div>
+          <div class="variant"><button class="btn btn-round lens" aria-label="Fermer"><i data-icon="x" class="ic-md"></i></button><small>Rond</small></div>
+          <div class="variant"><div class="capsule glass"><button class="btn"><i data-icon="route"></i>Tournée terrain</button><span class="capsule-divider"></span><button class="btn"><i data-icon="download"></i>Exporter</button></div><small>Capsule de verre</small></div>
+        </div>
+      </section>
+
+      <section class="spec lens" aria-labelledby="c-field">
+        <h2 id="c-field">Champ</h2>
+        <p>Toujours un libellé visible. L’erreur s’affiche sous le champ, en phrase, avec la solution.</p>
+        <div class="variants" style="flex-direction: column; align-items: stretch">
+          <div class="field"><label class="label" for="f1">Normal</label><input class="input" id="f1" placeholder="Saint-Étienne"></div>
+          <div class="field"><label class="label" for="f2">Focus</label><input class="input is-focus" id="f2" value="smtp.example.com"></div>
+          <div class="field"><label class="label" for="f3">Erreur</label><input class="input" id="f3" value="smtp.exemple" aria-invalid="true" aria-describedby="f3e"><span class="error-text" id="f3e"><i data-icon="alert" class="ic-sm"></i>Adresse de serveur incomplète : il manque le domaine, par exemple smtp.example.com.</span></div>
+          <div class="field"><label class="label" for="f4">Désactivé</label><input class="input" id="f4" value="camille@example.com" disabled></div>
+          <div class="search-field glass"><i data-icon="search" class="muted"></i><span class="chip"><span>Zone&nbsp;: centre-ville</span><button class="chip-x" aria-label="Retirer"><i data-icon="x" class="ic-sm"></i></button></span><input aria-label="Recherche" placeholder="Nom, rue, téléphone"></div>
+        </div>
+      </section>
+
+      <section class="spec lens" aria-labelledby="c-check">
+        <h2 id="c-check">Case à cocher et interrupteur</h2>
+        <p>La coche apparaît avec le ressort vif. L’interrupteur glisse avec le même ressort.</p>
+        <div class="variants">
+          <label class="variant"><input class="check" type="checkbox"><small>Décochée</small></label>
+          <label class="variant"><input class="check" type="checkbox" checked><small>Cochée</small></label>
+          <label class="variant"><input class="check" type="checkbox" id="ind"><small>Partielle</small></label>
+          <label class="variant"><input class="check" type="checkbox" checked disabled><small>Désactivée</small></label>
+          <label class="variant"><input class="check is-focus" type="checkbox"><small>Focus</small></label>
+        </div>
+        <div class="variants">
+          <label class="variant"><input class="switch" type="checkbox"><small>Éteint</small></label>
+          <label class="variant"><input class="switch" type="checkbox" checked><small>Allumé</small></label>
+          <label class="variant"><input class="switch" type="checkbox" disabled><small>Désactivé</small></label>
+          <label class="variant"><input class="switch is-focus" type="checkbox" checked><small>Focus</small></label>
+        </div>
+        <div class="variants">
+          <div class="variant" style="width: 100%"><input class="range" type="range" value="2" min="0.5" max="10" step="0.5" style="--fill: 15.8%" aria-label="Rayon"><small>Curseur</small></div>
+        </div>
+      </section>
+
+      <section class="spec lens" aria-labelledby="c-seg">
+        <h2 id="c-seg">Contrôle segmenté</h2>
+        <p>Une pastille de verre glisse sous l’option choisie (ressort vif, 620 ms). Cliquez pour voir.</p>
+        <div class="variants" style="flex-direction: column; align-items: flex-start">
+          <div class="segmented" role="group" aria-label="Potentiel" style="width: 204px"><button aria-pressed="true">Fort</button><button aria-pressed="false">Moyen</button><button aria-pressed="false">Faible</button></div>
+          <div class="capsule glass"><div class="segmented in-capsule" role="group" aria-label="Affichage" style="width: 200px"><button aria-pressed="true"><i data-icon="table" class="ic-md"></i>Tableau</button><button aria-pressed="false"><i data-icon="map" class="ic-md"></i>Carte</button></div></div>
+          <div style="display: flex; gap: 4px"><button class="scope" aria-pressed="true">Tous</button><button class="scope" aria-pressed="false">Sans site</button><button class="scope" aria-pressed="false">Fort potentiel</button></div>
+        </div>
+      </section>
+
+      <section class="spec lens" aria-labelledby="c-badge">
+        <h2 id="c-badge">Badges d’état et de potentiel</h2>
+        <p>Seuls endroits avec de la couleur. L’état : point et mot colorés, cercle vide pour « Site non trouvé ». Le potentiel : seulement la graisse.</p>
+        <div class="variants">
+          <div class="variant"><span class="state state-none"><span>Site non trouvé</span></span><small>Site non trouvé</small></div>
+          <div class="variant"><span class="state state-broken"><span>Cassé</span></span><small>Cassé</small></div>
+          <div class="variant"><span class="state state-weak"><span>Faible</span></span><small>Faible</small></div>
+          <div class="variant"><span class="state state-ok"><span>Correct</span></span><small>Correct</small></div>
+        </div>
+        <div class="variants">
+          <div class="variant"><span class="pot-3">Fort</span><small>Fort, 600</small></div>
+          <div class="variant"><span class="pot-2">Moyen</span><small>Moyen, 400</small></div>
+          <div class="variant"><span class="pot-1">Faible</span><small>Faible, 400 gris</small></div>
+          <div class="variant"><span class="tag" style="margin: 0">Test</span><small>Étiquette</small></div>
+        </div>
+        <div class="variants score-demo">
+          <div class="variant"><div class="score"><svg viewBox="0 0 58 58" width="58" height="58" aria-hidden="true"><circle class="score-track" cx="29" cy="29" r="24" fill="none" stroke-width="5"></circle><circle class="score-arc" cx="29" cy="29" r="24" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" style="stroke: var(--state-broken); stroke-dashoffset: 123.7"></circle></svg><div class="score-num" style="--n: 18"></div></div><small>Score 18</small></div>
+          <div class="variant"><div class="score"><svg viewBox="0 0 58 58" width="58" height="58" aria-hidden="true"><circle class="score-track" cx="29" cy="29" r="24" fill="none" stroke-width="5"></circle><circle class="score-arc" cx="29" cy="29" r="24" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" style="stroke: var(--state-weak); stroke-dashoffset: 72.4"></circle></svg><div class="score-num" style="--n: 52"></div></div><small>Score 52</small></div>
+          <div class="variant"><div class="score"><svg viewBox="0 0 58 58" width="58" height="58" aria-hidden="true"><circle class="score-track" cx="29" cy="29" r="24" fill="none" stroke-width="5"></circle><circle class="score-arc" cx="29" cy="29" r="24" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" style="stroke: var(--state-ok); stroke-dashoffset: 18.1"></circle></svg><div class="score-num" style="--n: 88"></div></div><small>Score 88</small></div>
+          <div class="variant"><div class="score-none"><i data-icon="globe" class="ic-lg"></i></div><small>Pas de site</small></div>
+        </div>
+      </section>
+
+      <section class="spec lens wide" aria-labelledby="c-row">
+        <h2 id="c-row">Ligne de tableau</h2>
+        <p>36 px de haut, filet de 1 px. La sélection est une lentille de verre posée sous la ligne, qui glisse d’une ligne à l’autre et passe sous la fiche.</p>
+        <div class="table-wrap" style="margin-top: 14px">
+          <div class="lens-row lens" style="transform: translateY(68px); left: -8px"></div>
+          <table class="table demo-table" aria-label="Exemples de lignes">
+            <thead><tr><th scope="col" style="width: 26%; position: static">Nom</th><th scope="col" style="width: 18%; position: static">État du site</th><th scope="col" style="width: 10%; position: static; text-align: right">Score</th><th scope="col" style="width: 14%; position: static">Potentiel</th><th scope="col" style="width: 32%; position: static">Rôle</th></tr></thead>
+            <tbody>
+              <tr><td><button class="cell-name" tabindex="-1">Salon Atelier Nova</button></td><td><span class="state state-none"><span>Site non trouvé</span></span></td><td class="num-cell"></td><td><span class="pot-3">Fort</span></td><td class="muted">Normal</td></tr>
+              <tr class="is-selected"><td><button class="cell-name" tabindex="-1">Boulangerie Ferrand</button></td><td><span class="state state-broken"><span>Cassé</span></span></td><td class="num-cell">34</td><td><span class="pot-3">Fort</span></td><td class="muted">Sélectionnée</td></tr>
+              <tr><td class="is-hover-cell"><button class="cell-name" tabindex="-1">Le Petit Fauriel</button></td><td class="is-hover-cell"><span class="state state-weak"><span>Faible</span></span></td><td class="num-cell is-hover-cell">48</td><td class="is-hover-cell"><span class="pot-3">Fort</span></td><td class="muted is-hover-cell">Survol</td></tr>
+              <tr><td><button class="cell-name is-focus" tabindex="-1">Fleurs Mireille Royet</button></td><td><span class="state state-ok"><span>Correct</span></span></td><td class="num-cell">81</td><td><span class="pot-1">Faible</span></td><td class="muted">Focus clavier</td></tr>
+              <tr><td title="Institut de beauté et d’esthétique Les Jardins de Marie-Clémence"><button class="cell-name" tabindex="-1">Institut de beauté et d’esthétique Les Jardins de Marie-Clémence</button></td><td><span class="state state-weak"><span>Faible</span></span></td><td class="num-cell">52</td><td><span class="pot-2">Moyen</span></td><td class="muted">Texte long : points de suspension, nom complet au survol</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="spec lens" aria-labelledby="c-side">
+        <h2 id="c-side">Élément de barre latérale</h2>
+        <p>34 px. Courant : lentille de verre. Compteur et étiquette alignés à droite. Tâche en cours et mise à jour en bas.</p>
+        <div class="variants" style="align-items: flex-start">
+          <nav class="sidebar glass sidebar-demo" aria-label="Exemple de barre latérale">
+            <div class="sidebar-title">Prospection</div>
+            <div class="nav">
+              <a class="nav-item" href="#"><i data-icon="search"></i>Normal</a>
+              <a class="nav-item is-hover" href="#"><i data-icon="search"></i>Survol</a>
+              <a class="nav-item" href="#" aria-current="page"><i data-icon="table"></i>Courant<span class="nav-count num">14&#8239;212</span></a>
+              <a class="nav-item" href="#"><i data-icon="mail"></i>Avec étiquette<span class="tag">Test</span></a>
+              <a class="nav-item is-focus" href="#"><i data-icon="settings"></i>Focus</a>
+            </div>
+            <div class="task lens"><div class="task-head"><div class="task-title">Analyse des sites</div><button class="btn btn-xs" aria-label="Annuler"><i data-icon="x" class="ic-sm"></i></button></div><div class="progress"><div class="progress-fill" style="width: 61%"></div></div><div class="task-meta num">86 sur 140, environ 1 min</div></div>
+            <button class="update-link">Version 1.4 disponible, <strong>installer</strong></button>
+          </nav>
+        </div>
+      </section>
+
+      <section class="spec lens" aria-labelledby="c-prog">
+        <h2 id="c-prog">Barre de progression, squelette, bannières</h2>
+        <p>Un reflet parcourt la partie remplie en 2,4 s. Il s’arrête quand le système demande moins d’animations.</p>
+        <div class="variants" style="flex-direction: column; align-items: stretch">
+          <div class="variant" style="align-items: stretch"><div class="progress"><div class="progress-fill" style="width: 61%"></div></div><small>Déterminée, 4 px</small></div>
+          <div class="variant" style="align-items: stretch"><div class="progress progress-lg"><div class="progress-fill" style="width: 32%"></div></div><small>Déterminée, 6 px</small></div>
+          <div class="variant" style="align-items: stretch"><div class="progress progress-indeterminate"><div class="progress-fill"></div></div><small>Indéterminée</small></div>
+          <div class="variant" style="align-items: stretch"><span class="skeleton" style="width: 70%"></span><span class="skeleton" style="width: 45%"></span><small>Squelette</small></div>
+          <div class="banner banner-error lens"><i data-icon="wifiOff"></i><div class="banner-text"><strong>Pas de connexion.</strong> 54 sites restent à analyser.</div><button class="btn btn-sm btn-lens">Réessayer</button></div>
+          <div class="banner banner-test lens"><i data-icon="mail"></i><div class="banner-text"><strong>Mode test activé.</strong> Les envois partent vers camille@example.com.</div><button class="btn btn-sm btn-lens">Désactiver…</button></div>
+        </div>
+      </section>
+
+      <section class="spec lens" aria-labelledby="c-fiche">
+        <h2 id="c-fiche">Panneau latéral (fiche)</h2>
+        <p>Verre fort, rayon 26 px, 10 px du bord. Entre par la droite et ressort par la droite. Son contenu entre bloc par bloc.</p>
+        <div class="variants">
+          <aside class="fiche glass glass-strong demo-fiche" aria-label="Exemple de fiche">
+            <div class="fiche-scroll"><div class="blocks-a">
+              <div class="fiche-head enter" style="--i: 0"><div style="flex: 1"><h3 class="fiche-name">Boulangerie Ferrand</h3><p class="fiche-sub">Boulangerie, 14 rue Michelet</p></div><button class="btn btn-round lens" aria-label="Fermer"><i data-icon="x" class="ic-md"></i></button></div>
+              <div class="tiles enter" style="--i: 1"><button class="tile tile-primary"><i data-icon="phone"></i>Appeler</button><button class="tile"><i data-icon="globe"></i>Site web</button><button class="tile" aria-disabled="true"><i data-icon="mail"></i>Email</button><button class="tile"><i data-icon="refresh"></i>Réanalyser</button></div>
+              <div class="fiche-section enter" style="--i: 2"><h4 class="group-title">Démarchage</h4><div class="group lens"><div class="row"><span class="row-label">Statut Notion</span><span class="row-value">À contacter</span></div><div class="row"><span class="row-label">Assigné à</span><span class="row-value">Yanis B.</span></div><div class="row"><span class="row-label">Relance</span><span class="row-value">Aucune</span></div></div></div>
+            </div></div>
+          </aside>
+          <small class="hint" style="max-width: 120px">Tuile « Email » désactivée : opacité 0,4.</small>
+        </div>
+      </section>
+
+      <section class="spec lens" aria-labelledby="c-sheet">
+        <h2 id="c-sheet">Feuille modale et toast</h2>
+        <p>La feuille sort du haut avec le ressort vif, sur un voile. Le toast monte de 16 px avec le même ressort et part en 200 ms.</p>
+        <div class="variants">
+          <button class="btn btn-lens" data-open-sheet="sheet-demo">Ouvrir une feuille</button>
+          <button class="btn btn-lens" id="t1">Toast info</button>
+          <button class="btn btn-lens" id="t2">Toast succès</button>
+          <button class="btn btn-lens" id="t3">Toast erreur</button>
+        </div>
+        <div class="variants" style="flex-direction: column; align-items: flex-start">
+          <div class="sheet demo-sheet" role="group" aria-label="Exemple de feuille"><p class="sheet-title">Envoyer 13 emails ?</p><p class="sheet-text">Mode test : les 13 emails partiront vers camille@example.com, pas vers les commerces.</p><div class="sheet-actions"><button class="btn">Annuler</button><button class="btn btn-primary"><i data-icon="send"></i>Envoyer 13 emails</button></div></div>
+          <div class="toast demo-toast"><i data-icon="check"></i><span>Fiche d’appel copiée.</span><button class="btn btn-round" aria-label="Fermer"><i data-icon="x" class="ic-md"></i></button></div>
+        </div>
+      </section>
+
+      <section class="spec lens" aria-labelledby="c-empty">
+        <h2 id="c-empty">État vide</h2>
+        <p>Icône dans une lentille, titre, une phrase qui dit quoi faire, un seul bouton.</p>
+        <div class="empty" style="padding: 24px 0 8px">
+          <div class="empty-icon lens"><i data-icon="storefront" class="ic-xl"></i></div>
+          <p class="empty-title">Aucun commerce pour l’instant</p>
+          <p class="empty-text">Une recherche trouve les commerces d’une zone, puis analyse leur site.</p>
+          <button class="btn btn-primary btn-lg"><i data-icon="search"></i>Lancer une recherche</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="sheet" id="sheet-demo" role="dialog" aria-modal="true" aria-labelledby="sd" aria-hidden="true">
+  <h2 class="sheet-title" id="sd">Désactiver le mode test ?</h2>
+  <p class="sheet-text">Les prochains envois partiront vraiment vers les commerces. Pour confirmer, tapez ENVOYER.</p>
+  <div class="sheet-body"><div class="field"><label class="label" for="w">Mot de confirmation</label><input class="input" id="w" autocomplete="off"></div></div>
+  <div class="sheet-actions"><button class="btn" data-close-sheet>Garder le mode test</button><button class="btn btn-primary btn-danger" disabled>Désactiver le mode test</button></div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.getElementById("ind").indeterminate = true;
+  document.getElementById("t1").addEventListener("click", function () { toast({ text: "La version 1.4 s’installera à la prochaine fermeture de l’app." }); });
+  document.getElementById("t2").addEventListener("click", function () { toast({ text: "Filtre « Cassés du centre-ville » enregistré.", kind: "success" }); });
+  document.getElementById("t3").addEventListener("click", function () { toast({ text: "Échec : smtp.example.com refuse le mot de passe d’application.", kind: "error", action: "Vérifier" }); });
+});
+</script>
+</body>
+</html>

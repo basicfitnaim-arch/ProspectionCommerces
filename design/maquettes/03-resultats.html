@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résultats, Prospection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../commun.css">
+<style>
+  /* Gabarit propre à l'écran Résultats (plan C) */
+  .results { --lane: var(--fiche-lane); position: fixed; z-index: 1; top: 0; bottom: 0; left: var(--content-left); right: 0; }
+  .results.is-wide { --lane: 24px; }
+  .scroller { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; }
+  .wrap { position: relative; padding: 188px var(--lane) 24px 20px; transition: padding var(--dur-settle) var(--ease-settle); }
+  .results-header { position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 188px; padding: 22px var(--lane) 0 var(--content-pad-x); transition: padding var(--dur-settle) var(--ease-settle); }
+  .hdr-row { display: flex; align-items: center; gap: 10px; }
+  .chips { display: flex; gap: 6px; min-width: 0; }
+  .chips .chip { max-width: 300px; }
+  .chips .chip > span { overflow: hidden; text-overflow: ellipsis; }
+  .scopes { display: flex; align-items: center; gap: 4px; margin: 12px 0 0 -2px; }
+  .filter-count { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--ink); color: var(--on-ink); font-size: 11px; line-height: 18px; font-weight: 600; }
+  .filters-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+  .filters-grid h3 { margin-bottom: 6px; font-size: var(--text-caption); font-weight: var(--weight-semibold); color: var(--text-2); }
+  .filters-foot { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--sep); }
+  .map-area { position: fixed; inset: 0; z-index: 0; }
+  .map .leaflet-bottom.leaflet-left { left: 252px; bottom: 12px; }
+  .map .leaflet-control-zoom { margin: 0 0 8px !important; }
+  .float-banner { position: absolute; z-index: 4; left: 20px; right: var(--lane); bottom: 56px; max-width: 620px; margin: 0 auto; }
+  #pop-filtres { z-index: 70; }
+  .page-subtitle { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .table { max-width: 1760px; }
+  /* Fenêtre étroite : la fiche passe en surimpression au lieu de réserver sa colonne */
+  @media (max-width: 1279px) { .results { --lane: 24px; } .fiche { top: 196px; } }
+  .tr-skeleton td { border-bottom-color: transparent; }
+  .spacer td { padding: 0; border: 0; }
+  body[data-etat="vide"] .table, body[data-etat="vide"] .lens-row { display: none; }
+  body[data-etat="chargement"] #ficheBody { display: none; }
+  .view-carte .scroller { visibility: hidden; }
+  .view-carte .results { pointer-events: none; }
+  .view-carte .results-header, .view-carte .float-banner { pointer-events: auto; }
+  .popup-name { font-weight: var(--weight-semibold); }
+  .popup-meta { margin-top: 2px; color: var(--text-2); }
+</style>
+<script src="../commun.js"></script>
+<script src="../donnees.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" defer></script>
+</head>
+<body data-etats="normal vide chargement erreur cle longue long">
+
+<div class="glow glow-cool" aria-hidden="true"></div>
+<div class="glow glow-state" id="glow" aria-hidden="true"></div>
+<div class="map-area" id="mapArea" hidden><div class="map" id="map"></div><div class="map-fallback" id="mapFallback" hidden><div class="empty"><div class="empty-icon lens"><i data-icon="wifiOff" class="ic-xl"></i></div><p class="empty-title">Carte indisponible</p><p class="empty-text">Les tuiles OpenStreetMap ne se chargent pas sans connexion. Le tableau reste utilisable.</p></div></div></div>
+
+<nav id="sidebar" data-current="resultats"></nav>
+
+<main class="results" id="results">
+  <div class="scroller" id="scroller">
+    <div class="wrap" id="wrap">
+      <div class="lens-row lens" id="lensRow" aria-hidden="true"></div>
+      <table class="table" id="table" style="--sticky-top: 188px" aria-label="Commerces">
+        <thead>
+          <tr>
+            <th scope="col" style="width: 21%">Nom</th>
+            <th scope="col" style="width: 11%">Catégorie</th>
+            <th scope="col" style="width: 15%">Adresse</th>
+            <th scope="col" style="width: 14%">Téléphone</th>
+            <th scope="col" style="width: 15%">État du site</th>
+            <th scope="col" style="width: 5%; text-align: right">Score</th>
+            <th scope="col" style="width: 8%" class="is-sorted" aria-sort="descending"><span class="th-inner">Potentiel<i data-icon="arrowDown" class="ic-sm"></i></span></th>
+            <th scope="col" style="width: 11%">Statut</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty" data-show="vide">
+        <div class="empty-icon lens"><i data-icon="storefront" class="ic-xl"></i></div>
+        <p class="empty-title">Aucun commerce pour l’instant</p>
+        <p class="empty-text">Une recherche trouve les commerces d’une zone dans OpenStreetMap, puis analyse leur site. Les résultats arrivent ici.</p>
+        <a class="btn btn-primary btn-lg" href="02-recherche.html"><i data-icon="search"></i>Lancer une recherche</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="float-banner banner banner-error glass" data-show="erreur" role="alert">
+    <i data-icon="wifiOff"></i>
+    <div class="banner-text"><strong>Analyse en pause, pas de connexion.</strong> 54 sites restent à analyser. Le tableau reste utilisable.</div>
+    <button class="btn btn-sm btn-lens" id="retryBtn">Réessayer</button>
+  </div>
+
+  <header class="results-header veil" id="hdr">
+    <div class="hdr-row">
+      <div class="page-heading">
+        <h1 class="page-title">Résultats</h1>
+        <p class="page-subtitle num" id="count"></p>
+      </div>
+      <div class="capsule glass">
+        <div class="segmented in-capsule" id="viewSeg" role="group" aria-label="Affichage">
+          <button aria-pressed="true" data-value="table"><i data-icon="table" class="ic-md"></i>Tableau</button>
+          <button aria-pressed="false" data-value="carte"><i data-icon="map" class="ic-md"></i>Carte</button>
+        </div>
+      </div>
+      <div class="capsule glass">
+        <a class="btn" href="04-tournee-terrain.html"><i data-icon="route"></i>Tournée terrain</a>
+        <span class="capsule-divider" aria-hidden="true"></span>
+        <button class="btn" id="exportBtn"><i data-icon="download"></i>Exporter en CSV</button>
+      </div>
+    </div>
+    <div class="hdr-row" style="margin-top: 16px">
+      <div class="search-field glass" style="flex: 1; min-width: 0">
+        <i data-icon="search" class="muted"></i>
+        <span class="chips" id="chips"></span>
+        <input type="search" id="q" aria-label="Rechercher un commerce" placeholder="Nom, rue, téléphone">
+      </div>
+      <button class="btn btn-lg glass" data-popover="pop-filtres" aria-expanded="false" aria-controls="pop-filtres"><i data-icon="filter"></i>Filtres<span class="filter-count num" id="filterCount" hidden></span></button>
+    </div>
+    <div class="scopes" role="group" aria-label="Filtres enregistrés" id="scopes"></div>
+  </header>
+</main>
+
+<div class="popover" id="pop-filtres" role="dialog" aria-label="Filtres" style="width: 560px">
+  <div class="filters-grid" id="filtersGrid"></div>
+  <div class="filters-foot">
+    <button class="btn btn-sm" id="resetFilters">Tout réinitialiser</button>
+    <button class="btn btn-sm btn-primary" id="applyFilters">Appliquer</button>
+  </div>
+</div>
+
+<aside class="fiche glass glass-strong" id="fiche" aria-label="Fiche du commerce">
+  <div class="fiche-scroll">
+    <div id="ficheBody" class="blocks-a">
+      <div class="fiche-head enter" style="--i: 0">
+        <div style="flex: 1; min-width: 0">
+          <h2 class="fiche-name" id="fName"></h2>
+          <p class="fiche-sub" id="fSub"></p>
+        </div>
+        <button class="btn btn-round lens" id="fClose" aria-label="Fermer la fiche"><i data-icon="x" class="ic-md"></i></button>
+      </div>
+      <div class="tiles enter" style="--i: 1">
+        <button class="tile tile-primary" id="tCall"><i data-icon="phone"></i>Appeler</button>
+        <button class="tile" id="tSite" aria-label="Ouvrir le site web"><i data-icon="globe"></i>Site web</button>
+        <a class="tile" id="tMail" href="05-emails.html" aria-label="Préparer un email" style="text-decoration: none"><i data-icon="mail"></i>Email</a>
+        <button class="tile" id="tScan"><i data-icon="refresh"></i>Réanalyser</button>
+      </div>
+      <div class="fiche-section enter" data-show="cle" style="--i: 1">
+        <div class="banner lens">
+          <i data-icon="key"></i>
+          <div class="banner-text"><strong>Clé API manquante.</strong> Sans elle, l’app ne peut pas rédiger d’email.</div>
+          <a class="btn btn-sm btn-lens" href="08-reglages.html?etat=cle">Ajouter</a>
+        </div>
+      </div>
+
+      <section class="fiche-section enter" style="--i: 2" aria-labelledby="g-site">
+        <h3 class="group-title" id="g-site">Site web</h3>
+        <div class="group lens">
+          <div class="row" style="gap: 14px; padding-top: 14px; padding-bottom: 14px">
+            <div class="score" id="fScore">
+              <svg viewBox="0 0 58 58" width="58" height="58" aria-hidden="true">
+                <circle class="score-track" cx="29" cy="29" r="24" fill="none" stroke-width="5"></circle>
+                <circle class="score-arc" id="fArc" cx="29" cy="29" r="24" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8"></circle>
+              </svg>
+              <div class="score-num" id="fNum" aria-hidden="true"></div>
+              <span class="sr" id="fScoreText"></span>
+            </div>
+            <div class="score-none" id="fNoSite" hidden><i data-icon="globe" class="ic-lg"></i></div>
+            <div class="row-label">
+              <div style="font-size: var(--text-headline); font-weight: var(--weight-semibold)"><span class="state" id="fState"><span></span></span></div>
+              <div class="hint" id="fWhen" style="margin-top: 3px"></div>
+            </div>
+          </div>
+          <div id="fPbs"></div>
+        </div>
+      </section>
+
+      <section class="fiche-section enter" style="--i: 3" aria-labelledby="g-dem">
+        <h3 class="group-title" id="g-dem">Démarchage</h3>
+        <div class="group lens">
+          <div class="row">
+            <span class="row-label">Potentiel</span>
+            <div class="segmented" id="fPot" role="group" aria-label="Potentiel" style="width: 204px">
+              <button aria-pressed="true" data-value="3">Fort</button>
+              <button aria-pressed="false" data-value="2">Moyen</button>
+              <button aria-pressed="false" data-value="1">Faible</button>
+            </div>
+          </div>
+          <div class="row"><span class="row-label">Statut Notion</span><button class="btn btn-sm muted" style="margin-right: -8px; font-weight: 400"><span id="fStatut"></span><i data-icon="updown" class="ic-sm"></i></button></div>
+          <div class="row"><span class="row-label">Assigné à</span><span class="row-value" id="fWho"></span></div>
+          <div class="row"><span class="row-label">Relance</span><span class="row-value" id="fRel"></span></div>
+        </div>
+      </section>
+
+      <section class="fiche-section enter" style="--i: 4" aria-labelledby="g-appel">
+        <div class="group-head">
+          <h3 class="group-title" id="g-appel">Fiche d’appel</h3>
+          <button class="btn btn-sm muted" id="copyBtn"><i data-icon="copy" class="ic-md"></i>Copier</button>
+        </div>
+        <div class="group lens">
+          <div class="row row-stack" style="line-height: 1.5; padding-top: 12px; padding-bottom: 12px">
+            <p style="margin-bottom: 6px"><span class="muted">Accroche.</span> <span id="fF1"></span></p>
+            <p style="margin-bottom: 6px"><span class="muted">Constat.</span> <span id="fF2"></span></p>
+            <p><span class="muted">Question.</span> <span id="fF3"></span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="fiche-section enter" style="--i: 5" aria-labelledby="g-coord">
+        <h3 class="group-title" id="g-coord">Coordonnées</h3>
+        <div class="group lens">
+          <div class="row row-stack"><span class="label">Téléphone</span><div class="num" id="fTel"></div></div>
+          <div class="row row-stack"><span class="label">Adresse</span><div id="fAddr"></div></div>
+          <div class="row row-stack"><span class="label">Site</span><div id="fSite" style="overflow-wrap: anywhere"></div></div>
+        </div>
+      </section>
+
+      <section class="fiche-section enter" style="--i: 6; margin-bottom: 12px">
+        <h3 class="group-title"><label for="fNote">Note</label></h3>
+        <div class="group lens">
+          <textarea id="fNote" placeholder="Ajouter une note pour l’équipe" style="display: block; width: 100%; min-height: 72px; resize: vertical; padding: 12px 16px; border: 0; border-radius: var(--radius-group); background: none; line-height: 1.45"></textarea>
+        </div>
+      </section>
+    </div>
+
+    <div data-show="chargement" aria-hidden="true" style="padding: 26px 24px">
+      <span class="skeleton" style="width: 70%; height: 20px"></span>
+      <span class="skeleton" style="width: 45%; margin-top: 10px"></span>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 24px 0">
+        <span class="skeleton" style="height: 64px; border-radius: 16px"></span><span class="skeleton" style="height: 64px; border-radius: 16px"></span><span class="skeleton" style="height: 64px; border-radius: 16px"></span><span class="skeleton" style="height: 64px; border-radius: 16px"></span>
+      </div>
+      <span class="skeleton" style="height: 220px; border-radius: 16px"></span>
+      <span class="skeleton" style="height: 160px; border-radius: 16px; margin-top: 20px"></span>
+    </div>
+  </div>
+</aside>
+
+<div class="sheet" id="sheet-save" role="dialog" aria-modal="true" aria-labelledby="save-title" aria-hidden="true">
+  <h2 class="sheet-title" id="save-title">Enregistrer ce filtre</h2>
+  <p class="sheet-text">Il apparaîtra à côté de « Tous » et gardera la zone, les filtres et la recherche en cours.</p>
+  <div class="sheet-body">
+    <div class="field"><label class="label" for="saveName">Nom du filtre</label><input class="input" id="saveName" value="Cassés du centre-ville"></div>
+  </div>
+  <div class="sheet-actions">
+    <button class="btn" data-close-sheet>Annuler</button>
+    <button class="btn btn-primary" id="saveConfirm">Enregistrer</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const D = window.DONNEES, App = window.App;
+  const $ = function (id) { return document.getElementById(id); };
+  const HEAD = 188 + 32, ROW = 36, CIRC = 150.8;
+  const ALL_ETATS = ["casse", "faible", "nt", "ok"], ALL_POTS = [3, 2, 1];
+  const state = {
+    data: D.commerces, sel: 1, open: true, scope: "tous", q: "", pots: {},
+    filters: { cat: null, etat: null, pot: null, st: null }, view: "table",
+    rowAnim: 0, ficheAnim: 0, loading: false, zone: "centre-ville", custom: []
+  };
+  let rows = [], longCache = null;
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function potOf(r) { return state.pots[r.id] || r.p; }
+  function fmt(n) { return n.toLocaleString("fr-FR"); }
+  const SCOPES = [
+    { id: "tous", label: "Tous", f: null },
+    { id: "sans", label: "Sans site", f: function (r) { return r.e === "nt"; } },
+    { id: "fort", label: "Fort potentiel", f: function (r) { return potOf(r) === 3; } },
+    { id: "relance", label: "À relancer cette semaine", f: function (r) { return r.st === "À relancer"; } }
+  ];
+  function allScopes() { return SCOPES.concat(state.custom); }
+
+  /* ---- Filtrage --------------------------------------------------------------- */
+  function compute() {
+    const sc = allScopes().find(function (s) { return s.id === state.scope; }) || SCOPES[0];
+    const f = state.filters, q = state.q.trim().toLowerCase();
+    rows = state.data.filter(function (r) {
+      if (sc.f && !sc.f(r)) return false;
+      if (f.cat && f.cat.indexOf(r.cat) < 0) return false;
+      if (f.etat && f.etat.indexOf(r.e) < 0) return false;
+      if (f.pot && f.pot.indexOf(potOf(r)) < 0) return false;
+      if (f.st && f.st.indexOf(r.st) < 0) return false;
+      if (q && (r.n + " " + r.a + " " + r.t).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+
+  /* ---- Tableau ----------------------------------------------------------------- */
+  function rowHTML(r, i) {
+    const sel = r.id === state.sel;
+    const p = potOf(r);
+    return '<tr data-id="' + r.id + '"' + (sel ? ' class="is-selected" aria-selected="true"' : "") + ' style="--i:' + i + '">' +
+      '<td title="' + esc(r.n) + '"><button class="cell-name" tabindex="' + (sel ? 0 : -1) + '">' + esc(r.n) + "</button></td>" +
+      '<td class="muted">' + esc(r.c) + "</td>" +
+      '<td class="muted">' + esc(r.a) + "</td>" +
+      '<td class="num">' + esc(r.t) + "</td>" +
+      '<td><span class="state ' + D.ETAT_CLASSE[r.e] + '"><span>' + D.ETATS[r.e] + "</span></span></td>" +
+      '<td class="num-cell">' + (r.s == null ? "" : r.s) + "</td>" +
+      '<td><span class="pot-' + p + '">' + D.POTENTIELS[p] + "</span></td>" +
+      '<td class="muted">' + esc(r.st) + "</td></tr>";
+  }
+  function skeletonHTML() {
+    let h = "";
+    const w = [[70, 60, 70, 80, 60, 40, 50, 70], [55, 50, 80, 80, 70, 40, 40, 60], [80, 70, 60, 80, 50, 40, 50, 70]];
+    for (let i = 0; i < 16; i++) {
+      h += '<tr class="tr-skeleton">';
+      w[i % 3].forEach(function (x) { h += '<td><span class="skeleton" style="width:' + x + '%"></span></td>'; });
+      h += "</tr>";
+    }
+    return h;
+  }
+  function virtualWindow() {
+    const sc = $("scroller"), top = Math.max(0, sc.scrollTop - HEAD), h = sc.clientHeight;
+    const start = Math.max(0, Math.floor(top / ROW) - 10);
+    const end = Math.min(rows.length, Math.ceil((top + h) / ROW) + 10);
+    return [start, end];
+  }
+  function renderRows(animate) {
+    const tb = $("tbody");
+    if (state.loading) { tb.className = ""; tb.innerHTML = skeletonHTML(); updateLens(); return; }
+    if (rows.length > 400) {
+      const w = virtualWindow();
+      let h = '<tr class="spacer" aria-hidden="true"><td colspan="8" style="height:' + w[0] * ROW + 'px"></td></tr>';
+      for (let i = w[0]; i < w[1]; i++) h += rowHTML(rows[i], 0);
+      h += '<tr class="spacer" aria-hidden="true"><td colspan="8" style="height:' + (rows.length - w[1]) * ROW + 'px"></td></tr>';
+      tb.className = "";
+      tb.innerHTML = h;
+    } else {
+      if (animate) { state.rowAnim++; tb.className = state.rowAnim % 2 ? "rows-b" : "rows-a"; }
+      tb.innerHTML = rows.map(function (r, i) { return rowHTML(r, Math.min(i, 14)); }).join("");
+    }
+    updateLens();
+  }
+  function updateLens() {
+    const idx = rows.findIndex(function (r) { return r.id === state.sel; });
+    const lens = $("lensRow");
+    lens.style.transform = "translateY(" + (HEAD + Math.max(idx, 0) * ROW) + "px)";
+    lens.style.opacity = idx < 0 || state.loading ? "0" : "1";
+  }
+
+  /* ---- En-tête ----------------------------------------------------------------- */
+  function renderHeader() {
+    const total = state.data.length > 400 ? state.data.length : 14212;
+    $("count").textContent = state.loading ? "Chargement des commerces…" :
+      !state.data.length ? "Aucun commerce dans la base" :
+      (rows.length ? fmt(rows.length) + (rows.length > 1 ? " commerces" : " commerce") : "Aucun commerce") + " sur " + fmt(total) + ", Saint-Étienne";
+    const chips = [{ k: "zone", t: "Zone : " + state.zone }];
+    const f = state.filters;
+    if (f.cat) chips.push({ k: "cat", t: "Catégorie : " + f.cat.join(", ") });
+    if (f.etat) chips.push({ k: "etat", t: "État : " + f.etat.map(function (e) { return D.ETATS[e]; }).join(", ") });
+    if (f.pot) chips.push({ k: "pot", t: "Potentiel : " + f.pot.map(function (p) { return D.POTENTIELS[p]; }).join(", ") });
+    if (f.st) chips.push({ k: "st", t: "Statut : " + f.st.join(", ") });
+    $("chips").innerHTML = chips.map(function (c) {
+      return '<span class="chip" title="' + esc(c.t) + '"><span>' + esc(c.t).replace(" : ", "&nbsp;: ") + '</span><button class="chip-x" data-chip="' + c.k + '" aria-label="Retirer le filtre ' + esc(c.t) + '">' + App.icon("x", "ic-sm") + "</button></span>";
+    }).join("");
+    const n = ["cat", "etat", "pot", "st"].filter(function (k) { return f[k]; }).length;
+    $("filterCount").hidden = !n;
+    $("filterCount").textContent = n;
+    $("scopes").innerHTML = allScopes().map(function (s) {
+      return '<button class="scope" data-scope="' + s.id + '" aria-pressed="' + (s.id === state.scope) + '">' + esc(s.label) + "</button>";
+    }).join("") + '<button class="scope" data-open-sheet="sheet-save" style="color:var(--text)">' + App.icon("plus", "ic-md") + "Enregistrer ce filtre</button>";
+  }
+
+  /* ---- Fiche ------------------------------------------------------------------- */
+  function current() { return state.data.find(function (r) { return r.id === state.sel; }) || rows[0] || state.data[0]; }
+  function renderFiche(animate) {
+    const fiche = $("fiche"), res = $("results");
+    const cur = current();
+    const open = state.open && !!cur;
+    fiche.classList.toggle("is-closed", !open);
+    res.classList.toggle("is-wide", !open);
+    fiche.inert = !open;
+    if (!cur) return;
+    if (animate) { state.ficheAnim++; $("ficheBody").className = state.ficheAnim % 2 ? "blocks-b" : "blocks-a"; }
+    const has = cur.e !== "nt", p = potOf(cur), low = function (s) { return s.charAt(0).toLowerCase() + s.slice(1); };
+    $("fName").textContent = cur.n;
+    $("fSub").textContent = cur.c + ", " + cur.a;
+    $("fScore").hidden = !has;
+    $("fNoSite").hidden = has;
+    const st = $("fState");
+    st.className = "state " + D.ETAT_CLASSE[cur.e];
+    st.firstChild.textContent = D.ETATS[cur.e];
+    $("fWhen").textContent = has ? "Analysé le 12 décembre 2026" : "Recherche du 12 décembre 2026";
+    $("glow").style.backgroundColor = D.ETAT_COULEUR[cur.e];
+    $("fArc").style.stroke = D.ETAT_COULEUR[cur.e];
+    $("fArc").style.strokeDashoffset = (CIRC * (1 - (cur.s || 0) / 100)).toFixed(1);
+    $("fNum").style.setProperty("--n", cur.s || 0);
+    $("fScoreText").textContent = "Score " + (cur.s || 0) + " sur 100";
+    const pbs = has ? cur.pb : ["Aucun site trouvé", "Fiche Google sans lien vers un site"];
+    $("fPbs").innerHTML = pbs.map(function (t) { return '<div class="row"><span class="row-label">' + esc(t) + "</span></div>"; }).join("");
+    const seg = $("fPot");
+    if (seg.selectIndex) seg.selectIndex(ALL_POTS.indexOf(p), true);
+    $("fStatut").textContent = cur.st;
+    $("fWho").textContent = cur.who;
+    $("fRel").textContent = cur.rel || "Aucune";
+    const constat = has ? pbs.slice(0, 2).map(low).join(", ") + "." : "aucun site trouvé, seule la fiche Google existe.";
+    $("fF1").textContent = "Demander le ou la gérante de " + cur.n + ".";
+    $("fF2").textContent = constat.charAt(0).toUpperCase() + constat.slice(1);
+    $("fF3").textContent = has ? "« Votre site vous amène-t-il des clients aujourd’hui ? »" : "« Comment vos clients vous trouvent-ils aujourd’hui ? »";
+    $("fTel").textContent = cur.t || "Aucun numéro trouvé";
+    $("fAddr").textContent = cur.a + ", 42000 Saint-Étienne";
+    $("fSite").textContent = cur.w || "Aucun site trouvé";
+    $("tCall").setAttribute("aria-disabled", cur.t ? "false" : "true");
+    $("tSite").setAttribute("aria-disabled", cur.w ? "false" : "true");
+    $("tMail").setAttribute("aria-disabled", document.body.dataset.etat === "cle" || !cur.mail ? "true" : "false");
+    $("tScan").setAttribute("aria-disabled", cur.w ? "false" : "true");
+    if (map) highlightPin();
+  }
+
+  /* ---- Sélection ------------------------------------------------------------------ */
+  function select(id, opts) {
+    opts = opts || {};
+    const changed = id !== state.sel || !state.open;
+    state.sel = id; state.open = true;
+    const tb = $("tbody");
+    tb.querySelectorAll("tr.is-selected").forEach(function (tr) { tr.classList.remove("is-selected"); tr.removeAttribute("aria-selected"); const b = tr.querySelector(".cell-name"); if (b) b.tabIndex = -1; });
+    const tr = tb.querySelector('tr[data-id="' + id + '"]');
+    if (tr) { tr.classList.add("is-selected"); tr.setAttribute("aria-selected", "true"); const b = tr.querySelector(".cell-name"); b.tabIndex = 0; if (opts.focus) b.focus({ preventScroll: true }); }
+    updateLens();
+    if (opts.scroll) {
+      const idx = rows.findIndex(function (r) { return r.id === id; });
+      const sc = $("scroller"), y = HEAD + idx * ROW;
+      if (y < sc.scrollTop + HEAD) sc.scrollTop = y - HEAD;
+      else if (y + ROW > sc.scrollTop + sc.clientHeight) sc.scrollTop = y + ROW - sc.clientHeight;
+    }
+    renderFiche(changed);
+  }
+
+  /* ---- Rendu complet ------------------------------------------------------------- */
+  function render(animate) {
+    compute();
+    renderHeader();
+    renderRows(animate);
+    renderFiche(animate);
+    if (map) refreshMarkers();
+  }
+
+  /* ---- Carte ----------------------------------------------------------------------- */
+  let map = null, cluster = null, markers = {};
+  function initMap() {
+    if (map) return true;
+    if (!window.L || !L.markerClusterGroup) { $("mapFallback").hidden = false; return false; }
+    map = L.map("map", { zoomControl: false, attributionControl: false, preferCanvas: false }).setView(D.CENTRE, 15);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(map);
+    L.control.zoom({ position: "bottomleft", zoomInTitle: "Zoomer", zoomOutTitle: "Dézoomer" }).addTo(map);
+    L.control.attribution({ position: "bottomleft", prefix: false }).addAttribution('© contributeurs <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>').addTo(map);
+    cluster = L.markerClusterGroup({
+      showCoverageOnHover: false, maxClusterRadius: 44, chunkedLoading: true, spiderfyDistanceMultiplier: 1.4,
+      iconCreateFunction: function (c) { const n = c.getChildCount(), s = n < 10 ? 34 : n < 100 ? 40 : 48; return L.divIcon({ html: '<div class="cluster">' + fmt(n) + "</div>", className: "marker-cluster", iconSize: [s, s] }); }
+    });
+    map.addLayer(cluster);
+    refreshMarkers(true);
+    return true;
+  }
+  function refreshMarkers(fit) {
+    if (!cluster) return;
+    cluster.clearLayers(); markers = {};
+    const list = rows.map(function (r) {
+      const m = L.marker([r.lat, r.lng], { title: r.n, keyboard: true, icon: L.divIcon({ className: "", iconSize: [12, 12], html: '<span class="pin' + (r.e === "nt" ? " pin-none" : "") + '" style="--pin:' + D.ETAT_COULEUR[r.e] + '"></span>' }) });
+      m.bindPopup('<div class="popup-name">' + esc(r.n) + '</div><div class="popup-meta">' + esc(r.c) + ", " + D.ETATS[r.e].toLowerCase() + (r.s == null ? "" : ", score " + r.s) + "</div>", { offset: [0, -4], autoPan: false });
+      m.on("click", function () { select(r.id); });
+      markers[r.id] = m;
+      return m;
+    });
+    cluster.addLayers(list);
+    if (fit && list.length) map.fitBounds(cluster.getBounds(), { paddingTopLeft: [270, 140], paddingBottomRight: [state.open ? 440 : 40, 40], maxZoom: 16 });
+    highlightPin();
+  }
+  function highlightPin() {
+    document.querySelectorAll(".pin.is-selected").forEach(function (p) { p.classList.remove("is-selected"); });
+    const m = markers[state.sel];
+    if (m && m._icon) { const pin = m._icon.querySelector(".pin"); if (pin) pin.classList.add("is-selected"); }
+  }
+  function setView(v) {
+    state.view = v;
+    document.body.classList.toggle("view-carte", v === "carte");
+    $("mapArea").hidden = v !== "carte";
+    if (v === "carte") { initMap(); if (map) setTimeout(function () { map.invalidateSize(); }, 30); }
+  }
+
+  /* ---- Filtres (popover) ------------------------------------------------------------- */
+  function buildFilters() {
+    const g = [
+      { k: "cat", t: "Catégorie", items: D.categories.map(function (c) { return { v: c.nom, l: c.nom }; }) },
+      { k: "etat", t: "État du site", items: ALL_ETATS.map(function (e) { return { v: e, l: '<span class="state ' + D.ETAT_CLASSE[e] + '"><span>' + D.ETATS[e] + "</span></span>" }; }) },
+      { k: "pot", t: "Potentiel", items: ALL_POTS.map(function (p) { return { v: p, l: '<span class="pot-' + p + '">' + D.POTENTIELS[p] + "</span>" }; }) },
+      { k: "st", t: "Statut Notion", items: D.STATUTS.map(function (s) { return { v: s, l: s }; }) }
+    ];
+    $("filtersGrid").innerHTML = g.map(function (grp) {
+      return '<div><h3>' + grp.t + "</h3>" + grp.items.map(function (it) {
+        const on = !state.filters[grp.k] || state.filters[grp.k].indexOf(it.v) >= 0;
+        return '<label class="check-row"><input class="check" type="checkbox" data-k="' + grp.k + '" value="' + it.v + '"' + (on ? " checked" : "") + ">" + it.l + "</label>";
+      }).join("") + "</div>";
+    }).join("");
+  }
+  function applyFilters() {
+    ["cat", "etat", "pot", "st"].forEach(function (k) {
+      const boxes = Array.from(document.querySelectorAll('#filtersGrid input[data-k="' + k + '"]'));
+      const on = boxes.filter(function (b) { return b.checked; }).map(function (b) { return k === "pot" ? +b.value : b.value; });
+      state.filters[k] = on.length === boxes.length ? null : on;
+    });
+    document.getElementById("pop-filtres").classList.remove("is-open");
+    render(true);
+  }
+
+  /* ---- États de la maquette ----------------------------------------------------------- */
+  function applyEtat(e) {
+    state.loading = e === "chargement";
+    state.open = e !== "vide";
+    state.zone = e === "long" ? "2 km autour du 140 rue de Terrenoire, Saint-Étienne" : "centre-ville";
+    if (e === "longue") { longCache = longCache || D.genererCommerces(15000); state.data = longCache; state.sel = longCache[0].id; }
+    else if (e === "vide") { state.data = []; }
+    else { state.data = D.commerces; state.sel = e === "long" ? 10 : 1; }
+    $("scroller").scrollTop = 0;
+    App.setTask(e === "vide" ? null : e === "erreur" ? { title: "Analyse en pause", meta: "Hors connexion, 54 restants", pct: 61, paused: true } : e === "chargement" ? { title: "Chargement de la base", meta: "14\u202f212 commerces", pct: 40 } : App.TASKS.analyse);
+    render(true);
+  }
+
+  /* ---- Événements ----------------------------------------------------------------------- */
+  document.addEventListener("etat", function (ev) { applyEtat(ev.detail); });
+  document.addEventListener("DOMContentLoaded", function () {
+    $("tbody").addEventListener("click", function (e) {
+      const tr = e.target.closest("tr[data-id]");
+      if (tr) select(+tr.dataset.id, { focus: true });
+    });
+    $("tbody").addEventListener("keydown", function (e) {
+      const i = rows.findIndex(function (r) { return r.id === state.sel; });
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const j = Math.min(rows.length - 1, Math.max(0, i + (e.key === "ArrowDown" ? 1 : -1)));
+        if (rows.length > 400) { select(rows[j].id, { scroll: true }); renderRows(false); const b = $("tbody").querySelector('tr[data-id="' + rows[j].id + '"] .cell-name'); if (b) b.focus({ preventScroll: true }); }
+        else select(rows[j].id, { focus: true, scroll: true });
+      }
+    });
+    let ticking = false;
+    $("scroller").addEventListener("scroll", function () {
+      if (rows.length <= 400 || ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; renderRows(false); });
+    });
+    $("fClose").addEventListener("click", function () { state.open = false; renderFiche(false); updateLens(); });
+    /* phase de capture : on regarde avant que commun.js ferme une feuille ou un popover */
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && state.open && !document.querySelector(".sheet.is-open, .popover.is-open")) { state.open = false; renderFiche(false); } }, true);
+    $("fPot").addEventListener("segment", function (e) {
+      state.pots[state.sel] = +e.detail.value;
+      const tr = $("tbody").querySelector('tr[data-id="' + state.sel + '"]');
+      if (tr) { const p = state.pots[state.sel]; tr.children[6].innerHTML = '<span class="pot-' + p + '">' + D.POTENTIELS[p] + "</span>"; }
+    });
+    $("viewSeg").addEventListener("segment", function (e) { setView(e.detail.value); });
+    $("hdr").addEventListener("click", function (e) {
+      const s = e.target.closest("[data-scope]");
+      if (s) { state.scope = s.dataset.scope; render(true); return; }
+      const c = e.target.closest("[data-chip]");
+      if (c) {
+        if (c.dataset.chip === "zone") { window.toast({ text: "La zone vient de la recherche. Pour la changer, lancez une nouvelle recherche." }); return; }
+        state.filters[c.dataset.chip] = null; render(true);
+      }
+    });
+    let qt;
+    $("q").addEventListener("input", function (e) { clearTimeout(qt); qt = setTimeout(function () { state.q = e.target.value; render(true); }, 120); });
+    document.querySelector('[data-popover="pop-filtres"]').addEventListener("click", buildFilters);
+    $("applyFilters").addEventListener("click", applyFilters);
+    $("resetFilters").addEventListener("click", function () { document.querySelectorAll("#filtersGrid input").forEach(function (b) { b.checked = true; }); });
+    $("saveConfirm").addEventListener("click", function () {
+      const name = $("saveName").value.trim() || "Mon filtre";
+      const snap = JSON.parse(JSON.stringify(state.filters)), q = state.q.toLowerCase();
+      const id = "f" + Date.now();
+      state.custom.push({ id: id, label: name, f: function (r) {
+        return (!snap.cat || snap.cat.indexOf(r.cat) >= 0) && (!snap.etat || snap.etat.indexOf(r.e) >= 0) && (!snap.pot || snap.pot.indexOf(potOf(r)) >= 0) && (!snap.st || snap.st.indexOf(r.st) >= 0) && (!q || (r.n + r.a + r.t).toLowerCase().indexOf(q) >= 0);
+      } });
+      state.scope = id; state.filters = { cat: null, etat: null, pot: null, st: null }; state.q = ""; $("q").value = "";
+      App.closeSheets(); render(true);
+      window.toast({ text: "Filtre « " + esc(name) + " » enregistré.", kind: "success" });
+    });
+    $("exportBtn").addEventListener("click", function () { window.toast({ text: fmt(rows.length) + " commerces exportés dans Téléchargements, prospection-2026-12-21.csv", kind: "success" }); });
+    $("tCall").addEventListener("click", function () { window.toast({ text: "Numéro copié : " + current().t + ". Composez-le sur votre téléphone." }); });
+    $("tSite").addEventListener("click", function () { window.toast({ text: "Ouverture de " + current().w + " dans le navigateur." }); });
+    $("tScan").addEventListener("click", function () {
+      const cur = current(), tile = $("tScan");
+      tile.innerHTML = '<span class="spinner" aria-hidden="true"></span>Analyse…';
+      tile.setAttribute("aria-disabled", "true");
+      setTimeout(function () {
+        cur.s = Math.min(100, (cur.s || 0) + 2);
+        tile.innerHTML = App.icon("refresh") + "Réanalyser";
+        tile.setAttribute("aria-disabled", "false");
+        renderFiche(false);
+        const tr = $("tbody").querySelector('tr[data-id="' + cur.id + '"]'); if (tr) tr.children[5].textContent = cur.s;
+        window.toast({ text: "Analyse terminée : score " + cur.s + " sur 100 (2 points de plus).", kind: "success" });
+      }, 1400);
+    });
+    $("copyBtn").addEventListener("click", function () { window.toast({ text: "Fiche d’appel copiée.", kind: "success" }); });
+    $("retryBtn").addEventListener("click", function () { App.setEtat("normal"); window.toast({ text: "Connexion rétablie, l’analyse reprend.", kind: "success" }); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tournée terrain, Prospection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../commun.css">
+<style>
+  .tour { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 24px; align-items: start; }
+  .street { margin-bottom: 20px; break-inside: avoid; }
+  .street-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 6px 7px; }
+  .stop { display: flex; gap: 12px; align-items: flex-start; }
+  .stop-num { width: 24px; height: 24px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-size: 11px; font-weight: 700; margin-top: 1px; }
+  .stop-main { flex: 1; min-width: 0; }
+  .stop-main strong { font-weight: 500; }
+  .lines { margin-top: 8px; height: 22px; background: repeating-linear-gradient(transparent 0 21px, var(--sep-2) 21px 22px); }
+  .visited { display: flex; align-items: center; gap: 6px; font-size: var(--text-caption); color: var(--text-2); white-space: nowrap; }
+  .map-box { position: sticky; top: 96px; height: calc(100vh - 130px); min-height: 480px; border-radius: var(--radius-fiche); overflow: hidden; }
+  .print-head { display: none; }
+  @media print {
+    @page { size: A4 portrait; margin: 14mm; }
+    :root { --text: #000; --text-2: #444; --ink: #000; --on-ink: #fff; --sep: #ccc; --sep-2: #999; --glass-bg-inner: #fff; }
+    .page { position: static; overflow: visible; }
+    .page-header { display: none; }
+    .page-body { padding: 0; }
+    .print-head { display: block; margin-bottom: 8mm; }
+    .print-head h1 { font-size: 18pt; }
+    .print-head p { font-size: 10pt; color: #444; }
+    .tour { display: flex; flex-direction: column; }
+    .tour .map-box { order: -1; }
+    .map-box { position: relative; top: 0; height: 90mm; min-height: 0; margin-bottom: 6mm; border: 1px solid #999; box-shadow: none !important; }
+    .map .leaflet-control-zoom { display: none; }
+    #list { columns: 2; column-gap: 10mm; }
+    .lens, .group { background: #fff !important; box-shadow: none !important; border: 1px solid #bbb; }
+    .row { break-inside: avoid; }
+    body { font-size: 10pt; }
+  }
+</style>
+<script src="../commun.js"></script>
+<script src="../donnees.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
+</head>
+<body data-etats="normal vide long">
+<div class="glow glow-cool" aria-hidden="true"></div>
+<nav id="sidebar" data-current="resultats" data-task="aucune"></nav>
+
+<main class="page">
+  <header class="page-header veil">
+    <a class="btn btn-round lens" href="03-resultats.html" aria-label="Retour aux résultats" style="margin-right: 4px"><i data-icon="arrowLeft" class="ic-md"></i></a>
+    <div class="page-heading">
+      <h1 class="page-title">Tournée terrain</h1>
+      <p class="page-subtitle" id="sub"></p>
+    </div>
+    <div class="capsule glass">
+      <div class="segmented in-capsule" id="orderSeg" role="group" aria-label="Ordre" style="width: 240px"><button aria-pressed="true" data-value="rue">Par rue</button><button aria-pressed="false" data-value="trajet">Par trajet</button></div>
+    </div>
+    <button class="btn btn-primary btn-lg" onclick="window.print()"><i data-icon="printer"></i>Imprimer</button>
+  </header>
+
+  <div class="page-body">
+    <div class="print-head"><h1>Tournée terrain, Saint-Étienne centre-ville</h1><p id="printSub"></p></div>
+    <div class="empty" data-show="vide">
+      <div class="empty-icon lens"><i data-icon="route" class="ic-xl"></i></div>
+      <p class="empty-title">Aucun commerce sans téléphone</p>
+      <p class="empty-text">Dans cette zone, tous les commerces ont un numéro : ils se démarchent par appel depuis Résultats.</p>
+      <a class="btn btn-lens btn-lg" href="03-resultats.html">Retour aux résultats</a>
+    </div>
+    <div class="tour" data-show="normal long">
+      <div id="list"></div>
+      <div class="map-box lens"><div class="map" id="map"></div></div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const D = window.DONNEES, $ = function (id) { return document.getElementById(id); };
+  let map = null, layer = null;
+  function stops(long) {
+    const base = D.genererCommerces(4000).filter(function (c) { return !c.t; }).slice(0, 18);
+    base.unshift(Object.assign({}, D.commerces.find(function (c) { return c.id === 15; }), { a: "5 rue Michelet" }));
+    if (long) base[1] = Object.assign({}, base[1], { n: "Institut de beauté et d’esthétique Les Jardins de Marie-Clémence", a: "7 rue Michelet, entrée par la cour, 2ᵉ étage" });
+    const by = {};
+    base.forEach(function (c) { const rue = c.a.replace(/^[0-9]+\s*/, "").split(",")[0]; (by[rue] = by[rue] || []).push(c); });
+    return Object.keys(by).sort().map(function (r) { return { rue: r, items: by[r].sort(function (a, b) { return parseInt(a.a, 10) - parseInt(b.a, 10); }) }; });
+  }
+  function render(long) {
+    const groups = stops(long);
+    let n = 0;
+    const total = groups.reduce(function (s, g) { return s + g.items.length; }, 0);
+    $("sub").textContent = total + " commerces sans téléphone, " + groups.length + " rues, centre-ville";
+    $("printSub").textContent = total + " commerces sans téléphone. Imprimé le 21 décembre 2026.";
+    $("list").innerHTML = groups.map(function (g) {
+      return '<section class="street"><div class="street-head"><h2 class="group-title" style="margin:0">' + g.rue.charAt(0).toUpperCase() + g.rue.slice(1) + '</h2><span class="hint num">' + g.items.length + "</span></div><div class=\"group lens\">" +
+        g.items.map(function (c) {
+          n++;
+          return '<div class="row" style="align-items:flex-start"><span class="stop-num">' + n + '</span><div class="stop-main"><strong>' + c.n + '</strong><div class="hint">' + c.c + ", " + c.a + '</div><div class="lines" aria-hidden="true"></div></div><label class="visited"><input class="check" type="checkbox">Vu</label></div>';
+        }).join("") + "</div></section>";
+    }).join("");
+    if (!window.L) return;
+    if (!map) {
+      map = L.map("map", { zoomControl: false, attributionControl: false });
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(map);
+      L.control.zoom({ position: "bottomright" }).addTo(map);
+      L.control.attribution({ position: "bottomleft", prefix: false }).addAttribution("© contributeurs OpenStreetMap").addTo(map);
+    }
+    if (layer) layer.remove();
+    layer = L.layerGroup(); let i = 0; const pts = [];
+    groups.forEach(function (g) { g.items.forEach(function (c) { i++; const lat = c.lat || D.CENTRE[0], lng = c.lng || D.CENTRE[1]; pts.push([lat, lng]); L.marker([lat, lng], { icon: L.divIcon({ className: "", iconSize: [24, 24], html: '<span class="pin-num">' + i + "</span>" }), title: c.n }).addTo(layer); }); });
+    layer.addTo(map);
+    setTimeout(function () { map.invalidateSize(); map.fitBounds(pts, { padding: [30, 30] }); }, 50);
+    window.onbeforeprint = function () { map.invalidateSize(); map.fitBounds(pts, { padding: [20, 20] }); };
+  }
+  document.addEventListener("etat", function (e) { if (e.detail !== "vide") render(e.detail === "long"); });
+})();
+</script>
+</body>
+</html>

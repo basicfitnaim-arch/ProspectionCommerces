@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emails, Prospection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../commun.css">
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+  .panel[hidden] { display: none; }
+  .plain th { position: static; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .plain td, .plain th { padding-left: 14px; }
+  .plain tr:last-child td { border-bottom: 0; }
+  .excluded td { color: var(--text-2); }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; }
+  .stats div { padding: 12px; border-radius: var(--radius-tile); }
+  .stats strong { display: block; font-size: 24px; line-height: 28px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stats span { font-size: var(--text-caption); color: var(--text-2); }
+  .review { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .drafts { padding: 6px; border-radius: var(--radius-group); max-height: calc(100vh - 290px); overflow: auto; }
+  .draft { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 0; border-radius: var(--radius-row); background: none; text-align: left; transition: background-color var(--dur-hover) var(--ease-out); }
+  .draft:hover { background: var(--hover); }
+  .draft[aria-current="true"] { background: var(--glass-bg-inner); box-shadow: inset 0 1px 0 var(--glass-rim), inset 0 0 0 1px var(--glass-edge), var(--shadow-lens); }
+  .draft-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+  .warn-count { display: inline-flex; align-items: center; gap: 3px; font-size: var(--text-caption); color: var(--text-2); }
+  .editor { border-radius: var(--radius-fiche); padding: 20px; }
+  .editor-actions { display: flex; gap: 8px; margin-top: 16px; }
+  .recipients { max-height: 160px; overflow: auto; margin-top: 4px; }
+  .recipients li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--sep); font-size: var(--text-body); }
+  .recipients li:first-child { border-top: 0; }
+  .recipients li span:last-child { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .confirm-word { font-weight: 700; letter-spacing: 0.04em; }
+</style>
+<script src="../commun.js"></script>
+<script src="../donnees.js"></script>
+</head>
+<body data-etats="normal vide chargement erreur cle long">
+<div class="glow glow-cool" aria-hidden="true"></div>
+<nav id="sidebar" data-current="emails" data-task="aucune"></nav>
+
+<main class="page">
+  <header class="page-header veil">
+    <div class="page-heading">
+      <h1 class="page-title">Emails</h1>
+      <p class="page-subtitle">Choisir, relire, envoyer. Rien ne part sans confirmation.</p>
+    </div>
+    <div class="capsule glass">
+      <div class="segmented in-capsule" id="steps" role="group" aria-label="Étapes" style="width: 452px">
+        <button aria-pressed="true" data-value="choisir">1. Choisir</button>
+        <button aria-pressed="false" data-value="relire">2. Relire</button>
+        <button aria-pressed="false" data-value="envoyer">3. Envoyer</button>
+        <button aria-pressed="false" data-value="historique">Historique</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <!-- Mode test : toujours visible tant qu'il est actif -->
+    <div class="banner banner-test lens" id="testBanner" style="margin-bottom: 22px">
+      <i data-icon="mail"></i>
+      <div class="banner-text" id="testText"><strong>Mode test activé.</strong> Tous les envois partent vers <span class="num">camille@example.com</span>. Aucun commerce ne reçoit rien.</div>
+      <button class="btn btn-sm btn-lens" id="testBtn" data-open-sheet="sheet-test">Désactiver…</button>
+    </div>
+
+    <!-- 1. Choisir -->
+    <section class="panel" id="p-choisir" aria-label="Choisir les commerces">
+      <div class="empty" data-show="vide">
+        <div class="empty-icon lens"><i data-icon="inbox" class="ic-xl"></i></div>
+        <p class="empty-title">Aucun commerce à contacter</p>
+        <p class="empty-text">Les emails partent vers les commerces qui ont une adresse connue. Sélectionnez-en dans Résultats, puis revenez ici.</p>
+        <a class="btn btn-primary btn-lg" href="03-resultats.html"><i data-icon="table"></i>Ouvrir les résultats</a>
+      </div>
+      <div class="two" data-show="normal chargement erreur cle long">
+        <div>
+          <div class="group-head"><h2 class="group-title">Commerces sélectionnés</h2><span class="hint" id="selCount"></span></div>
+          <div class="group lens">
+            <table class="table plain" aria-label="Commerces sélectionnés">
+              <thead><tr><th scope="col" style="width: 7%"><span class="sr">Inclure</span></th><th scope="col" style="width: 33%">Nom</th><th scope="col" style="width: 20%">État du site</th><th scope="col" style="width: 12%">Potentiel</th><th scope="col" style="width: 28%">Adresse email</th></tr></thead>
+              <tbody id="chooseBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div class="stats">
+            <div class="lens"><strong id="sToWrite">0</strong><span>emails à rédiger</span></div>
+            <div class="lens"><strong id="sExcluded">0</strong><span>exclus</span></div>
+            <div class="lens"><strong>28</strong><span>restants aujourd’hui</span></div>
+          </div>
+          <h2 class="group-title">Règles appliquées</h2>
+          <div class="group lens">
+            <div class="row"><span class="row-label">Plafond par jour<small>12 déjà envoyés aujourd’hui</small></span><span class="row-value num">40</span></div>
+            <div class="row"><span class="row-label">Contactés il y a moins de 30 jours<small>Exclus automatiquement</small></span><span class="row-value num" id="rRecent">2</span></div>
+            <div class="row"><span class="row-label">Marqués « Ne pas contacter »<small>Exclus automatiquement</small></span><span class="row-value num">1</span></div>
+            <div class="row"><span class="row-label">Mode test<small>Envois redirigés vers votre adresse</small></span><span class="row-value">Activé</span></div>
+          </div>
+          <p class="group-note">Ces règles se changent dans <a href="08-reglages.html">Réglages, Envoi des emails</a>.</p>
+          <div class="banner lens" data-show="cle" style="margin-top: 16px">
+            <i data-icon="key"></i>
+            <div class="banner-text"><strong>Clé API manquante.</strong> Sans elle, l’app ne rédige pas les brouillons. Vous pouvez aussi les écrire à la main.</div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 16px">
+            <button class="btn btn-primary btn-lg" id="writeBtn"><i data-icon="pen"></i><span id="writeLabel">Rédiger les brouillons</span></button>
+            <a class="btn btn-lens" href="08-reglages.html?etat=cle" data-show="cle"><i data-icon="key"></i>Ajouter une clé API</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Relire -->
+    <section class="panel" id="p-relire" aria-label="Relire les brouillons" hidden>
+      <div class="banner lens" data-show="chargement" style="margin-bottom: 16px">
+        <span class="spinner" aria-hidden="true"></span>
+        <div class="banner-text"><strong>Rédaction en cours : 12 brouillons sur 24.</strong> Vous pouvez déjà relire ceux qui sont prêts.</div>
+        <div class="progress" style="width: 160px"><div class="progress-fill" style="width: 50%"></div></div>
+      </div>
+      <div class="review">
+        <div class="drafts lens" role="listbox" aria-label="Brouillons" id="drafts"></div>
+        <div class="editor glass glass-strong">
+          <div class="field"><span class="label">À</span>
+            <div id="toLine"></div>
+          </div>
+          <div class="field" style="margin-top: 14px"><label class="label" for="subject">Objet</label><input class="input" id="subject"></div>
+          <div class="field" style="margin-top: 14px"><label class="label" for="body">Message</label><textarea class="input" id="body" style="min-height: 250px"></textarea></div>
+          <div id="warnings" style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px"></div>
+          <div class="editor-actions">
+            <button class="btn btn-lens" id="regenBtn"><i data-icon="refresh"></i>Régénérer</button>
+            <button class="btn btn-danger" id="removeBtn"><i data-icon="trash"></i>Retirer de l’envoi</button>
+            <span style="flex: 1"></span>
+            <button class="btn btn-primary" id="nextBtn">Brouillon suivant<i data-icon="arrowRight" class="ic-md"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Envoyer -->
+    <section class="panel narrow" id="p-envoyer" aria-label="Envoyer" hidden>
+      <div class="banner banner-error lens" data-show="erreur" role="alert" style="margin-bottom: 16px">
+        <i data-icon="alert"></i>
+        <div class="banner-text"><strong>Le serveur d’envoi refuse la connexion.</strong> smtp.example.com, port 587 : mot de passe d’application refusé. Aucun email n’est parti.</div>
+        <a class="btn btn-sm btn-lens" href="08-reglages.html?etat=erreur">Vérifier</a>
+      </div>
+      <div class="stats" style="max-width: 560px">
+        <div class="lens"><strong id="sReady">24</strong><span>emails prêts</span></div>
+        <div class="lens"><strong>28</strong><span>restants aujourd’hui</span></div>
+        <div class="lens"><strong>0</strong><span>avertissement bloquant</span></div>
+      </div>
+      <h2 class="group-title">Destinataires</h2>
+      <div class="group lens" style="padding: 6px 16px; max-width: 560px"><ul class="recipients" id="recipients"></ul></div>
+      <div style="margin-top: 18px"><button class="btn btn-primary btn-lg" data-open-sheet="sheet-send"><i data-icon="send"></i>Envoyer…</button></div>
+    </section>
+
+    <!-- Historique -->
+    <section class="panel" id="p-historique" aria-label="Historique des envois" hidden>
+      <div class="group lens" style="max-width: 920px">
+        <table class="table plain" aria-label="Historique des envois">
+          <thead><tr><th scope="col" style="width: 20%">Date</th><th scope="col" style="width: 26%">Commerce</th><th scope="col" style="width: 32%">Objet</th><th scope="col" style="width: 22%">Statut</th></tr></thead>
+          <tbody id="histBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Feuille : confirmation d'envoi -->
+<div class="sheet" id="sheet-send" role="dialog" aria-modal="true" aria-labelledby="send-title" aria-hidden="true">
+  <h2 class="sheet-title" id="send-title">Envoyer <span id="sendN">24</span> emails ?</h2>
+  <p class="sheet-text" id="sendText">Mode test : les 24 emails partiront vers camille@example.com, pas vers les commerces.</p>
+  <div class="sheet-body">
+    <div class="group lens">
+      <div class="row"><span class="row-label">Destinataires réels</span><span class="row-value num" id="sendReal">0</span></div>
+      <div class="row"><span class="row-label">Plafond du jour après envoi</span><span class="row-value num">36 sur 40</span></div>
+      <div class="row"><span class="row-label">Commerces exclus</span><span class="row-value num">3</span></div>
+    </div>
+  </div>
+  <div class="sheet-actions">
+    <button class="btn" data-close-sheet>Annuler</button>
+    <button class="btn btn-primary" id="sendConfirm"><i data-icon="send"></i>Envoyer 24 emails</button>
+  </div>
+</div>
+
+<!-- Feuille : désactiver le mode test -->
+<div class="sheet" id="sheet-test" role="dialog" aria-modal="true" aria-labelledby="test-title" aria-hidden="true">
+  <h2 class="sheet-title" id="test-title">Désactiver le mode test ?</h2>
+  <p class="sheet-text">Les prochains envois partiront vraiment vers les commerces. Pour confirmer, tapez <span class="confirm-word">ENVOYER</span> ci-dessous.</p>
+  <div class="sheet-body">
+    <div class="field"><label class="label" for="confirmWord">Mot de confirmation</label><input class="input" id="confirmWord" autocomplete="off" spellcheck="false"></div>
+  </div>
+  <div class="sheet-actions">
+    <button class="btn" data-close-sheet>Garder le mode test</button>
+    <button class="btn btn-primary btn-danger" id="disableTest" disabled>Désactiver le mode test</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const D = window.DONNEES, App = window.App, $ = function (id) { return document.getElementById(id); };
+  let testMode = true, current = 0, longMode = false;
+  const recent = { 9: "Contacté il y a 12 jours", 16: "Contacté il y a 4 jours" };
+  function pool() {
+    return D.commerces.filter(function (c) { return c.mail !== undefined && c.mail !== "" || c.st === "Ne pas contacter"; });
+  }
+  function excluded(c) { return recent[c.id] || (c.st === "Ne pas contacter" ? "Marqué « Ne pas contacter »" : ""); }
+  function drafts() { return pool().filter(function (c) { return !excluded(c) && c.mail; }); }
+  function renderChoose() {
+    const list = pool();
+    $("chooseBody").innerHTML = list.map(function (c) {
+      const ex = excluded(c);
+      return '<tr class="' + (ex ? "excluded" : "") + '"><td><input class="check" type="checkbox" aria-label="Inclure ' + c.n + '"' + (ex ? " disabled" : " checked") + "></td>" +
+        '<td title="' + c.n + '"><span style="font-weight:500">' + c.n + "</span>" + (ex ? '<div class="hint">' + ex + "</div>" : "") + "</td>" +
+        '<td><span class="state ' + D.ETAT_CLASSE[c.e] + '"><span>' + D.ETATS[c.e] + "</span></span></td>" +
+        '<td><span class="pot-' + c.p + '">' + D.POTENTIELS[c.p] + '</span></td><td class="muted" title="' + (c.mail || "") + '">' + (c.mail || "Aucune adresse") + "</td></tr>";
+    }).join("");
+    document.querySelectorAll("#chooseBody td").forEach(function (td) { if (td.querySelector(".hint")) td.style.whiteSpace = "normal"; });
+    const n = drafts().length, x = list.length - n;
+    $("sToWrite").textContent = n; $("sExcluded").textContent = x; $("rRecent").textContent = Object.keys(recent).length;
+    $("selCount").textContent = list.length + " sélectionnés dans Résultats";
+    $("writeLabel").textContent = "Rédiger " + n + " brouillons";
+  }
+  function draftText(c) {
+    const pb = (c.pb || []).slice(0, 2).map(function (s) { return s.charAt(0).toLowerCase() + s.slice(1); });
+    return {
+      subject: longMode && c.id === 10 ? "Le site de l’Institut de beauté et d’esthétique Les Jardins de Marie-Clémence sur téléphone et sur ordinateur" : "Le site de " + c.n + " sur téléphone",
+      body: "Bonjour,\n\nEn préparant une liste de commerces du centre-ville, Atelier Verso a regardé le site de " + c.n + ". Deux points ressortent : " + pb.join(", et ") + ". Ce sont souvent les premières choses que voient les clients qui cherchent vos horaires.\n\nCes points se corrigent en quelques jours. Un appel de dix minutes suffit pour montrer ce qui changerait, sans engagement.\n\nBonne journée,\nCamille Durand\nAtelier Verso, 06 39 98 00 00",
+      warnings: c.id === 1 ? ["Prénom du gérant inconnu : la formule reste « Bonjour »."] : c.mail && c.mail.indexOf("contact@") === 0 ? ["Adresse générique (contact@) : le message risque d’être lu par quelqu’un d’autre que le gérant."] : []
+    };
+  }
+  function renderDrafts() {
+    const list = drafts();
+    $("drafts").innerHTML = list.map(function (c, i) {
+      const w = draftText(c).warnings.length, pending = document.body.dataset.etat === "chargement" && i >= Math.ceil(list.length / 2);
+      return '<button class="draft" role="option" aria-current="' + (i === current) + '" data-i="' + i + '"' + (pending ? " disabled" : "") + ">" +
+        '<span class="draft-name">' + (pending ? '<span class="skeleton" style="width:70%"></span>' : c.n) + "</span>" +
+        (w && !pending ? '<span class="warn-count">' + App.icon("alert", "ic-md") + w + "</span>" : "") + "</button>";
+    }).join("");
+    const c = list[current] || list[0];
+    if (!c) return;
+    const d = draftText(c);
+    $("toLine").innerHTML = testMode
+      ? '<div class="banner banner-test lens" style="padding:8px 12px"><div class="banner-text"><span class="num">camille@example.com</span> <span class="muted">au lieu de ' + c.mail + "</span></div></div>"
+      : '<div class="input" style="display:flex;align-items:center">' + c.mail + "</div>";
+    $("subject").value = d.subject; $("body").value = d.body;
+    $("warnings").innerHTML = d.warnings.map(function (w) { return '<div class="banner lens" style="padding:8px 12px">' + App.icon("alert", "ic-md") + '<div class="banner-text">' + w + "</div></div>"; }).join("");
+  }
+  function renderSend() {
+    const list = drafts();
+    $("sReady").textContent = list.length;
+    $("recipients").innerHTML = list.map(function (c) { return "<li><span>" + c.n + "</span><span>" + (testMode ? "camille@example.com" : c.mail) + "</span></li>"; }).join("");
+    $("sendN").textContent = list.length;
+    $("sendText").textContent = testMode ? "Mode test : les " + list.length + " emails partiront vers camille@example.com, pas vers les commerces." : "Les " + list.length + " emails partiront vers les commerces listés. Cette action ne s’annule pas.";
+    $("sendReal").textContent = testMode ? "0" : String(list.length);
+    $("sendConfirm").innerHTML = App.icon("send") + "Envoyer " + list.length + " emails";
+  }
+  function renderHist() {
+    $("histBody").innerHTML = D.envois.map(function (e) {
+      const bad = e.statut.indexOf("Échec") === 0;
+      return '<tr><td class="num muted">' + e.date + "</td><td>" + e.commerce + "</td><td>" + e.objet + '</td><td style="' + (bad ? "color:var(--danger)" : "") + '">' + e.statut + "</td></tr>";
+    }).join("");
+  }
+  function showStep(v) {
+    ["choisir", "relire", "envoyer", "historique"].forEach(function (k) { $("p-" + k).hidden = k !== v; });
+  }
+  function paintTest() {
+    $("testBanner").classList.toggle("banner-test", testMode);
+    $("testText").innerHTML = testMode
+      ? "<strong>Mode test activé.</strong> Tous les envois partent vers <span class=\"num\">camille@example.com</span>. Aucun commerce ne reçoit rien."
+      : "<strong>Mode test désactivé.</strong> Les emails partent vraiment vers les commerces.";
+    $("testBtn").textContent = testMode ? "Désactiver…" : "Réactiver le mode test";
+    if (testMode) $("testBtn").setAttribute("data-open-sheet", "sheet-test"); else $("testBtn").removeAttribute("data-open-sheet");
+    document.querySelectorAll(".sidebar .tag").forEach(function (t) { t.hidden = !testMode; });
+    renderDrafts(); renderSend();
+  }
+
+  document.addEventListener("etat", function (e) {
+    longMode = e.detail === "long";
+    $("writeBtn").disabled = e.detail === "cle";
+    if (e.detail === "chargement") $("steps").selectIndex(1);
+    if (e.detail === "erreur") $("steps").selectIndex(2);
+    App.setTask(e.detail === "chargement" ? App.TASKS.redaction : null);
+    renderChoose(); renderDrafts(); renderSend();
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    renderHist();
+    $("steps").addEventListener("segment", function (e) { showStep(e.detail.value); });
+    $("writeBtn").addEventListener("click", function () { $("steps").selectIndex(1); });
+    $("drafts").addEventListener("click", function (e) { const b = e.target.closest(".draft"); if (b) { current = +b.dataset.i; renderDrafts(); } });
+    $("nextBtn").addEventListener("click", function () { current = (current + 1) % drafts().length; renderDrafts(); });
+    $("regenBtn").addEventListener("click", function () {
+      const b = $("regenBtn"); b.innerHTML = '<span class="spinner" aria-hidden="true"></span>Rédaction…'; b.disabled = true;
+      setTimeout(function () { b.innerHTML = App.icon("refresh") + "Régénérer"; b.disabled = false; window.toast({ text: "Nouveau brouillon rédigé. L’ancien reste dans l’historique du brouillon." }); }, 1200);
+    });
+    $("removeBtn").addEventListener("click", function () { window.toast({ text: "Brouillon retiré de cet envoi.", action: "Annuler" }); });
+    $("sendConfirm").addEventListener("click", function () {
+      App.closeSheets();
+      const n = drafts().length;
+      window.toast({ text: (testMode ? n + " emails envoyés vers camille@example.com (mode test)." : n + " emails envoyés."), kind: "success" });
+      $("steps").selectIndex(3);
+    });
+    $("confirmWord").addEventListener("input", function (e) { $("disableTest").disabled = e.target.value.trim().toUpperCase() !== "ENVOYER"; });
+    $("disableTest").addEventListener("click", function () { testMode = false; App.closeSheets(); $("confirmWord").value = ""; $("disableTest").disabled = true; paintTest(); });
+    $("testBtn").addEventListener("click", function (e) { if (!testMode) { e.stopPropagation(); testMode = true; paintTest(); window.toast({ text: "Mode test réactivé.", kind: "success" }); } });
+  });
+})();
+</script>
+</body>
+</html>

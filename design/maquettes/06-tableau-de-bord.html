@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de bord, Prospection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../commun.css">
+<style>
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 28px; }
+  .kpi { padding: 16px 18px; border-radius: var(--radius-group); }
+  .kpi-label { color: var(--text-2); }
+  .kpi-value { margin-top: 6px; font-size: 32px; line-height: 36px; font-weight: 700; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
+  .kpi-delta { margin-top: 4px; font-size: var(--text-caption); color: var(--text-2); }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 28px; }
+  .cols3 { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; }
+  .bar-row .row-label { display: flex; flex-direction: column; gap: 6px; }
+  .mini-bar { height: 4px; border-radius: 2px; background: var(--chip); overflow: hidden; }
+  .mini-bar span { display: block; height: 100%; border-radius: 2px; background: var(--ink); opacity: 0.55; transition: width var(--dur-settle) var(--ease-settle); }
+  .stack { display: flex; height: 10px; border-radius: 5px; overflow: hidden; gap: 2px; margin: 4px 16px 14px 16px; }
+  .stack span { height: 100%; }
+  .plain th { position: static; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .plain th, .plain td { padding-left: 16px; }
+  .plain tr:last-child td { border-bottom: 0; }
+  .big-n { font-size: var(--text-headline); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
+</style>
+<script src="../commun.js"></script>
+<script src="../donnees.js"></script>
+</head>
+<body data-etats="normal vide chargement erreur long">
+<div class="glow glow-cool" aria-hidden="true"></div>
+<nav id="sidebar" data-current="tableau"></nav>
+
+<main class="page">
+  <header class="page-header veil">
+    <div class="page-heading">
+      <h1 class="page-title">Tableau de bord</h1>
+      <p class="page-subtitle">Où en est le démarchage, Saint-Étienne et Lyon</p>
+    </div>
+    <div class="capsule glass">
+      <div class="segmented in-capsule" role="group" aria-label="Période" style="width: 330px">
+        <button aria-pressed="true">7 jours</button>
+        <button aria-pressed="false">30 jours</button>
+        <button aria-pressed="false">Depuis le début</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <div class="banner banner-error lens" data-show="erreur" role="alert" style="margin-bottom: 20px">
+      <i data-icon="alert"></i>
+      <div class="banner-text"><strong>Synchronisation Notion échouée il y a 2 h.</strong> Les statuts et les personnes affichés datent de ce matin, 09:12.</div>
+      <a class="btn btn-sm btn-lens" href="07-notion.html?etat=erreur">Voir</a>
+    </div>
+
+    <div class="empty" data-show="vide">
+      <div class="empty-icon lens"><i data-icon="chart" class="ic-xl"></i></div>
+      <p class="empty-title">Rien à mesurer pour l’instant</p>
+      <p class="empty-text">Le tableau de bord se remplit dès que des commerces sont en base et que des statuts changent.</p>
+      <a class="btn btn-primary btn-lg" href="02-recherche.html"><i data-icon="search"></i>Lancer une recherche</a>
+    </div>
+
+    <div data-show="normal chargement erreur long">
+      <div class="kpis" id="kpis"></div>
+
+      <div class="cols">
+        <section aria-labelledby="t-statut">
+          <h2 class="group-title" id="t-statut">Par statut</h2>
+          <div class="group lens" id="byStatus"></div>
+        </section>
+        <section aria-labelledby="t-pers">
+          <h2 class="group-title" id="t-pers">Par personne, cette semaine</h2>
+          <div class="group lens">
+            <table class="table plain" aria-labelledby="t-pers">
+              <thead><tr><th scope="col" style="width: 40%">Personne</th><th scope="col" style="width: 20%; text-align: right">Contactés</th><th scope="col" style="width: 20%; text-align: right">Intéressés</th><th scope="col" style="width: 20%; text-align: right; padding-right: 16px">Clients</th></tr></thead>
+              <tbody id="byPerson"></tbody>
+            </table>
+          </div>
+          <h2 class="group-title" style="margin-top: 22px" id="t-pot">Par potentiel</h2>
+          <div class="group lens" id="byPot"></div>
+        </section>
+      </div>
+
+      <div class="cols3">
+        <section aria-labelledby="t-cat">
+          <h2 class="group-title" id="t-cat">Par catégorie</h2>
+          <div class="group lens">
+            <table class="table plain" aria-labelledby="t-cat">
+              <thead><tr><th scope="col" style="width: 34%">Catégorie</th><th scope="col" style="width: 16%; text-align: right">Commerces</th><th scope="col" style="width: 16%; text-align: right">Sans site</th><th scope="col" style="width: 17%; text-align: right">Contactés</th><th scope="col" style="width: 17%; text-align: right; padding-right: 16px">Intéressés</th></tr></thead>
+              <tbody id="byCat"></tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="t-sites">
+          <h2 class="group-title" id="t-sites">État des sites</h2>
+          <div class="group lens" style="padding-top: 14px">
+            <div class="stack" id="stack" role="img" aria-label="Répartition des états de site"></div>
+            <div id="bySite"></div>
+          </div>
+          <p class="group-note">Sur 1&#8239;284 commerces analysés. Les couleurs ne servent qu’à l’état des sites.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const D = window.DONNEES, $ = function (id) { return document.getElementById(id); };
+  function sk(w) { return '<span class="skeleton" style="width:' + (w || 60) + 'px;display:inline-block"></span>'; }
+  function render(etat) {
+    const L = etat === "chargement", long = etat === "long";
+    const kpis = [["Contactés", "46", "12 de plus que la semaine dernière"], ["Intéressés", "18", "4 de plus"], ["Clients", "5", "1 de plus"], ["À relancer aujourd’hui", "7", "dont 2 en retard"]];
+    $("kpis").innerHTML = kpis.map(function (k) {
+      return '<div class="kpi lens"><div class="kpi-label">' + k[0] + '</div><div class="kpi-value">' + (L ? sk(56) : k[1]) + '</div><div class="kpi-delta">' + (L ? sk(120) : k[2]) + "</div></div>";
+    }).join("");
+    const st = [["À contacter", 812], ["Contacté", 214], ["À relancer", 37], ["Intéressé", 18], ["Client", 5], ["Pas intéressé", 96], ["Ne pas contacter", 22]];
+    const max = 812;
+    $("byStatus").innerHTML = st.map(function (s) {
+      return '<div class="row bar-row"><span class="row-label">' + s[0] + '<span class="mini-bar"><span style="width:' + (L ? 0 : Math.max(2, s[1] / max * 100)) + '%"></span></span></span><span class="big-n">' + (L ? sk(36) : s[1].toLocaleString("fr-FR")) + "</span></div>";
+    }).join("");
+    const people = [[long ? "Inès Martin-Delacroix-Beauregard" : "Inès M.", 24, 9, 3], ["Yanis B.", 19, 7, 2], ["Non assigné", 3, 2, 0]];
+    $("byPerson").innerHTML = people.map(function (p) {
+      return '<tr><td title="' + p[0] + '">' + p[0] + '</td><td class="num-cell">' + (L ? sk(24) : p[1]) + '</td><td class="num-cell">' + (L ? sk(24) : p[2]) + '</td><td class="num-cell" style="padding-right:16px">' + (L ? sk(24) : p[3]) + "</td></tr>";
+    }).join("");
+    $("byPot").innerHTML = [[3, 296], [2, 640], [1, 348]].map(function (p) {
+      return '<div class="row"><span class="row-label"><span class="pot-' + p[0] + '">' + D.POTENTIELS[p[0]] + '</span></span><span class="big-n">' + (L ? sk(36) : p[1]) + "</span></div>";
+    }).join("");
+    const cats = [["Boutiques", 286, "41 %", 58, 6], ["Restaurants", 241, "22 %", 44, 4], ["Artisans", 233, "57 %", 39, 3], ["Beauté", 171, "35 %", 31, 2], ["Santé", 96, "12 %", 6, 0], ["Services", 124, "38 %", 22, 2], ["Hébergement", 52, "19 %", 9, 1], ["Loisirs", 81, "30 %", 5, 0]];
+    $("byCat").innerHTML = cats.map(function (c) {
+      return "<tr><td>" + c[0] + '</td><td class="num-cell">' + (L ? sk(30) : c[1]) + '</td><td class="num-cell">' + (L ? sk(30) : c[2]) + '</td><td class="num-cell">' + (L ? sk(24) : c[3]) + '</td><td class="num-cell" style="padding-right:16px">' + (L ? sk(20) : c[4]) + "</td></tr>";
+    }).join("");
+    const sites = [["nt", 412], ["casse", 156], ["faible", 389], ["ok", 327]];
+    $("stack").innerHTML = L ? '<span class="skeleton" style="width:100%;height:10px"></span>' : sites.map(function (s) {
+      return '<span style="flex:' + s[1] + ";background:" + (s[0] === "nt" ? "var(--sep-2)" : D.ETAT_COULEUR[s[0]]) + '"></span>';
+    }).join("");
+    $("bySite").innerHTML = sites.map(function (s) {
+      return '<div class="row"><span class="row-label"><span class="state ' + D.ETAT_CLASSE[s[0]] + '"><span>' + D.ETATS[s[0]] + '</span></span></span><span class="row-value num">' + (L ? sk(30) : Math.round(s[1] / 12.84) + " %") + '</span><span class="big-n" style="width:48px;text-align:right">' + (L ? sk(30) : s[1]) + "</span></div>";
+    }).join("");
+    window.App.setTask(L ? { title: "Calcul des chiffres", meta: "1\u202f284 commerces", pct: 70 } : null);
+  }
+  document.addEventListener("etat", function (e) { render(e.detail); });
+})();
+</script>
+</body>
+</html>

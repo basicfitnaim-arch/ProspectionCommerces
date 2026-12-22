@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réglages, Prospection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../commun.css">
+<style>
+  .settings { display: grid; grid-template-columns: 200px minmax(0, 720px); gap: 32px; align-items: start; }
+  .toc { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 2px; }
+  .toc a { padding: 6px 10px; border-radius: var(--radius-nav); color: var(--text-2); text-decoration: none; transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out); }
+  .toc a:hover { background: var(--hover); color: var(--text); }
+  .toc a[aria-current="true"] { color: var(--text); font-weight: 500; background: var(--glass-bg-inner); box-shadow: inset 0 1px 0 var(--glass-rim), inset 0 0 0 1px var(--glass-edge), var(--shadow-lens); }
+  .set { margin-bottom: 30px; scroll-margin-top: 100px; }
+  .row .input { width: 260px; }
+  .stepper { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 16px; background: var(--chip); }
+  .stepper button { width: 26px; height: 26px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 13px; background: none; }
+  .stepper button:hover { background: var(--hover); }
+  .stepper output { min-width: 34px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ok-line { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-caption); color: var(--text-2); }
+  .zones { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 380px; }
+  .diag { margin: 0 16px 0 0; padding: 12px 0; border-top: 1px solid var(--sep); }
+  .diag li { display: flex; gap: 8px; align-items: center; padding: 3px 0; font-size: var(--text-caption); }
+  .masked { font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+</style>
+<script src="../commun.js"></script>
+<script src="../donnees.js"></script>
+</head>
+<body data-etats="normal cle erreur long">
+<div class="glow glow-cool" aria-hidden="true"></div>
+<nav id="sidebar" data-current="reglages" data-task="aucune"></nav>
+
+<main class="page" id="page">
+  <header class="page-header veil">
+    <div class="page-heading">
+      <h1 class="page-title">Réglages</h1>
+      <p class="page-subtitle">Les mots de passe et les clés sont gardés dans le trousseau sécurisé du système, jamais dans un fichier de l’app.</p>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <div class="settings">
+      <nav class="toc" aria-label="Sections des réglages" id="toc">
+        <a href="#compte" aria-current="true">Compte et signature</a>
+        <a href="#envoi">Envoi des emails</a>
+        <a href="#cles">Clés et connexions</a>
+        <a href="#notion">Notion</a>
+        <a href="#auto">Mise à jour automatique</a>
+        <a href="#apparence">Apparence</a>
+        <a href="#diagnostic">Diagnostic</a>
+        <a href="#app">Mises à jour de l’app</a>
+        <a href="#donnees">Données</a>
+      </nav>
+
+      <div>
+        <section class="set" id="compte" aria-labelledby="h-compte">
+          <h2 class="group-title" id="h-compte">Compte et signature</h2>
+          <div class="group lens">
+            <div class="row"><label class="row-label" for="prenom">Prénom et nom</label><input class="input" id="prenom" value="Camille Durand"></div>
+            <div class="row"><label class="row-label" for="entreprise">Entreprise</label><input class="input" id="entreprise" value="Atelier Verso"></div>
+            <div class="row" style="align-items: flex-start"><label class="row-label" for="signature">Signature des emails<small>Ajoutée à la fin de chaque brouillon.</small></label><textarea class="input" id="signature" style="width: 260px; min-height: 76px">Camille Durand
+Atelier Verso, 06 39 98 00 00</textarea></div>
+          </div>
+        </section>
+
+        <section class="set" id="envoi" aria-labelledby="h-envoi">
+          <h2 class="group-title" id="h-envoi">Envoi des emails</h2>
+          <div class="group lens">
+            <div class="row"><span class="row-label">Mode test<small id="testHint">Tous les envois partent vers camille@example.com.</small></span><input class="switch" type="checkbox" id="testSwitch" checked aria-describedby="testHint"></div>
+            <div class="row"><span class="row-label">Plafond d’envois par jour<small>Au-delà, les emails attendent le lendemain.</small></span>
+              <div class="stepper" role="group" aria-label="Plafond par jour"><button aria-label="Diminuer" id="minus"><i data-icon="minus" class="ic-md"></i></button><output id="cap" aria-live="polite">40</output><button aria-label="Augmenter" id="plus"><i data-icon="plus" class="ic-md"></i></button></div>
+            </div>
+            <div class="row"><span class="row-label">Ne pas recontacter avant<small>Les commerces contactés plus récemment sont exclus.</small></span><span class="row-value num">30 jours</span></div>
+            <div class="row"><label class="row-label" for="smtp">Serveur SMTP</label><input class="input" id="smtp" value="smtp.example.com:587"></div>
+            <div class="row"><label class="row-label" for="from">Adresse d’envoi</label><input class="input" id="from" value="camille@example.com"></div>
+            <div class="row"><label class="row-label" for="pass">Mot de passe d’application<small>Gardé dans le trousseau du système.</small></label><input class="input masked" id="pass" type="password" value="abcdabcdabcdabcd"></div>
+            <div class="row" style="align-items: flex-start">
+              <span class="row-label">Tester l’envoi
+                <small data-show="normal cle long"><span class="ok-line"><i data-icon="check" class="ic-sm"></i>Dernier test réussi le 18 décembre à 10:04</span></small>
+                <small data-show="erreur" class="error-text" style="margin-top: 4px"><i data-icon="alert" class="ic-sm"></i>Connexion refusée par smtp.example.com : le mot de passe d’application est refusé. Créez-en un nouveau chez votre fournisseur d’email.</small>
+              </span>
+              <button class="btn btn-sm btn-lens" id="testSmtp">Envoyer un email de test</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="set" id="cles" aria-labelledby="h-cles">
+          <h2 class="group-title" id="h-cles">Clés et connexions</h2>
+          <div class="group lens">
+            <div class="row" style="align-items: flex-start">
+              <label class="row-label" for="apikey">Clé API pour rédiger les emails<small>Facultative. Sans elle, les emails s’écrivent à la main.</small>
+                <small data-show="cle" class="error-text" style="margin-top: 4px"><i data-icon="key" class="ic-sm"></i>Aucune clé : la rédaction des brouillons est désactivée.</small>
+              </label>
+              <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end">
+                <input class="input masked" id="apikey" type="password" value="sk-exemple-0000000000003f9a" aria-describedby="keyState">
+                <span class="ok-line" id="keyState"><i data-icon="check" class="ic-sm"></i>Connexion réussie aujourd’hui à 09:02</span>
+                <button class="btn btn-sm btn-lens" id="testKey">Tester la connexion</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="set" id="notion" aria-labelledby="h-notion">
+          <h2 class="group-title" id="h-notion">Notion</h2>
+          <div class="group lens">
+            <div class="row"><label class="row-label" for="ntoken">Jeton d’intégration</label><input class="input masked" id="ntoken" type="password" value="ntn-exemple-000000000"></div>
+            <div class="row"><label class="row-label" for="nbase">Lien de la base</label><input class="input" id="nbase" value="notion.so/atelier-verso/Prospection-8f3c"></div>
+            <div class="row"><span class="row-label">Colonnes<small>À relancer si des colonnes ont été renommées ou ajoutées dans Notion.</small></span><button class="btn btn-sm btn-lens" id="cols">Mettre à jour les colonnes</button></div>
+          </div>
+        </section>
+
+        <section class="set" id="auto" aria-labelledby="h-auto">
+          <h2 class="group-title" id="h-auto">Mise à jour automatique hebdomadaire</h2>
+          <div class="group lens">
+            <div class="row"><span class="row-label">Relancer les recherches chaque semaine<small>Ajoute les nouveaux commerces et réanalyse les sites. Les statuts ne changent pas.</small></span><input class="switch" type="checkbox" checked></div>
+            <div class="row" style="align-items: flex-start"><span class="row-label">Zones suivies</span>
+              <div class="zones" id="zones"></div>
+            </div>
+            <div class="row"><span class="row-label">Jour et heure</span><button class="input select" style="width: 180px">Lundi, 07:00<i data-icon="updown" class="ic-sm"></i></button></div>
+          </div>
+        </section>
+
+        <section class="set" id="apparence" aria-labelledby="h-app">
+          <h2 class="group-title" id="h-app">Apparence</h2>
+          <div class="group lens">
+            <div class="row"><span class="row-label">Thème</span>
+              <div class="segmented" id="themeSeg" role="group" aria-label="Thème" style="width: 260px"><button aria-pressed="true" data-value="system">Système</button><button aria-pressed="false" data-value="light">Clair</button><button aria-pressed="false" data-value="dark">Sombre</button></div>
+            </div>
+            <label class="row"><span class="row-label">Réduire la transparence<small>Rend les surfaces de verre opaques, même si le système ne le demande pas.</small></span><input class="switch" type="checkbox" id="transpSwitch"></label>
+          </div>
+          <p class="group-note">Les animations et la transparence suivent les réglages d’accessibilité du système.</p>
+        </section>
+
+        <section class="set" id="diagnostic" aria-labelledby="h-diag">
+          <h2 class="group-title" id="h-diag">Diagnostic</h2>
+          <div class="group lens">
+            <div class="row"><span class="row-label">Vérifier l’app, les connexions et la base<small>Utile avant de demander de l’aide. Aucune donnée ne part sans votre accord.</small></span><button class="btn btn-sm btn-lens" id="diagBtn">Lancer</button></div>
+            <ul class="diag" id="diagOut" hidden style="margin-left: 16px"></ul>
+          </div>
+        </section>
+
+        <section class="set" id="app" aria-labelledby="h-maj">
+          <h2 class="group-title" id="h-maj">Mises à jour de l’app</h2>
+          <div class="group lens">
+            <div class="row"><span class="row-label">Version installée</span><span class="row-value num">1.3.2</span></div>
+            <div class="row"><span class="row-label">Version 1.4 disponible<small>Carte plus rapide, export CSV avec les notes.</small></span><button class="btn btn-sm btn-primary">Installer</button></div>
+            <div class="row"><span class="row-label">Installer les mises à jour automatiquement</span><input class="switch" type="checkbox"></div>
+          </div>
+        </section>
+
+        <section class="set" id="donnees" aria-labelledby="h-data">
+          <h2 class="group-title" id="h-data">Données</h2>
+          <div class="group lens">
+            <div class="row"><span class="row-label">Importer une base existante<small>Fichier CSV ou base d’une version précédente. Les doublons sont fusionnés.</small></span><button class="btn btn-sm btn-lens"><i data-icon="upload" class="ic-md"></i>Importer…</button></div>
+            <div class="row"><span class="row-label">Exporter toute la base<small>14&#8239;212 commerces, au format CSV.</small></span><button class="btn btn-sm btn-lens"><i data-icon="download" class="ic-md"></i>Exporter…</button></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="sheet" id="sheet-test" role="dialog" aria-modal="true" aria-labelledby="test-title" aria-hidden="true">
+  <h2 class="sheet-title" id="test-title">Désactiver le mode test ?</h2>
+  <p class="sheet-text">Les prochains envois partiront vraiment vers les commerces. Pour confirmer, tapez <strong style="letter-spacing:.04em">ENVOYER</strong> ci-dessous.</p>
+  <div class="sheet-body"><div class="field"><label class="label" for="word">Mot de confirmation</label><input class="input" id="word" autocomplete="off" spellcheck="false"></div></div>
+  <div class="sheet-actions"><button class="btn" data-close-sheet id="keepTest">Garder le mode test</button><button class="btn btn-primary btn-danger" id="confirmOff" disabled>Désactiver le mode test</button></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const App = window.App, $ = function (id) { return document.getElementById(id); };
+  function zones(long) {
+    const z = long ? ["Saint-Étienne, centre-ville", "2 km autour du 140 rue de Terrenoire, Saint-Étienne", "Lyon, 7ᵉ arrondissement"] : ["Saint-Étienne, centre-ville", "Lyon, 7ᵉ arrondissement"];
+    $("zones").innerHTML = z.map(function (x) { return '<span class="chip" style="max-width:360px"><span style="overflow:hidden;text-overflow:ellipsis">' + x + '</span><button class="chip-x" aria-label="Retirer ' + x + '">' + App.icon("x", "ic-sm") + "</button></span>"; }).join("") +
+      '<button class="btn btn-sm">' + App.icon("plus", "ic-md") + "Ajouter une zone</button>";
+  }
+  document.addEventListener("etat", function (e) {
+    zones(e.detail === "long");
+    const cle = e.detail === "cle";
+    $("apikey").value = cle ? "" : "sk-exemple-0000000000003f9a";
+    $("apikey").placeholder = "Collez la clé ici";
+    $("apikey").setAttribute("aria-invalid", cle ? "true" : "false");
+    $("keyState").hidden = cle;
+    $("ntoken").value = cle ? "" : "ntn-exemple-000000000";
+    $("ntoken").placeholder = "Collez le jeton ici";
+    $("smtp").setAttribute("aria-invalid", e.detail === "erreur" ? "true" : "false");
+    $("pass").setAttribute("aria-invalid", e.detail === "erreur" ? "true" : "false");
+    $("entreprise").value = e.detail === "long" ? "Atelier Verso, création de sites et accompagnement numérique des commerces de la Loire" : "Atelier Verso";
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    let cap = 40;
+    $("minus").addEventListener("click", function () { cap = Math.max(5, cap - 5); $("cap").textContent = cap; });
+    $("plus").addEventListener("click", function () { cap = Math.min(200, cap + 5); $("cap").textContent = cap; });
+    $("testSwitch").addEventListener("change", function (e) {
+      if (!e.target.checked) { e.target.checked = true; App.openSheet("sheet-test"); }
+      else { $("testHint").textContent = "Tous les envois partent vers camille@example.com."; }
+    });
+    $("word").addEventListener("input", function (e) { $("confirmOff").disabled = e.target.value.trim().toUpperCase() !== "ENVOYER"; });
+    $("confirmOff").addEventListener("click", function () {
+      $("testSwitch").checked = false; $("testHint").textContent = "Désactivé : les emails partent vraiment vers les commerces.";
+      App.closeSheets(); $("word").value = ""; $("confirmOff").disabled = true;
+    });
+    function testing(btn, okText, done) {
+      const label = btn.textContent; btn.innerHTML = '<span class="spinner" aria-hidden="true"></span>Test en cours…'; btn.disabled = true;
+      setTimeout(function () { btn.textContent = label; btn.disabled = false; done(); }, 1200);
+    }
+    $("testKey").addEventListener("click", function () { testing($("testKey"), "", function () { window.toast({ text: "Connexion réussie : la clé fonctionne.", kind: "success" }); }); });
+    $("testSmtp").addEventListener("click", function () {
+      testing($("testSmtp"), "", function () {
+        if (document.body.dataset.etat === "erreur") window.toast({ text: "Échec : smtp.example.com refuse le mot de passe d’application.", kind: "error" });
+        else window.toast({ text: "Email de test envoyé à camille@example.com.", kind: "success" });
+      });
+    });
+    $("cols").addEventListener("click", function () { testing($("cols"), "", function () { window.toast({ text: "8 colonnes reconnues, 1 nouvelle : « Source ».", kind: "success" }); }); });
+    $("diagBtn").addEventListener("click", function () {
+      testing($("diagBtn"), "", function () {
+        const out = $("diagOut"); out.hidden = false;
+        const items = [["check", "Base locale : 14 212 commerces, 38 Mo, intègre"], ["check", "OpenStreetMap joignable (112 ms)"], ["check", "Serveur d’envoi : connexion acceptée"], [document.body.dataset.etat === "cle" ? "alert" : "check", document.body.dataset.etat === "cle" ? "Clé API : absente" : "Clé API : valide"], ["check", "Notion : 8 colonnes sur 8"]];
+        out.innerHTML = items.map(function (i) { return "<li>" + App.icon(i[0], "ic-sm") + i[1] + "</li>"; }).join("") + '<li style="padding-top:8px"><button class="btn btn-sm btn-lens" id="copyDiag">' + App.icon("copy", "ic-md") + "Copier le rapport</button></li>";
+        $("copyDiag").addEventListener("click", function () { window.toast({ text: "Rapport copié. Il ne contient ni mot de passe ni clé.", kind: "success" }); });
+      });
+    });
+    const sections = Array.from(document.querySelectorAll(".set"));
+    $("page").addEventListener("scroll", function () {
+      let cur = sections[0];
+      sections.forEach(function (s) { if (s.getBoundingClientRect().top < 140) cur = s; });
+      document.querySelectorAll("#toc a").forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("href") === "#" + cur.id ? "true" : "false"); });
+    });
+    $("transpSwitch").checked = document.documentElement.dataset.transparency === "reduce";
+    $("transpSwitch").addEventListener("change", function (e) { document.documentElement.dataset.transparency = e.target.checked ? "reduce" : "full"; });
+    $("themeSeg").addEventListener("segment", function (e) {
+      const v = e.detail.value;
+      document.documentElement.dataset.theme = v === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : v;
+    });
+  });
+})();
+</script>
+</body>
+</html>

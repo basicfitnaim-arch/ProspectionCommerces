@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recherche, Prospection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../commun.css">
+<style>
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: start; }
+  .q { display: flex; gap: 14px; margin-bottom: 28px; }
+  .q-num { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50%; font-size: 13px; font-weight: 600; margin-top: -3px; }
+  .q-body { flex: 1; min-width: 0; }
+  .q-title { font-size: var(--text-title-3); line-height: var(--lh-title-3); font-weight: 600; letter-spacing: var(--tracking-title-3); margin-bottom: 12px; }
+  .zone-row { display: flex; gap: 10px; align-items: flex-end; margin-top: 14px; }
+  .mini-map { position: relative; height: 220px; margin-top: 14px; border-radius: var(--radius-group); overflow: hidden; }
+  .cats { display: flex; flex-direction: column; gap: 10px; }
+  .cat-head { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px 0 16px; }
+  .cat-head button.disclose { all: unset; flex: 1; display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: default; }
+  .cat-head button.disclose .ic { transition: transform var(--dur-spring) var(--ease-spring); }
+  .cat[aria-expanded="false"] .disclose .ic { transform: rotate(-90deg); }
+  .cat-types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 16px; padding: 4px 16px 12px 44px; border-top: 1px solid var(--sep); }
+  .cat[aria-expanded="false"] .cat-types { display: none; }
+  .aside { position: sticky; top: 96px; border-radius: var(--radius-fiche); padding: 20px; }
+  .kv { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 6px 12px; margin: 12px 0 16px; }
+  .kv dt { color: var(--text-2); }
+  .big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 16px; }
+  .big div { padding: 12px; border-radius: var(--radius-tile); }
+  .big strong { display: block; font-size: 24px; line-height: 28px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .big span { font-size: var(--text-caption); color: var(--text-2); }
+  .log { height: 260px; overflow: auto; margin-top: 14px; padding: 10px 12px; border-radius: var(--radius-group); font-size: var(--text-caption); line-height: 20px; }
+  .log li { display: flex; gap: 10px; animation: block-in-a var(--dur-block-in) var(--ease-settle) both; }
+  .log time { flex: none; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .recent { width: 100%; }
+  .recent th { position: static; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding-left: 16px; }
+  .recent td { padding-left: 16px; }
+  .recent tr:last-child td { border-bottom: 0; }
+</style>
+<script src="../commun.js"></script>
+<script src="../donnees.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
+</head>
+<body data-etats="normal chargement erreur vide long">
+<div class="glow glow-cool" aria-hidden="true"></div>
+<nav id="sidebar" data-current="recherche" data-task="aucune"></nav>
+
+<main class="page">
+  <header class="page-header veil">
+    <div class="page-heading">
+      <h1 class="page-title">Recherche</h1>
+      <p class="page-subtitle">Quatre questions, puis un aperçu avant de lancer.</p>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <div class="layout">
+      <div>
+        <!-- 1. Où -->
+        <section class="q" aria-labelledby="q1">
+          <span class="q-num lens" aria-hidden="true">1</span>
+          <div class="q-body">
+            <h2 class="q-title" id="q1">Où chercher ?</h2>
+            <div class="segmented" id="zoneSeg" role="group" aria-label="Type de zone" style="width: 420px">
+              <button aria-pressed="true" data-value="ville">Une ville</button>
+              <button aria-pressed="false" data-value="quartier">Un quartier</button>
+              <button aria-pressed="false" data-value="rayon">Autour d’une adresse</button>
+            </div>
+            <div class="zone-row" id="zVille">
+              <div class="field" style="flex: 1"><label class="label" for="ville">Ville</label><input class="input" id="ville" value="Saint-Étienne"></div>
+              <button class="btn btn-lens" id="checkBtn"><i data-icon="eye"></i>Vérifier sur la carte</button>
+            </div>
+            <div class="zone-row" id="zQuartier" hidden>
+              <div class="field" style="flex: 1"><label class="label" for="ville2">Ville</label><input class="input" id="ville2" value="Saint-Étienne"></div>
+              <div class="field" style="flex: 1"><label class="label" for="quartier">Quartier</label><button class="input select" id="quartier">Centre-ville<i data-icon="updown" class="ic-sm"></i></button></div>
+              <button class="btn btn-lens" data-check><i data-icon="eye"></i>Vérifier</button>
+            </div>
+            <div id="zRayon" hidden>
+              <div class="zone-row">
+                <div class="field" style="flex: 1"><label class="label" for="adresse">Adresse</label><input class="input" id="adresse" value="14 rue Michelet, Saint-Étienne"></div>
+                <button class="btn btn-lens" data-check><i data-icon="eye"></i>Vérifier</button>
+              </div>
+              <div class="field" style="margin-top: 14px">
+                <label class="label" for="rayon">Rayon : <span id="rayonVal" class="num">2 km</span></label>
+                <input class="range" type="range" id="rayon" min="0.5" max="10" step="0.5" value="2" style="--fill: 15.8%">
+              </div>
+            </div>
+            <div class="error-text" data-show="erreur" style="margin-top: 8px"><i data-icon="alert" class="ic-md"></i>OpenStreetMap ne répond pas : la zone n’a pas pu être vérifiée.</div>
+            <div class="mini-map lens" id="miniWrap" hidden><div class="map" id="miniMap"></div></div>
+          </div>
+        </section>
+
+        <!-- 2. Quoi -->
+        <section class="q" aria-labelledby="q2">
+          <span class="q-num lens" aria-hidden="true">2</span>
+          <div class="q-body">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px">
+              <h2 class="q-title" id="q2" style="margin: 0">Quels commerces ?</h2>
+              <div><span class="muted num" id="typeCount"></span><button class="btn btn-sm" id="uncheckAll" style="margin-left: 8px">Tout décocher</button></div>
+            </div>
+            <div class="cats" id="cats"></div>
+          </div>
+        </section>
+
+        <!-- 3. Lesquels garder -->
+        <section class="q" aria-labelledby="q3">
+          <span class="q-num lens" aria-hidden="true">3</span>
+          <div class="q-body">
+            <h2 class="q-title" id="q3">Lesquels garder ?</h2>
+            <div class="group lens">
+              <label class="row"><span class="row-label">Seulement avec un téléphone<small>Ceux sans téléphone restent utiles pour la tournée terrain.</small></span><input class="switch" type="checkbox"></label>
+              <label class="row"><span class="row-label">Sans les enseignes nationales<small>Écarte les franchises : Carrefour, Franck Provost, Afflelou…</small></span><input class="switch" type="checkbox" checked></label>
+              <label class="row"><span class="row-label">Seulement sans site<small>Ne garde que les commerces pour qui aucun site n’a été trouvé.</small></span><input class="switch" type="checkbox"></label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Combien -->
+        <section class="q" aria-labelledby="q4">
+          <span class="q-num lens" aria-hidden="true">4</span>
+          <div class="q-body">
+            <h2 class="q-title" id="q4">Combien ?</h2>
+            <div class="group lens">
+              <div class="row"><label class="row-label" for="max">Nombre maximum de commerces</label><input class="input num" id="max" type="number" value="500" min="10" step="10" style="width: 100px; text-align: right"></div>
+              <label class="row"><span class="row-label">Les plus proches d’abord<small>Quand il y en a plus que le maximum, garde ceux du centre de la zone.</small></span><input class="switch" type="checkbox" checked></label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dernières recherches -->
+        <section class="section" style="margin-top: 12px" aria-labelledby="recents">
+          <h2 class="section-title" id="recents">Dernières recherches</h2>
+          <div class="group lens" data-show="normal chargement erreur long">
+            <table class="table recent" aria-labelledby="recents">
+              <thead><tr><th scope="col" style="width: 17%; background: none">Date</th><th scope="col" style="width: 31%; background: none">Zone</th><th scope="col" style="width: 30%; background: none">Types</th><th scope="col" style="width: 10%; background: none; text-align: right">Gardés</th><th scope="col" style="width: 12%; background: none"><span class="sr">Action</span></th></tr></thead>
+              <tbody id="recentBody"></tbody>
+            </table>
+          </div>
+          <p class="group lens muted" data-show="vide" style="padding: 16px">Les recherches lancées apparaîtront ici, avec un bouton pour les relancer.</p>
+        </section>
+      </div>
+
+      <!-- Aperçu et lancement -->
+      <aside class="aside glass glass-strong" aria-label="Aperçu de la recherche">
+        <div data-show="normal vide long">
+          <h2 class="sheet-title">Aperçu</h2>
+          <dl class="kv">
+            <dt>Zone</dt><dd id="sumZone">Saint-Étienne</dd>
+            <dt>Types</dt><dd id="sumTypes"></dd>
+            <dt>Garder</dt><dd>Sans les enseignes nationales, 500 au maximum, les plus proches d’abord</dd>
+          </dl>
+          <div id="previewEmpty" class="hint">L’aperçu compte les commerces avant de lancer quoi que ce soit. Il prend quelques secondes.</div>
+          <div class="big" id="previewNums" hidden>
+            <div class="lens"><strong id="n1">312</strong><span>commerces gardés</span></div>
+            <div class="lens"><strong id="n2">140</strong><span>sites à analyser</span></div>
+            <div class="lens"><strong id="n3">4 min</strong><span>environ</span></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px">
+            <button class="btn btn-lens btn-lg" id="previewBtn"><i data-icon="eye"></i>Voir l’aperçu</button>
+            <button class="btn btn-primary btn-lg" id="launchBtn" disabled><i data-icon="play" class="ic-md"></i>Lancer la recherche</button>
+          </div>
+        </div>
+
+        <div data-show="chargement">
+          <div style="display: flex; align-items: center; justify-content: space-between">
+            <h2 class="sheet-title">Recherche en cours</h2>
+            <button class="btn btn-sm btn-danger" id="cancelBtn">Annuler</button>
+          </div>
+          <p class="hint" style="margin-top: 4px">Étape 2 sur 2 : analyse des sites</p>
+          <div class="progress progress-lg" role="progressbar" aria-label="Progression" aria-valuenow="61" aria-valuemin="0" aria-valuemax="100" style="margin-top: 14px"><div class="progress-fill" style="width: 61%"></div></div>
+          <div style="display: flex; justify-content: space-between; margin-top: 8px" class="hint num"><span>86 sites sur 140</span><span>environ 1 min</span></div>
+          <ol class="log lens" id="log" aria-live="polite" aria-label="Journal"></ol>
+          <p class="hint" style="margin-top: 10px">Vous pouvez quitter cet écran : la progression reste visible dans la barre latérale.</p>
+        </div>
+
+        <div data-show="erreur" role="alert">
+          <div class="empty" style="padding: 20px 0">
+            <div class="empty-icon lens"><i data-icon="wifiOff" class="ic-xl"></i></div>
+            <p class="empty-title">OpenStreetMap ne répond pas</p>
+            <p class="empty-text">La connexion semble coupée. Rien n’a été perdu : les réglages de la recherche sont gardés.</p>
+            <button class="btn btn-primary" id="retry"><i data-icon="refresh"></i>Réessayer</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const D = window.DONNEES, App = window.App, $ = function (id) { return document.getElementById(id); };
+  const checked = new Set(["Boulangerie", "Pâtisserie", "Caviste"]);
+  const open = new Set(["Boutiques", "Restaurants"]);
+  let longMode = false, map = null, layer = null, logTimer = null;
+
+  function renderCats() {
+    $("cats").innerHTML = D.categories.map(function (c) {
+      const n = c.types.filter(function (t) { return checked.has(t); }).length;
+      return '<div class="cat group lens" aria-expanded="' + open.has(c.nom) + '" data-cat="' + c.nom + '">' +
+        '<div class="cat-head"><input class="check" type="checkbox" data-all="' + c.nom + '" aria-label="Tous les types ' + c.nom + '"' + (n === c.types.length ? " checked" : "") + ">" +
+        '<button class="disclose" aria-expanded="' + open.has(c.nom) + '">' + App.icon("chevronDown", "ic-md") + c.nom + "</button>" +
+        '<span class="hint num">' + (n ? n + " sur " + c.types.length : c.types.length + " types") + "</span></div>" +
+        '<div class="cat-types">' + c.types.map(function (t) {
+          return '<label class="check-row"><input class="check" type="checkbox" data-type="' + t + '"' + (checked.has(t) ? " checked" : "") + ">" + t + "</label>";
+        }).join("") + "</div></div>";
+    }).join("");
+    D.categories.forEach(function (c) {
+      const n = c.types.filter(function (t) { return checked.has(t); }).length;
+      const box = document.querySelector('[data-all="' + c.nom + '"]');
+      box.indeterminate = n > 0 && n < c.types.length;
+    });
+    const list = Array.from(checked);
+    $("typeCount").textContent = list.length + (list.length > 1 ? " types cochés sur 60" : " type coché sur 60");
+    $("sumTypes").textContent = list.length ? (longMode ? list.join(", ") : list.slice(0, 3).join(", ").toLowerCase() + (list.length > 3 ? " et " + (list.length - 3) + " autres" : "")) : "Aucun type coché";
+    $("previewBtn").disabled = !list.length;
+  }
+  function renderRecent() {
+    $("recentBody").innerHTML = D.recherches.map(function (r) {
+      return "<tr><td class=\"num\">" + r.date + "</td><td>" + r.zone + '</td><td class="muted">' + r.types + '</td><td class="num-cell">' + r.gardes + '</td><td style="text-align:right"><button class="btn btn-sm">Relancer</button></td></tr>';
+    }).join("");
+  }
+  function showZone(kind) {
+    $("zVille").hidden = kind !== "ville"; $("zQuartier").hidden = kind !== "quartier"; $("zRayon").hidden = kind !== "rayon";
+    $("sumZone").textContent = kind === "ville" ? $("ville").value : kind === "quartier" ? "Saint-Étienne, centre-ville" : $("rayonVal").textContent + " autour du " + $("adresse").value;
+  }
+  function check() {
+    $("miniWrap").hidden = false;
+    if (!window.L) return;
+    if (!map) {
+      map = L.map("miniMap", { zoomControl: false, attributionControl: false, scrollWheelZoom: false });
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(map);
+      L.control.attribution({ position: "bottomright", prefix: false }).addAttribution("© contributeurs OpenStreetMap").addTo(map);
+    }
+    if (layer) layer.remove();
+    const km = parseFloat($("rayon").value);
+    const style = { color: getComputedStyle(document.documentElement).getPropertyValue("--ink"), weight: 1.5, fillOpacity: 0.08 };
+    layer = $("zRayon").hidden ? L.rectangle([[45.405, 4.33], [45.47, 4.44]], style) : L.circle([45.4397, 4.3872], Object.assign({ radius: km * 1000 }, style));
+    layer.addTo(map);
+    setTimeout(function () { map.invalidateSize(); map.fitBounds(layer.getBounds(), { padding: [16, 16] }); }, 40);
+  }
+  function startLog() {
+    clearInterval(logTimer);
+    const lines = D.commerces.slice(0, 14).map(function (c) {
+      return c.n + (c.e === "nt" ? " : aucun site trouvé" : c.e === "casse" ? " : site cassé (" + c.pb[0].toLowerCase() + ")" : " : score " + c.s);
+    });
+    const ol = $("log"); ol.innerHTML = ""; let i = 0, s = 5;
+    function add() {
+      if (i >= lines.length) { clearInterval(logTimer); return; }
+      const li = document.createElement("li");
+      li.innerHTML = "<time>10:42:" + String(s).padStart(2, "0") + "</time><span></span>";
+      li.lastChild.textContent = lines[i++]; s += 2;
+      ol.appendChild(li); ol.scrollTop = ol.scrollHeight;
+    }
+    for (let k = 0; k < 5; k++) add();
+    logTimer = setInterval(add, 900);
+  }
+
+  document.addEventListener("etat", function (e) {
+    longMode = e.detail === "long";
+    if (longMode) { D.categories.forEach(function (c) { c.types.forEach(function (t) { checked.add(t); }); }); $("adresse").value = "Résidence Les Jardins de Valbenoîte, bâtiment C, 48 rue de Valbenoîte, 42100 Saint-Étienne"; }
+    renderCats();
+    App.setTask(e.detail === "chargement" ? App.TASKS.recherche : null);
+    if (e.detail === "chargement") startLog(); else clearInterval(logTimer);
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    renderRecent(); renderCats(); showZone("ville");
+    $("zoneSeg").addEventListener("segment", function (e) { showZone(e.detail.value); });
+    $("checkBtn").addEventListener("click", check);
+    document.querySelectorAll("[data-check]").forEach(function (b) { b.addEventListener("click", check); });
+    $("rayon").addEventListener("input", function (e) {
+      const v = parseFloat(e.target.value);
+      $("rayonVal").textContent = String(v).replace(".", ",") + " km";
+      e.target.style.setProperty("--fill", ((v - 0.5) / 9.5 * 100) + "%");
+      showZone("rayon");
+    });
+    $("cats").addEventListener("click", function (e) {
+      const d = e.target.closest(".disclose");
+      if (d) { const nom = d.closest(".cat").dataset.cat; if (open.has(nom)) open.delete(nom); else open.add(nom); renderCats(); }
+    });
+    $("cats").addEventListener("change", function (e) {
+      const t = e.target;
+      if (t.dataset.type) { if (t.checked) checked.add(t.dataset.type); else checked.delete(t.dataset.type); }
+      if (t.dataset.all) { const c = D.categories.find(function (x) { return x.nom === t.dataset.all; }); c.types.forEach(function (x) { if (t.checked) checked.add(x); else checked.delete(x); }); }
+      renderCats();
+      $("previewNums").hidden = true; $("previewEmpty").hidden = false; $("launchBtn").disabled = true;
+    });
+    $("uncheckAll").addEventListener("click", function () { checked.clear(); renderCats(); });
+    $("previewBtn").addEventListener("click", function () {
+      const b = $("previewBtn"); b.innerHTML = '<span class="spinner" aria-hidden="true"></span>Comptage…'; b.disabled = true;
+      setTimeout(function () {
+        b.innerHTML = App.icon("refresh") + "Recompter"; b.disabled = false;
+        $("previewEmpty").hidden = true; $("previewNums").hidden = false; $("launchBtn").disabled = false;
+        $("previewNums").className = "big blocks-a";
+        Array.from($("previewNums").children).forEach(function (el, i) { el.classList.add("enter"); el.style.setProperty("--i", i); });
+      }, 900);
+    });
+    $("launchBtn").addEventListener("click", function () { App.setEtat("chargement"); });
+    $("cancelBtn").addEventListener("click", function () { App.setEtat("normal"); window.toast({ text: "Recherche annulée. 86 sites déjà analysés sont gardés dans Résultats." }); });
+    $("retry").addEventListener("click", function () { App.setEtat("normal"); });
+  });
+})();
+</script>
+</body>
+</html>

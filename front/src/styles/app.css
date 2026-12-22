@@ -1,0 +1,32 @@
+/* Ce que l'app ajoute aux composants du design. */
+:root { --content-pad-r: var(--content-pad-x); }
+select.input { appearance: none; padding-right: 30px; background-repeat: no-repeat; background-position: right 10px center; background-size: 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808086' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E"); }
+select.input option { background: var(--surface-opaque); color: var(--text); }
+.lien { all: unset; color: var(--text); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--sep-2); }
+.lien:hover { text-decoration-color: currentColor; }
+.lien:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
+.select-discret { appearance: none; height: var(--control-sm); max-width: 210px; margin-right: -8px; padding: 0 24px 0 10px; border: 0; border-radius: 13px;
+  background: none no-repeat right 8px center / 12px; color: var(--text-2); font-size: 12.5px; text-align: right; text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808086' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E");
+  transition: background-color var(--dur-hover) var(--ease-out); }
+.select-discret:hover { background-color: var(--hover); }
+.select-discret option { background: var(--surface-opaque); color: var(--text); }
+.champ-discret { width: 170px; height: var(--control-sm); margin-right: -8px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--text-2); text-align: right;
+  transition: background-color var(--dur-hover) var(--ease-out); }
+.champ-discret:hover { background: var(--hover); }
+.champ-discret:focus-visible { color: var(--text); background: var(--glass-bg-inner); }
+input[type="date"].champ-discret::-webkit-calendar-picker-indicator, input[type="datetime-local"].input::-webkit-calendar-picker-indicator, input[type="date"].input::-webkit-calendar-picker-indicator { opacity: 0.6; }
+#impression { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 14mm; }
+  body.imprime-constat #app, body.imprime-constat .toast-zone { display: none !important; }
+  body.imprime-constat #impression { display: block; color: #000; font-size: 11pt; line-height: 1.5; }
+}
+/* Moins d'animations : le fondu des feuilles reste (DESIGN.md § 6.3, M11). */
+:root[data-motion="reduce"] .sheet, :root[data-motion="reduce"] .scrim { transition: opacity 200ms !important; }
+:root[data-motion="reduce"] .sheet { transform: translate(-50%, -50%); }
+:root[data-motion="reduce"] :is(.btn, .nav-item, .tile, .scope, .pressable):active, :root[data-motion="reduce"] .cluster:hover { transform: none; }
+/* Thème sombre : texte secondaire posé sur un fond gris clair, au-dessus de 4,5:1. */
+:root[data-theme="dark"] :is(.segmented > button[aria-pressed="false"], .tag) { color: #b8b8bd; }
+:root[data-theme="dark"] .glow-state { opacity: calc(var(--glow-alpha) * 0.4); }

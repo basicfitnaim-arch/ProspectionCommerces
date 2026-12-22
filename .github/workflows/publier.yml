@@ -1,0 +1,97 @@
+# À chaque étiquette « v2.0.1 » : construit l'installateur, le contrôle, puis publie la version.
+#
+# Secrets à créer dans le dépôt : IDENTIFIANTS_EQUIPE, TAURI_SIGNING_PRIVATE_KEY, TAURI_SIGNING_PRIVATE_KEY_PASSWORD.
+name: Publier
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      # Adresse des mises à jour, inscrite dans l'exe.
+      PROSPECTION_DEPOT: ${{ github.repository }}
+      IDENTIFIANTS_EQUIPE: ${{ secrets.IDENTIFIANTS_EQUIPE }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal
+
+      - name: L'étiquette porte le numéro de version
+        shell: pwsh
+        run: |
+          $version = (cargo metadata --no-deps --format-version 1 | ConvertFrom-Json).packages[0].version
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "Étiquette $env:GITHUB_REF_NAME, version $version." }
+
+      # Le front est inscrit dans l'exe : il est construit avant tout ce qui compile l'app.
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: front
+      - run: npm run build
+        working-directory: front
+      - run: cargo test --workspace
+      - run: cargo run --quiet --package prospection-controle -- depot
+
+      - name: Construire et signer l'installateur
+        working-directory: crates/app
+        run: npx --yes @tauri-apps/cli@2.13.1 build
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+
+      - name: Contrôler l'installateur déballé
+        shell: pwsh
+        run: outils/verifier-paquet.ps1 (Get-Item target/release/bundle/nsis/*-setup.exe).FullName
+
+      - name: Signer les adresses par défaut
+        run: npx --yes @tauri-apps/cli@2.13.1 signer sign publication/services.json
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+
+      - name: Publier
+        shell: pwsh
+        run: outils/publier.ps1
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  # Prêt mais désactivé : il faut un compte développeur Apple pour signer et notarier.
+  macos:
+    if: false
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      PROSPECTION_DEPOT: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --target aarch64-apple-darwin --target x86_64-apple-darwin
+      # Le front est inscrit dans l'exe : il est construit avant tout ce qui compile l'app.
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: front
+      - run: npm run build
+        working-directory: front
+      - run: cargo test --workspace
+      - name: Construire, signer et notarier
+        working-directory: crates/app
+        run: npx --yes @tauri-apps/cli@2.13.1 build --target universal-apple-darwin --bundles app,dmg
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos
+          path: target/universal-apple-darwin/release/bundle/dmg/*.dmg

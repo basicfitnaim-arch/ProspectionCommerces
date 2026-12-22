@@ -1,0 +1,3315 @@
+{
+  "date_reference": "2026-07-01",
+  "marqueur_serveur": "{SERVEUR} remplace l'adresse et le port du serveur local (127.0.0.1:port).",
+  "methode_simulation": "simule: true — adresses à vrai nom servies par un transport de test, sans DNS ni TLS. `certificat: invalide` : refusé si le certificat est vérifié, accepté sinon. `latence_s` : avance de l'horloge pendant la réponse. Une adresse absente de `reponses` refuse la connexion.",
+  "erreurs_simulees": {
+    "connexion_refusee": "Connexion refusée ou coupée. C'est aussi ce que donne toute adresse absente de `reponses`.",
+    "dns_introuvable": "Le DNS répond que le nom n'existe pas (Windows 11001).",
+    "dns_temporaire": "Le DNS ne répond pas (Windows 11002).",
+    "delai_lecture": "Connexion établie, pas de réponse avant le délai.",
+    "tls_echec": "Négociation TLS impossible, même sans vérifier le certificat.",
+    "trop_de_redirections": "Plus de 30 redirections de suite."
+  },
+  "en_tetes_envoyes": {
+    "User-Agent": "ProspectionCommerces/1.1 (outil interne de prospection, requetes espacees)",
+    "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "fr-FR,fr;q=0.9"
+  },
+  "cas": [
+    {
+      "nom": "reference",
+      "regle": "https",
+      "description": "Page complète en HTTP simple : seul le HTTPS manque.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/reference",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/reference",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/reference"
+      }
+    },
+    {
+      "nom": "mobile_absent",
+      "regle": "mobile",
+      "description": "Pas de balise viewport.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/mobile_absent",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/mobile_absent",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/mobile_absent.html"
+        }
+      ],
+      "attendu": {
+        "score": 60,
+        "etat": "Faible",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le site n'est pas adapté aux téléphones : il s'affiche en tout petit sur mobile, alors que la majorité des clients cherchent sur leur téléphone."
+        ],
+        "url_finale": "http://{SERVEUR}/mobile_absent"
+      }
+    },
+    {
+      "nom": "mobile_initial_scale_seul",
+      "regle": "mobile",
+      "description": "viewport avec initial-scale=1 seulement : les téléphones adaptent la page.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/mobile_initial_scale_seul",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/mobile_initial_scale_seul",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/mobile_initial_scale_seul.html"
+        }
+      ],
+      "attendu": {
+        "score": 60,
+        "etat": "Faible",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le site n'est pas adapté aux téléphones : il s'affiche en tout petit sur mobile, alors que la majorité des clients cherchent sur leur téléphone."
+        ],
+        "url_finale": "http://{SERVEUR}/mobile_initial_scale_seul"
+      },
+      "bug": "B126",
+      "attendu_rust": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/mobile_initial_scale_seul"
+      }
+    },
+    {
+      "nom": "mobile_en_commentaire",
+      "regle": "mobile",
+      "description": "viewport présent seulement dans un commentaire HTML : il ne compte pas.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/mobile_en_commentaire",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/mobile_en_commentaire",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/mobile_en_commentaire.html"
+        }
+      ],
+      "attendu": {
+        "score": 60,
+        "etat": "Faible",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le site n'est pas adapté aux téléphones : il s'affiche en tout petit sur mobile, alors que la majorité des clients cherchent sur leur téléphone."
+        ],
+        "url_finale": "http://{SERVEUR}/mobile_en_commentaire"
+      }
+    },
+    {
+      "nom": "copyright_absent",
+      "regle": "copyright",
+      "description": "Aucune année : la règle ne s'applique pas.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/copyright_absent",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/copyright_absent",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/copyright_absent.html"
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/copyright_absent"
+      }
+    },
+    {
+      "nom": "copyright_1_an",
+      "regle": "copyright",
+      "description": "Année de référence moins 1 : pas de problème.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/copyright_1_an",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/copyright_1_an",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/copyright_1_an.html"
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/copyright_1_an"
+      }
+    },
+    {
+      "nom": "copyright_2_ans",
+      "regle": "copyright",
+      "description": "Année de référence moins 2 : -5.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/copyright_2_ans",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/copyright_2_ans",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/copyright_2_ans.html"
+        }
+      ],
+      "attendu": {
+        "score": 75,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le bas de page indique « © 2024 » : le site n'a pas été mis à jour récemment."
+        ],
+        "url_finale": "http://{SERVEUR}/copyright_2_ans"
+      }
+    },
+    {
+      "nom": "copyright_3_ans",
+      "regle": "copyright",
+      "description": "Année de référence moins 3, écrite « Copyright … 2023 » : -15.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/copyright_3_ans",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/copyright_3_ans",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/copyright_3_ans.html"
+        }
+      ],
+      "attendu": {
+        "score": 65,
+        "etat": "Faible",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le bas de page indique « © 2023 » : le site semble ne plus être mis à jour depuis 3 ans."
+        ],
+        "url_finale": "http://{SERVEUR}/copyright_3_ans"
+      }
+    },
+    {
+      "nom": "copyright_intervalle",
+      "regle": "copyright",
+      "description": "Intervalle « 2015-2026 » : l'année la plus récente compte.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/copyright_intervalle",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/copyright_intervalle",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/copyright_intervalle.html"
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/copyright_intervalle"
+      }
+    },
+    {
+      "nom": "copyright_intervalle_cadratin",
+      "regle": "copyright",
+      "description": "Intervalle avec un tiret cadratin « 2015 — 2026 ».",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/copyright_intervalle_cadratin",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/copyright_intervalle_cadratin",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/copyright_intervalle_cadratin.html"
+        }
+      ],
+      "attendu": {
+        "score": 65,
+        "etat": "Faible",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le bas de page indique « © 2015 » : le site semble ne plus être mis à jour depuis 11 ans."
+        ],
+        "url_finale": "http://{SERVEUR}/copyright_intervalle_cadratin"
+      },
+      "bug": "B49",
+      "attendu_rust": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/copyright_intervalle_cadratin"
+      }
+    },
+    {
+      "nom": "copyright_code_postal",
+      "regle": "copyright",
+      "description": "Code postal corse 20200 après le ©, sans année.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/copyright_code_postal",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/copyright_code_postal",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/copyright_code_postal.html"
+        }
+      ],
+      "attendu": {
+        "score": 65,
+        "etat": "Faible",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le bas de page indique « © 2020 » : le site semble ne plus être mis à jour depuis 6 ans."
+        ],
+        "url_finale": "http://{SERVEUR}/copyright_code_postal"
+      },
+      "bug": "B49",
+      "attendu_rust": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/copyright_code_postal"
+      }
+    },
+    {
+      "nom": "flash",
+      "regle": "flash",
+      "description": "Objet Flash dans la page.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/flash",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/flash",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/flash.html"
+        }
+      ],
+      "attendu": {
+        "score": 65,
+        "etat": "Faible",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le site utilise Flash, une technologie qui ne fonctionne plus dans aucun navigateur depuis 2021."
+        ],
+        "url_finale": "http://{SERVEUR}/flash"
+      }
+    },
+    {
+      "nom": "flash_en_commentaire",
+      "regle": "flash",
+      "description": "Fichier .swf cité seulement dans un commentaire HTML.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/flash_en_commentaire",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/flash_en_commentaire",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/flash_en_commentaire.html"
+        }
+      ],
+      "attendu": {
+        "score": 65,
+        "etat": "Faible",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le site utilise Flash, une technologie qui ne fonctionne plus dans aucun navigateur depuis 2021."
+        ],
+        "url_finale": "http://{SERVEUR}/flash_en_commentaire"
+      },
+      "bug": "B127",
+      "attendu_rust": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/flash_en_commentaire"
+      }
+    },
+    {
+      "nom": "cadres",
+      "regle": "cadres",
+      "description": "Page en frameset : le contenu est dans d'autres pages, non lues.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/cadres",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/cadres",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/cadres.html"
+        }
+      ],
+      "attendu": {
+        "score": 10,
+        "etat": "Faible",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le site n'est pas adapté aux téléphones : il s'affiche en tout petit sur mobile, alors que la majorité des clients cherchent sur leur téléphone.",
+          "Le site est construit avec des « cadres » (technique des années 2000), mal lus par Google et les téléphones.",
+          "La page d'accueil ne contient presque pas de texte : rien pour convaincre le client ni pour être trouvé sur Google.",
+          "Aucun lien vers les mentions légales : elles sont obligatoires en France pour tout site professionnel.",
+          "Pas de description pour Google : le texte affiché sous le lien dans les résultats est choisi au hasard.",
+          "Pas de numéro de téléphone cliquable : sur mobile, le client ne peut pas appeler d'un simple toucher.",
+          "Pas de page ni de formulaire de contact : le client ne peut pas écrire facilement."
+        ],
+        "url_finale": "http://{SERVEUR}/cadres"
+      },
+      "bug": "B46",
+      "attendu_rust": {
+        "score": 40,
+        "etat": "Faible",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le site n'est pas adapté aux téléphones : il s'affiche en tout petit sur mobile, alors que la majorité des clients cherchent sur leur téléphone.",
+          "Le site est construit avec des « cadres » (technique des années 2000), mal lus par Google et les téléphones.",
+          "Pas de description pour Google : le texte affiché sous le lien dans les résultats est choisi au hasard."
+        ],
+        "url_finale": "http://{SERVEUR}/cadres"
+      }
+    },
+    {
+      "nom": "jquery_1",
+      "regle": "jquery",
+      "description": "Fichier jquery-1.12.4.min.js.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/jquery_1",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/jquery_1",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/jquery_1.html"
+        }
+      ],
+      "attendu": {
+        "score": 75,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le site utilise des briques techniques très anciennes (jQuery 1.12.4), signe qu'il n'a pas été modernisé."
+        ],
+        "url_finale": "http://{SERVEUR}/jquery_1"
+      }
+    },
+    {
+      "nom": "jquery_1_cdn",
+      "regle": "jquery",
+      "description": "jQuery 1.12.4 chargé depuis le CDN Google (jquery/1.12.4/jquery.min.js).",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/jquery_1_cdn",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/jquery_1_cdn",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/jquery_1_cdn.html"
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/jquery_1_cdn"
+      },
+      "bug": "B124",
+      "attendu_rust": {
+        "score": 75,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le site utilise des briques techniques très anciennes (jQuery 1.12.4), signe qu'il n'a pas été modernisé."
+        ],
+        "url_finale": "http://{SERVEUR}/jquery_1_cdn"
+      }
+    },
+    {
+      "nom": "jquery_3",
+      "regle": "jquery",
+      "description": "jQuery 3 : pas de problème.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/jquery_3",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/jquery_3",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/jquery_3.html"
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/jquery_3"
+      }
+    },
+    {
+      "nom": "texte_249",
+      "regle": "texte",
+      "description": "249 caractères de texte visible : -10.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/texte_249",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/texte_249",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/texte_249.html"
+        }
+      ],
+      "attendu": {
+        "score": 70,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "La page d'accueil ne contient presque pas de texte : rien pour convaincre le client ni pour être trouvé sur Google."
+        ],
+        "url_finale": "http://{SERVEUR}/texte_249"
+      }
+    },
+    {
+      "nom": "texte_250",
+      "regle": "texte",
+      "description": "250 caractères de texte visible : pas de problème.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/texte_250",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/texte_250",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/texte_250.html"
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/texte_250"
+      }
+    },
+    {
+      "nom": "application_js",
+      "regle": "texte",
+      "description": "Restaurant dont la page est construite en JavaScript : le HTML reçu est vide.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/application_js",
+        "categorie_groupe": "restaurants"
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/application_js",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/application_js.html"
+        }
+      ],
+      "attendu": {
+        "score": 50,
+        "etat": "Faible",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Aucun lien vers les mentions légales : elles sont obligatoires en France pour tout site professionnel.",
+          "Ni carte ni réservation en ligne : c'est ce que les clients cherchent en premier pour un restaurant.",
+          "Pas de numéro de téléphone cliquable : sur mobile, le client ne peut pas appeler d'un simple toucher.",
+          "Pas de page ni de formulaire de contact : le client ne peut pas écrire facilement."
+        ],
+        "url_finale": "http://{SERVEUR}/application_js"
+      },
+      "bug": "B46",
+      "attendu_rust": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/application_js"
+      }
+    },
+    {
+      "nom": "titre_absent",
+      "regle": "titre",
+      "description": "Pas de balise title.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/titre_absent",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/titre_absent",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/titre_absent.html"
+        }
+      ],
+      "attendu": {
+        "score": 75,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "La page n'a pas de titre clair : dans Google, le résultat n'indique pas le nom ni l'activité du commerce."
+        ],
+        "url_finale": "http://{SERVEUR}/titre_absent"
+      }
+    },
+    {
+      "nom": "titre_generique",
+      "regle": "titre",
+      "description": "Titre « ACCUEIL », comparé sans casse ni espaces.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/titre_generique",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/titre_generique",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/titre_generique.html"
+        }
+      ],
+      "attendu": {
+        "score": 75,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "La page n'a pas de titre clair : dans Google, le résultat n'indique pas le nom ni l'activité du commerce."
+        ],
+        "url_finale": "http://{SERVEUR}/titre_generique"
+      }
+    },
+    {
+      "nom": "description_absente",
+      "regle": "description",
+      "description": "Pas de meta description.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/description_absente",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/description_absente",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/description_absente.html"
+        }
+      ],
+      "attendu": {
+        "score": 75,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Pas de description pour Google : le texte affiché sous le lien dans les résultats est choisi au hasard."
+        ],
+        "url_finale": "http://{SERVEUR}/description_absente"
+      }
+    },
+    {
+      "nom": "description_29",
+      "regle": "description",
+      "description": "Description de 29 caractères : trop courte.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/description_29",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/description_29",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/description_29.html"
+        }
+      ],
+      "attendu": {
+        "score": 75,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Pas de description pour Google : le texte affiché sous le lien dans les résultats est choisi au hasard."
+        ],
+        "url_finale": "http://{SERVEUR}/description_29"
+      }
+    },
+    {
+      "nom": "description_30",
+      "regle": "description",
+      "description": "Description de 30 caractères : suffisante.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/description_30",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/description_30",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/description_30.html"
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/description_30"
+      }
+    },
+    {
+      "nom": "telephone_absent",
+      "regle": "telephone",
+      "description": "Aucun lien tel:.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/telephone_absent",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/telephone_absent",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/telephone_absent.html"
+        }
+      ],
+      "attendu": {
+        "score": 75,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Pas de numéro de téléphone cliquable : sur mobile, le client ne peut pas appeler d'un simple toucher."
+        ],
+        "url_finale": "http://{SERVEUR}/telephone_absent"
+      }
+    },
+    {
+      "nom": "telephone_non_cliquable",
+      "regle": "telephone",
+      "description": "« Tel: 04 … » en simple texte, sans lien.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/telephone_non_cliquable",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/telephone_non_cliquable",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/telephone_non_cliquable.html"
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/telephone_non_cliquable"
+      },
+      "bug": "B128",
+      "attendu_rust": {
+        "score": 75,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Pas de numéro de téléphone cliquable : sur mobile, le client ne peut pas appeler d'un simple toucher."
+        ],
+        "url_finale": "http://{SERVEUR}/telephone_non_cliquable"
+      }
+    },
+    {
+      "nom": "mentions_absentes",
+      "regle": "mentions",
+      "description": "Aucun lien ni texte légal.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/mentions_absentes",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/mentions_absentes",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/mentions_absentes.html"
+        }
+      ],
+      "attendu": {
+        "score": 70,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Aucun lien vers les mentions légales : elles sont obligatoires en France pour tout site professionnel."
+        ],
+        "url_finale": "http://{SERVEUR}/mentions_absentes"
+      }
+    },
+    {
+      "nom": "mentions_autre_libelle",
+      "regle": "mentions",
+      "description": "Lien « Informations légales » vers une adresse sans le mot « legal ».",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/mentions_autre_libelle",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/mentions_autre_libelle",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/mentions_autre_libelle.html"
+        }
+      ],
+      "attendu": {
+        "score": 70,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Aucun lien vers les mentions légales : elles sont obligatoires en France pour tout site professionnel."
+        ],
+        "url_finale": "http://{SERVEUR}/mentions_autre_libelle"
+      },
+      "bug": "B129",
+      "attendu_rust": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/mentions_autre_libelle"
+      }
+    },
+    {
+      "nom": "contact_absent",
+      "regle": "contact",
+      "description": "Ni formulaire ni lien de contact.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/contact_absent",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/contact_absent",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/contact_absent.html"
+        }
+      ],
+      "attendu": {
+        "score": 75,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Pas de page ni de formulaire de contact : le client ne peut pas écrire facilement."
+        ],
+        "url_finale": "http://{SERVEUR}/contact_absent"
+      }
+    },
+    {
+      "nom": "contact_formulaire",
+      "regle": "contact",
+      "description": "Formulaire de contact sans lien « contact ».",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/contact_formulaire",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/contact_formulaire",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/contact_formulaire.html"
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/contact_formulaire"
+      }
+    },
+    {
+      "nom": "contact_recherche_seule",
+      "regle": "contact",
+      "description": "Le seul formulaire de la page est le champ de recherche.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/contact_recherche_seule",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/contact_recherche_seule",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/contact_recherche_seule.html"
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/contact_recherche_seule"
+      },
+      "bug": "B130",
+      "attendu_rust": {
+        "score": 75,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Pas de page ni de formulaire de contact : le client ne peut pas écrire facilement."
+        ],
+        "url_finale": "http://{SERVEUR}/contact_recherche_seule"
+      }
+    },
+    {
+      "nom": "restaurant_sans_carte",
+      "regle": "restaurant",
+      "description": "Même page que « reference », pour un restaurant.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/restaurant_sans_carte",
+        "categorie_groupe": "restaurants"
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/restaurant_sans_carte",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "score": 70,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Ni carte ni réservation en ligne : c'est ce que les clients cherchent en premier pour un restaurant."
+        ],
+        "url_finale": "http://{SERVEUR}/restaurant_sans_carte"
+      }
+    },
+    {
+      "nom": "restaurant_avec_carte",
+      "regle": "restaurant",
+      "description": "Lien « Notre carte ».",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/restaurant_avec_carte",
+        "categorie_groupe": "restaurants"
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/restaurant_avec_carte",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/restaurant_avec_carte.html"
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/restaurant_avec_carte"
+      }
+    },
+    {
+      "nom": "restaurant_droits_reserves",
+      "regle": "restaurant",
+      "description": "Ni carte ni réservation, mais « Tous droits réservés » en bas de page.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/restaurant_droits_reserves",
+        "categorie_groupe": "restaurants"
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/restaurant_droits_reserves",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/restaurant_droits_reserves.html"
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/restaurant_droits_reserves"
+      },
+      "bug": "B47",
+      "attendu_rust": {
+        "score": 70,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Ni carte ni réservation en ligne : c'est ce que les clients cherchent en premier pour un restaurant."
+        ],
+        "url_finale": "http://{SERVEUR}/restaurant_droits_reserves"
+      }
+    },
+    {
+      "nom": "page_1500000_octets",
+      "regle": "poids",
+      "description": "1 500 000 octets exactement : pas de problème.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/page_1500000_octets",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/page_1500000_octets",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html",
+          "complete_avec_des_espaces_jusqu_a": 1500000
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/page_1500000_octets"
+      }
+    },
+    {
+      "nom": "page_1500001_octets",
+      "regle": "poids",
+      "description": "1 500 001 octets : -5.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/page_1500001_octets",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/page_1500001_octets",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html",
+          "complete_avec_des_espaces_jusqu_a": 1500001
+        }
+      ],
+      "attendu": {
+        "score": 75,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "La page d'accueil est très lourde (1 Mo de code) : lente à charger sur mobile."
+        ],
+        "url_finale": "http://{SERVEUR}/page_1500001_octets"
+      },
+      "bug": "B135",
+      "attendu_rust": {
+        "score": 75,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "La page d'accueil est très lourde (1,5 Mo de code) : lente à charger sur mobile."
+        ],
+        "url_finale": "http://{SERVEUR}/page_1500001_octets"
+      }
+    },
+    {
+      "nom": "page_4000000_octets",
+      "regle": "poids",
+      "description": "4 000 000 octets : la lecture s'arrête après 3 000 000.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/page_4000000_octets",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/page_4000000_octets",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html",
+          "complete_avec_des_espaces_jusqu_a": 4000000
+        }
+      ],
+      "attendu": {
+        "score": 75,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "La page d'accueil est très lourde (3 Mo de code) : lente à charger sur mobile."
+        ],
+        "url_finale": "http://{SERVEUR}/page_4000000_octets"
+      },
+      "bug": "B135",
+      "attendu_rust": {
+        "score": 75,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "La page d'accueil est très lourde (plus de 3 Mo de code) : lente à charger sur mobile."
+        ],
+        "url_finale": "http://{SERVEUR}/page_4000000_octets"
+      }
+    },
+    {
+      "nom": "en_construction",
+      "regle": "hors ligne",
+      "description": "Page « Site en construction ».",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/en_construction",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/en_construction",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/en_construction.html"
+        }
+      ],
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site n'est pas en ligne : page « en construction », « domaine à vendre » ou page par défaut de l'hébergeur."
+        ],
+        "url_finale": "http://{SERVEUR}/en_construction"
+      }
+    },
+    {
+      "nom": "a_vendre_entites",
+      "regle": "hors ligne",
+      "description": "« domaine est &agrave; vendre » écrit avec une entité HTML.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/a_vendre_entites",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/a_vendre_entites",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/a_vendre_entites.html"
+        }
+      ],
+      "attendu": {
+        "score": 25,
+        "etat": "Faible",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le site n'est pas adapté aux téléphones : il s'affiche en tout petit sur mobile, alors que la majorité des clients cherchent sur leur téléphone.",
+          "La page d'accueil ne contient presque pas de texte : rien pour convaincre le client ni pour être trouvé sur Google.",
+          "Aucun lien vers les mentions légales : elles sont obligatoires en France pour tout site professionnel.",
+          "Pas de description pour Google : le texte affiché sous le lien dans les résultats est choisi au hasard.",
+          "Pas de numéro de téléphone cliquable : sur mobile, le client ne peut pas appeler d'un simple toucher.",
+          "Pas de page ni de formulaire de contact : le client ne peut pas écrire facilement."
+        ],
+        "url_finale": "http://{SERVEUR}/a_vendre_entites"
+      },
+      "bug": "B139",
+      "attendu_rust": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site n'est pas en ligne : page « en construction », « domaine à vendre » ou page par défaut de l'hébergeur."
+        ],
+        "url_finale": "http://{SERVEUR}/a_vendre_entites"
+      }
+    },
+    {
+      "nom": "faux_en_construction",
+      "regle": "hors ligne",
+      "description": "Vrai site de moins de 1 500 caractères, « Coming soon » seulement dans un script.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/faux_en_construction",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/faux_en_construction",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/faux_en_construction.html"
+        }
+      ],
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site n'est pas en ligne : page « en construction », « domaine à vendre » ou page par défaut de l'hébergeur."
+        ],
+        "url_finale": "http://{SERVEUR}/faux_en_construction"
+      },
+      "bug": "B45",
+      "attendu_rust": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/faux_en_construction"
+      }
+    },
+    {
+      "nom": "coming_soon_texte_long",
+      "regle": "hors ligne",
+      "description": "« coming soon » dans une page de plus de 1 500 caractères : ignoré.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/coming_soon_texte_long",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/coming_soon_texte_long",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/coming_soon_texte_long.html"
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/coming_soon_texte_long"
+      }
+    },
+    {
+      "nom": "page_vide",
+      "regle": "texte",
+      "description": "Réponse 200 avec un corps de 0 octet.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/page_vide",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/page_vide",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/page_vide.html"
+        }
+      ],
+      "attendu": {
+        "score": 20,
+        "etat": "Faible",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le site n'est pas adapté aux téléphones : il s'affiche en tout petit sur mobile, alors que la majorité des clients cherchent sur leur téléphone.",
+          "La page d'accueil ne contient presque pas de texte : rien pour convaincre le client ni pour être trouvé sur Google.",
+          "Aucun lien vers les mentions légales : elles sont obligatoires en France pour tout site professionnel.",
+          "La page n'a pas de titre clair : dans Google, le résultat n'indique pas le nom ni l'activité du commerce.",
+          "Pas de description pour Google : le texte affiché sous le lien dans les résultats est choisi au hasard.",
+          "Pas de numéro de téléphone cliquable : sur mobile, le client ne peut pas appeler d'un simple toucher.",
+          "Pas de page ni de formulaire de contact : le client ne peut pas écrire facilement."
+        ],
+        "url_finale": "http://{SERVEUR}/page_vide"
+      }
+    },
+    {
+      "nom": "redirection_html",
+      "regle": "redirection",
+      "description": "Redirection par balise meta refresh vers /reference.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/redirection_html",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/redirection_html",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/redirection_html.html"
+        }
+      ],
+      "attendu": {
+        "score": 20,
+        "etat": "Faible",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le site n'est pas adapté aux téléphones : il s'affiche en tout petit sur mobile, alors que la majorité des clients cherchent sur leur téléphone.",
+          "La page d'accueil ne contient presque pas de texte : rien pour convaincre le client ni pour être trouvé sur Google.",
+          "Aucun lien vers les mentions légales : elles sont obligatoires en France pour tout site professionnel.",
+          "La page n'a pas de titre clair : dans Google, le résultat n'indique pas le nom ni l'activité du commerce.",
+          "Pas de description pour Google : le texte affiché sous le lien dans les résultats est choisi au hasard.",
+          "Pas de numéro de téléphone cliquable : sur mobile, le client ne peut pas appeler d'un simple toucher.",
+          "Pas de page ni de formulaire de contact : le client ne peut pas écrire facilement."
+        ],
+        "url_finale": "http://{SERVEUR}/redirection_html"
+      },
+      "bug": "B138",
+      "attendu_rust": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/reference"
+      }
+    },
+    {
+      "nom": "redirection_interne",
+      "regle": "redirection",
+      "description": "Redirection 302 vers /reference, même site.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/redirection_interne",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/redirection_interne",
+          "statut": 302,
+          "en_tetes": {
+            "Location": "/reference"
+          },
+          "corps": null
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/reference"
+      }
+    },
+    {
+      "nom": "redirection_en_boucle",
+      "regle": "redirection",
+      "description": "Redirection 302 vers elle-même.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/redirection_en_boucle",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/redirection_en_boucle",
+          "statut": 302,
+          "en_tetes": {
+            "Location": "/redirection_en_boucle"
+          },
+          "corps": null
+        }
+      ],
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site tourne en boucle (redirections infinies) et ne s'affiche jamais."
+        ],
+        "url_finale": "http://{SERVEUR}/redirection_en_boucle"
+      }
+    },
+    {
+      "nom": "contenu_pdf",
+      "regle": "type de contenu",
+      "description": "Fichier PDF au lieu d'une page.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/contenu_pdf",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/contenu_pdf",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "application/pdf"
+          },
+          "corps": null
+        }
+      ],
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "L'adresse ne mène pas à une page web (contenu de type application/pdf)."
+        ],
+        "url_finale": "http://{SERVEUR}/contenu_pdf"
+      }
+    },
+    {
+      "nom": "sans_content_type",
+      "regle": "type de contenu",
+      "description": "Pas d'en-tête Content-Type : traité comme du HTML.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/sans_content_type",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/sans_content_type",
+          "statut": 200,
+          "en_tetes": {},
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/sans_content_type"
+      }
+    },
+    {
+      "nom": "encodage_latin1_entete",
+      "regle": "encodage",
+      "description": "ISO-8859-1 annoncé par l'en-tête.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/encodage_latin1_entete",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/encodage_latin1_entete",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=ISO-8859-1"
+          },
+          "corps": "pages/encodage_latin1_entete.html"
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://{SERVEUR}/encodage_latin1_entete"
+      }
+    },
+    {
+      "nom": "encodage_windows1252_meta",
+      "regle": "encodage",
+      "description": "windows-1252 annoncé seulement par la balise meta.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/encodage_windows1252_meta",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/encodage_windows1252_meta",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html"
+          },
+          "corps": "pages/encodage_windows1252_meta.html"
+        }
+      ],
+      "attendu": {
+        "score": 65,
+        "etat": "Faible",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le bas de page indique « © 2015 » : le site semble ne plus être mis à jour depuis 11 ans."
+        ],
+        "url_finale": "http://{SERVEUR}/encodage_windows1252_meta"
+      }
+    },
+    {
+      "nom": "encodage_utf8_octet_invalide",
+      "regle": "encodage",
+      "description": "UTF-8 annoncé seulement par la balise meta, avec un octet invalide dans le texte.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/encodage_utf8_octet_invalide",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/encodage_utf8_octet_invalide",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html"
+          },
+          "corps": "pages/encodage_utf8_octet_invalide.html"
+        }
+      ],
+      "attendu": {
+        "score": 70,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Aucun lien vers les mentions légales : elles sont obligatoires en France pour tout site professionnel."
+        ],
+        "url_finale": "http://{SERVEUR}/encodage_utf8_octet_invalide"
+      },
+      "bug": "B134",
+      "attendu_rust": {
+        "score": 65,
+        "etat": "Faible",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le bas de page indique « © 2015 » : le site semble ne plus être mis à jour depuis 11 ans."
+        ],
+        "url_finale": "http://{SERVEUR}/encodage_utf8_octet_invalide"
+      }
+    },
+    {
+      "nom": "cumul",
+      "regle": "score",
+      "description": "Vieux site qui cumule plus de 100 points : le score s'arrête à 0.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/cumul",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/cumul",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/cumul.html"
+        }
+      ],
+      "attendu": {
+        "score": 0,
+        "etat": "Faible",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Le site n'est pas adapté aux téléphones : il s'affiche en tout petit sur mobile, alors que la majorité des clients cherchent sur leur téléphone.",
+          "Le bas de page indique « © 2009 » : le site semble ne plus être mis à jour depuis 17 ans.",
+          "Le site utilise Flash, une technologie qui ne fonctionne plus dans aucun navigateur depuis 2021.",
+          "La page d'accueil ne contient presque pas de texte : rien pour convaincre le client ni pour être trouvé sur Google.",
+          "Aucun lien vers les mentions légales : elles sont obligatoires en France pour tout site professionnel.",
+          "Le site utilise des briques techniques très anciennes (jQuery 1.4.2), signe qu'il n'a pas été modernisé.",
+          "La page n'a pas de titre clair : dans Google, le résultat n'indique pas le nom ni l'activité du commerce.",
+          "Pas de description pour Google : le texte affiché sous le lien dans les résultats est choisi au hasard.",
+          "Pas de numéro de téléphone cliquable : sur mobile, le client ne peut pas appeler d'un simple toucher.",
+          "Pas de page ni de formulaire de contact : le client ne peut pas écrire facilement."
+        ],
+        "url_finale": "http://{SERVEUR}/cumul"
+      }
+    },
+    {
+      "nom": "seuil_70",
+      "regle": "score",
+      "description": "Score 70 : Correct.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/seuil_70",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/seuil_70",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/seuil_70.html"
+        }
+      ],
+      "attendu": {
+        "score": 70,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Aucun lien vers les mentions légales : elles sont obligatoires en France pour tout site professionnel."
+        ],
+        "url_finale": "http://{SERVEUR}/seuil_70"
+      }
+    },
+    {
+      "nom": "seuil_65",
+      "regle": "score",
+      "description": "Score 65 : Faible.",
+      "simule": false,
+      "appel": {
+        "url": "http://{SERVEUR}/seuil_65",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://{SERVEUR}/seuil_65",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/seuil_65.html"
+        }
+      ],
+      "attendu": {
+        "score": 65,
+        "etat": "Faible",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse.",
+          "Aucun lien vers les mentions légales : elles sont obligatoires en France pour tout site professionnel.",
+          "Pas de numéro de téléphone cliquable : sur mobile, le client ne peut pas appeler d'un simple toucher."
+        ],
+        "url_finale": "http://{SERVEUR}/seuil_65"
+      }
+    },
+    {
+      "nom": "site_parfait",
+      "regle": "score",
+      "description": "Page complète en HTTPS : 100.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "score": 100,
+        "etat": "Correct",
+        "problemes": [],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "nom": "sans_adresse",
+      "regle": "adresse",
+      "description": "Aucune adresse de site.",
+      "simule": true,
+      "appel": {
+        "url": null,
+        "categorie_groupe": null
+      },
+      "reponses": [],
+      "attendu": {
+        "score": null,
+        "etat": "Site non trouvé (à vérifier)",
+        "problemes": [
+          "Aucun site indiqué dans OpenStreetMap (à vérifier : le commerce peut en avoir un)."
+        ],
+        "url_finale": null
+      }
+    },
+    {
+      "nom": "adresse_invalide",
+      "regle": "adresse",
+      "description": "Adresse sans nom d'hôte.",
+      "simule": true,
+      "appel": {
+        "url": "http://",
+        "categorie_groupe": null
+      },
+      "reponses": [],
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "L'adresse du site indiquée est invalide."
+        ],
+        "url_finale": "http://"
+      }
+    },
+    {
+      "nom": "adresse_reseau_social",
+      "regle": "réseau social",
+      "description": "L'adresse est une page Instagram : aucun appel réseau.",
+      "simule": true,
+      "appel": {
+        "url": "https://www.instagram.com/boulangerie.martin/",
+        "categorie_groupe": null
+      },
+      "reponses": [],
+      "attendu": {
+        "score": null,
+        "etat": "Site non trouvé (à vérifier)",
+        "problemes": [
+          "Nous n'avons trouvé qu'une page Instagram, pas de site à son nom : le commerce dépend du réseau social et apparaît mal dans Google."
+        ],
+        "url_finale": null
+      }
+    },
+    {
+      "nom": "redirection_https",
+      "regle": "redirection",
+      "description": "http redirigé vers https, même domaine.",
+      "simule": true,
+      "appel": {
+        "url": "http://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://boulangerie.test/",
+          "statut": 301,
+          "en_tetes": {
+            "Location": "https://www.boulangerie.test/"
+          },
+          "corps": null
+        },
+        {
+          "url": "https://www.boulangerie.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "score": 100,
+        "etat": "Correct",
+        "problemes": [],
+        "url_finale": "https://www.boulangerie.test/"
+      }
+    },
+    {
+      "nom": "redirection_autre_domaine",
+      "regle": "redirection",
+      "description": "Redirection vers un autre domaine : -5.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/",
+          "statut": 301,
+          "en_tetes": {
+            "Location": "https://maison-martin.test/"
+          },
+          "corps": null
+        },
+        {
+          "url": "https://maison-martin.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "score": 95,
+        "etat": "Correct",
+        "problemes": [
+          "L'adresse du site renvoie vers un autre domaine (maison-martin.test)."
+        ],
+        "url_finale": "https://maison-martin.test/"
+      }
+    },
+    {
+      "nom": "redirection_domaine_accentue",
+      "regle": "redirection",
+      "description": "Domaine accentué : l'adresse finale est en punycode.",
+      "simule": true,
+      "appel": {
+        "url": "https://pâtisserie-martin.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://xn--ptisserie-martin-wmb.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "score": 95,
+        "etat": "Correct",
+        "problemes": [
+          "L'adresse du site renvoie vers un autre domaine (xn--ptisserie-martin-wmb.test)."
+        ],
+        "url_finale": "https://xn--ptisserie-martin-wmb.test/"
+      },
+      "bug": "B133",
+      "attendu_rust": {
+        "score": 100,
+        "etat": "Correct",
+        "problemes": [],
+        "url_finale": "https://xn--ptisserie-martin-wmb.test/"
+      }
+    },
+    {
+      "nom": "redirection_reseau_social",
+      "regle": "réseau social",
+      "description": "Le domaine redirige vers Facebook.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/",
+          "statut": 301,
+          "en_tetes": {
+            "Location": "https://www.facebook.com/boulangerie"
+          },
+          "corps": null
+        },
+        {
+          "url": "https://www.facebook.com/boulangerie",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "score": null,
+        "etat": "Site non trouvé (à vérifier)",
+        "problemes": [
+          "L'adresse indiquée renvoie vers un réseau social : nous n'avons pas trouvé de vrai site à son nom."
+        ],
+        "url_finale": "https://www.facebook.com/boulangerie"
+      }
+    },
+    {
+      "nom": "redirection_reseau_social_en_erreur",
+      "regle": "réseau social",
+      "description": "Le domaine redirige vers Facebook, qui répond 400 au robot.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/",
+          "statut": 301,
+          "en_tetes": {
+            "Location": "https://www.facebook.com/boulangerie"
+          },
+          "corps": null
+        },
+        {
+          "url": "https://www.facebook.com/boulangerie",
+          "statut": 400,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": null
+        }
+      ],
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site affiche une erreur (400, erreur) : les clients tombent sur une page cassée."
+        ],
+        "url_finale": "https://www.facebook.com/boulangerie"
+      },
+      "bug": "B131",
+      "attendu_rust": {
+        "score": null,
+        "etat": "Site non trouvé (à vérifier)",
+        "problemes": [
+          "L'adresse indiquée renvoie vers un réseau social : nous n'avons pas trouvé de vrai site à son nom."
+        ],
+        "url_finale": "https://www.facebook.com/boulangerie"
+      }
+    },
+    {
+      "nom": "redirection_accent_latin1",
+      "regle": "redirection",
+      "description": "En-tête Location avec un accent en latin-1 (vieux serveurs).",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/",
+          "statut": 301,
+          "en_tetes": {
+            "Location": "/présentation.html"
+          },
+          "corps": null
+        },
+        {
+          "url": "https://boulangerie.test/pr%E9sentation.html",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "exception": "UnicodeDecodeError"
+      },
+      "bug": "B35",
+      "attendu_rust": {
+        "score": 100,
+        "etat": "Correct",
+        "problemes": [],
+        "url_finale": "https://boulangerie.test/pr%E9sentation.html"
+      }
+    },
+    {
+      "nom": "certificat_invalide",
+      "regle": "certificat",
+      "description": "Certificat refusé ; la page est relue sans vérification.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html",
+          "certificat": "invalide"
+        }
+      ],
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le certificat de sécurité du site est invalide ou expiré : les navigateurs affichent un avertissement."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "nom": "tls_en_echec_http_ok",
+      "regle": "https",
+      "description": "TLS impossible sur les deux adresses https, le site répond en http.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/",
+          "erreur": "tls_echec"
+        },
+        {
+          "url": "https://www.boulangerie.test/",
+          "erreur": "tls_echec"
+        },
+        {
+          "url": "http://boulangerie.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://boulangerie.test/"
+      }
+    },
+    {
+      "nom": "tls_en_echec_partout",
+      "regle": "certificat",
+      "description": "TLS impossible et http fermé.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/",
+          "erreur": "tls_echec"
+        },
+        {
+          "url": "https://www.boulangerie.test/",
+          "erreur": "tls_echec"
+        }
+      ],
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site a un problème de sécurité (certificat) qui empêche de l'ouvrir."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "nom": "https_non_redirige",
+      "regle": "https",
+      "description": "Adresse OSM en http ; le site répond aussi en https mais ne redirige pas.",
+      "simule": true,
+      "appel": {
+        "url": "http://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://boulangerie.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        },
+        {
+          "url": "https://boulangerie.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://boulangerie.test/"
+      },
+      "bug": "B48",
+      "attendu_rust": {
+        "score": 100,
+        "etat": "Correct",
+        "problemes": [],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "nom": "http_ferme_https_ok",
+      "regle": "https",
+      "description": "Adresse OSM en http ; seul https répond.",
+      "simule": true,
+      "appel": {
+        "url": "http://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site est injoignable : impossible de s'y connecter."
+        ],
+        "url_finale": "http://boulangerie.test/"
+      },
+      "bug": "B48",
+      "attendu_rust": {
+        "score": 100,
+        "etat": "Correct",
+        "problemes": [],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "nom": "www_seulement",
+      "regle": "variantes d'adresse",
+      "description": "Seule l'adresse avec www. répond.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://www.boulangerie.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "score": 100,
+        "etat": "Correct",
+        "problemes": [],
+        "url_finale": "https://www.boulangerie.test/"
+      }
+    },
+    {
+      "nom": "sans_www_seulement",
+      "regle": "variantes d'adresse",
+      "description": "Seule l'adresse sans www. répond.",
+      "simule": true,
+      "appel": {
+        "url": "https://www.boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "score": 100,
+        "etat": "Correct",
+        "problemes": [],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "nom": "adresse_en_majuscules",
+      "regle": "variantes d'adresse",
+      "description": "Adresse OSM en majuscules ; seule l'adresse sans www. répond.",
+      "simule": true,
+      "appel": {
+        "url": "https://WWW.Boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site est injoignable : impossible de s'y connecter."
+        ],
+        "url_finale": "https://WWW.Boulangerie.test/"
+      },
+      "bug": "B132",
+      "attendu_rust": {
+        "score": 100,
+        "etat": "Correct",
+        "problemes": [],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "nom": "http_www_seulement",
+      "regle": "variantes d'adresse",
+      "description": "Adresse OSM en https sans www ; seul http://www. répond.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "http://www.boulangerie.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site est injoignable : impossible de s'y connecter."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      },
+      "bug": "B132",
+      "attendu_rust": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site n'est pas sécurisé (pas de HTTPS) : Chrome affiche « Non sécurisé » à côté de l'adresse."
+        ],
+        "url_finale": "http://www.boulangerie.test/"
+      }
+    },
+    {
+      "nom": "page_morte_accueil_ok",
+      "regle": "page introuvable",
+      "description": "La page indiquée est en 404, l'accueil répond : -5.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/ancienne-page.html",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/ancienne-page.html",
+          "statut": 404,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": null
+        },
+        {
+          "url": "https://boulangerie.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "score": 95,
+        "etat": "Correct",
+        "problemes": [
+          "Le lien du site indiqué dans les annuaires (OpenStreetMap) mène à une page qui n'existe plus."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "nom": "page_morte_accueil_ko",
+      "regle": "page introuvable",
+      "description": "La page indiquée et l'accueil sont en 404.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/ancienne-page.html",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/ancienne-page.html",
+          "statut": 404,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": null
+        },
+        {
+          "url": "https://boulangerie.test/",
+          "statut": 404,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": null
+        }
+      ],
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site affiche une erreur (404, page introuvable) : les clients tombent sur une page cassée."
+        ],
+        "url_finale": "https://boulangerie.test/ancienne-page.html"
+      }
+    },
+    {
+      "nom": "page_morte_via_www",
+      "regle": "page introuvable",
+      "description": "Seul www. répond : la page est en 404 mais l'accueil existe.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/ancienne-page.html",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://www.boulangerie.test/ancienne-page.html",
+          "statut": 404,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": null
+        },
+        {
+          "url": "https://www.boulangerie.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site affiche une erreur (404, page introuvable) : les clients tombent sur une page cassée."
+        ],
+        "url_finale": "https://www.boulangerie.test/ancienne-page.html"
+      },
+      "bug": "B132",
+      "attendu_rust": {
+        "score": 95,
+        "etat": "Correct",
+        "problemes": [
+          "Le lien du site indiqué dans les annuaires (OpenStreetMap) mène à une page qui n'existe plus."
+        ],
+        "url_finale": "https://www.boulangerie.test/"
+      }
+    },
+    {
+      "nom": "hebergeur_gratuit",
+      "regle": "adresse gratuite",
+      "description": "Site hébergé sur wixsite.com.",
+      "simule": true,
+      "appel": {
+        "url": "https://martin.wixsite.com/pain",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://martin.wixsite.com/pain",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite Wix (martin.wixsite.com) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.wixsite.com/pain"
+      }
+    },
+    {
+      "nom": "hebergeur_gratuit_vers_domaine_propre",
+      "regle": "adresse gratuite",
+      "description": "L'adresse gratuite redirige vers le vrai domaine.",
+      "simule": true,
+      "appel": {
+        "url": "https://martin.wixsite.com/pain",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://martin.wixsite.com/pain",
+          "statut": 301,
+          "en_tetes": {
+            "Location": "https://boulangerie.test/"
+          },
+          "corps": null
+        },
+        {
+          "url": "https://boulangerie.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html"
+        }
+      ],
+      "attendu": {
+        "score": 80,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite Wix (boulangerie.test) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé.",
+          "L'adresse du site renvoie vers un autre domaine (boulangerie.test)."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      },
+      "bug": "B125",
+      "attendu_rust": {
+        "score": 95,
+        "etat": "Correct",
+        "problemes": [
+          "L'adresse du site renvoie vers un autre domaine (boulangerie.test)."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "nom": "lenteur_3_0",
+      "regle": "lenteur",
+      "description": "Exactement 3 secondes : pas de problème.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html",
+          "latence_s": 3.0
+        }
+      ],
+      "attendu": {
+        "score": 100,
+        "etat": "Correct",
+        "problemes": [],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "nom": "lenteur_3_5",
+      "regle": "lenteur",
+      "description": "3,5 secondes : -10.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html",
+          "latence_s": 3.5
+        }
+      ],
+      "attendu": {
+        "score": 90,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est lent : 3.5 secondes pour répondre."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "nom": "lenteur_6_0",
+      "regle": "lenteur",
+      "description": "Exactement 6 secondes : -10.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html",
+          "latence_s": 6.0
+        }
+      ],
+      "attendu": {
+        "score": 90,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est lent : 6.0 secondes pour répondre."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "nom": "lenteur_7_2",
+      "regle": "lenteur",
+      "description": "7,2 secondes : -15.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/",
+          "statut": 200,
+          "en_tetes": {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "corps": "pages/reference.html",
+          "latence_s": 7.2
+        }
+      ],
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est très lent : 7 secondes pour répondre (beaucoup de visiteurs partent après 3 secondes)."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "nom": "domaine_introuvable",
+      "regle": "injoignable",
+      "description": "Le nom de domaine n'existe pas (réponse ferme du DNS).",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/",
+          "erreur": "dns_introuvable"
+        },
+        {
+          "url": "https://www.boulangerie.test/",
+          "erreur": "dns_introuvable"
+        },
+        {
+          "url": "http://boulangerie.test/",
+          "erreur": "dns_introuvable"
+        }
+      ],
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "L'adresse du site n'existe plus (nom de domaine introuvable) : il a probablement expiré."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "nom": "dns_en_panne",
+      "regle": "injoignable",
+      "description": "Le DNS du poste ne répond pas : on ne sait rien du site.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/",
+          "erreur": "dns_temporaire"
+        },
+        {
+          "url": "https://www.boulangerie.test/",
+          "erreur": "dns_temporaire"
+        },
+        {
+          "url": "http://boulangerie.test/",
+          "erreur": "dns_temporaire"
+        }
+      ],
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "L'adresse du site n'existe plus (nom de domaine introuvable) : il a probablement expiré."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      },
+      "bug": "B44",
+      "attendu_rust": {
+        "score": null,
+        "etat": "Non vérifiable (à regarder)",
+        "problemes": [
+          "Le site n'a pas pu être vérifié : la connexion internet ou le DNS de ce poste n'a pas répondu. À relancer."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "nom": "connexion_refusee",
+      "regle": "injoignable",
+      "description": "Aucune adresse ne répond.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [],
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site est injoignable : impossible de s'y connecter."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "nom": "delai_depasse",
+      "regle": "injoignable",
+      "description": "Le serveur accepte la connexion mais ne répond pas.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/",
+          "erreur": "delai_lecture"
+        },
+        {
+          "url": "http://boulangerie.test/",
+          "erreur": "delai_lecture"
+        }
+      ],
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site ne répond pas (délai dépassé) : les clients voient une page blanche."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "nom": "trop_de_redirections",
+      "regle": "injoignable",
+      "description": "Plus de 30 redirections.",
+      "simule": true,
+      "appel": {
+        "url": "https://boulangerie.test/",
+        "categorie_groupe": null
+      },
+      "reponses": [
+        {
+          "url": "https://boulangerie.test/",
+          "erreur": "trop_de_redirections"
+        },
+        {
+          "url": "http://boulangerie.test/",
+          "erreur": "trop_de_redirections"
+        }
+      ],
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site tourne en boucle (redirections infinies) et ne s'affiche jamais."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    }
+  ],
+  "statuts_http": [
+    {
+      "statut": 400,
+      "en_tete_server": null,
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site affiche une erreur (400, erreur) : les clients tombent sur une page cassée."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "statut": 401,
+      "en_tete_server": null,
+      "attendu": {
+        "score": null,
+        "etat": "Non vérifiable (à regarder)",
+        "problemes": [
+          "Le site existe mais bloque les visites automatiques (code 401, protection anti-robots) : à regarder à la main avant d'appeler."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "statut": 403,
+      "en_tete_server": null,
+      "attendu": {
+        "score": null,
+        "etat": "Non vérifiable (à regarder)",
+        "problemes": [
+          "Le site existe mais bloque les visites automatiques (code 403, protection anti-robots) : à regarder à la main avant d'appeler."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "statut": 404,
+      "en_tete_server": null,
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site affiche une erreur (404, page introuvable) : les clients tombent sur une page cassée."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "statut": 405,
+      "en_tete_server": null,
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site affiche une erreur (405, erreur) : les clients tombent sur une page cassée."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "statut": 406,
+      "en_tete_server": null,
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site affiche une erreur (406, erreur) : les clients tombent sur une page cassée."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "statut": 410,
+      "en_tete_server": null,
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site affiche une erreur (410, page supprimée) : les clients tombent sur une page cassée."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "statut": 429,
+      "en_tete_server": null,
+      "attendu": {
+        "score": null,
+        "etat": "Non vérifiable (à regarder)",
+        "problemes": [
+          "Le site existe mais bloque les visites automatiques (code 429, protection anti-robots) : à regarder à la main avant d'appeler."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "statut": 500,
+      "en_tete_server": null,
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site affiche une erreur (500, erreur du serveur) : les clients tombent sur une page cassée."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "statut": 502,
+      "en_tete_server": null,
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site affiche une erreur (502, serveur en panne) : les clients tombent sur une page cassée."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "statut": 503,
+      "en_tete_server": null,
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site affiche une erreur (503, site indisponible) : les clients tombent sur une page cassée."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "statut": 504,
+      "en_tete_server": null,
+      "attendu": {
+        "score": 0,
+        "etat": "Cassé",
+        "problemes": [
+          "Le site affiche une erreur (504, erreur) : les clients tombent sur une page cassée."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    },
+    {
+      "statut": 503,
+      "en_tete_server": "cloudflare",
+      "attendu": {
+        "score": null,
+        "etat": "Non vérifiable (à regarder)",
+        "problemes": [
+          "Le site existe mais bloque les visites automatiques (code 503, protection anti-robots) : à regarder à la main avant d'appeler."
+        ],
+        "url_finale": "https://boulangerie.test/"
+      }
+    }
+  ],
+  "hebergeurs_gratuits": [
+    {
+      "domaine": "wixsite.com",
+      "url": "https://martin.wixsite.com/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite Wix (martin.wixsite.com) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.wixsite.com/"
+      }
+    },
+    {
+      "domaine": "jimdofree.com",
+      "url": "https://martin.jimdofree.com/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite Jimdo (martin.jimdofree.com) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.jimdofree.com/"
+      }
+    },
+    {
+      "domaine": "jimdo.com",
+      "url": "https://martin.jimdo.com/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite Jimdo (martin.jimdo.com) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.jimdo.com/"
+      }
+    },
+    {
+      "domaine": "jimdosite.com",
+      "url": "https://martin.jimdosite.com/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite Jimdo (martin.jimdosite.com) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.jimdosite.com/"
+      }
+    },
+    {
+      "domaine": "e-monsite.com",
+      "url": "https://martin.e-monsite.com/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite e-monsite (martin.e-monsite.com) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.e-monsite.com/"
+      }
+    },
+    {
+      "domaine": "site123.me",
+      "url": "https://martin.site123.me/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite Site123 (martin.site123.me) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.site123.me/"
+      }
+    },
+    {
+      "domaine": "webnode.fr",
+      "url": "https://martin.webnode.fr/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite Webnode (martin.webnode.fr) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.webnode.fr/"
+      }
+    },
+    {
+      "domaine": "webnode.com",
+      "url": "https://martin.webnode.com/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite Webnode (martin.webnode.com) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.webnode.com/"
+      }
+    },
+    {
+      "domaine": "wordpress.com",
+      "url": "https://martin.wordpress.com/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite WordPress.com (martin.wordpress.com) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.wordpress.com/"
+      }
+    },
+    {
+      "domaine": "blogspot.com",
+      "url": "https://martin.blogspot.com/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite Blogger (martin.blogspot.com) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.blogspot.com/"
+      }
+    },
+    {
+      "domaine": "over-blog.com",
+      "url": "https://martin.over-blog.com/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite Over-blog (martin.over-blog.com) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.over-blog.com/"
+      }
+    },
+    {
+      "domaine": "pagesperso-orange.fr",
+      "url": "https://martin.pagesperso-orange.fr/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite Pages perso Orange (martin.pagesperso-orange.fr) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.pagesperso-orange.fr/"
+      }
+    },
+    {
+      "domaine": "free.fr",
+      "url": "https://martin.free.fr/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite Pages perso Free (martin.free.fr) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.free.fr/"
+      }
+    },
+    {
+      "domaine": "business.site",
+      "url": "https://martin.business.site/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite Google Sites (martin.business.site) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.business.site/"
+      }
+    },
+    {
+      "domaine": "sites.google.com",
+      "url": "https://martin.sites.google.com/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite Google Sites (martin.sites.google.com) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.sites.google.com/"
+      }
+    },
+    {
+      "domaine": "weebly.com",
+      "url": "https://martin.weebly.com/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite Weebly (martin.weebly.com) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.weebly.com/"
+      }
+    },
+    {
+      "domaine": "godaddysites.com",
+      "url": "https://martin.godaddysites.com/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite GoDaddy (martin.godaddysites.com) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.godaddysites.com/"
+      }
+    },
+    {
+      "domaine": "pagesjaunes.fr",
+      "url": "https://martin.pagesjaunes.fr/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite PagesJaunes (martin.pagesjaunes.fr) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.pagesjaunes.fr/"
+      }
+    },
+    {
+      "domaine": "solocal.com",
+      "url": "https://martin.solocal.com/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite Solocal (martin.solocal.com) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.solocal.com/"
+      }
+    },
+    {
+      "domaine": "123website.fr",
+      "url": "https://martin.123website.fr/",
+      "attendu": {
+        "score": 85,
+        "etat": "Correct",
+        "problemes": [
+          "Le site est sur une adresse gratuite 123website (martin.123website.fr) au lieu d'un nom de domaine à son nom : moins professionnel et moins bien référencé."
+        ],
+        "url_finale": "https://martin.123website.fr/"
+      }
+    }
+  ],
+  "marqueurs_hors_ligne": [
+    "domain is for sale",
+    "this domain may be for sale",
+    "buy this domain",
+    "domaine est à vendre",
+    "ce nom de domaine est à vendre",
+    "domain parking",
+    "sedoparking",
+    "parkingcrew",
+    "bodis.com",
+    "dan.com/buy",
+    "afternic",
+    "ce domaine a été réservé",
+    "domaine réservé",
+    "this domain has expired",
+    "le nom de domaine a expiré",
+    "site en construction",
+    "under construction",
+    "coming soon",
+    "default web site page",
+    "it works!",
+    "welcome to nginx",
+    "index of /"
+  ],
+  "reseaux_sociaux": [
+    {
+      "url": "https://facebook.com/martin",
+      "phrase": "Nous n'avons trouvé qu'une page Facebook, pas de site à son nom : le commerce dépend du réseau social et apparaît mal dans Google."
+    },
+    {
+      "url": "https://fb.com/martin",
+      "phrase": "Nous n'avons trouvé qu'une page Facebook, pas de site à son nom : le commerce dépend du réseau social et apparaît mal dans Google."
+    },
+    {
+      "url": "https://fb.me/martin",
+      "phrase": "Nous n'avons trouvé qu'une page Facebook, pas de site à son nom : le commerce dépend du réseau social et apparaît mal dans Google."
+    },
+    {
+      "url": "https://instagram.com/martin",
+      "phrase": "Nous n'avons trouvé qu'une page Instagram, pas de site à son nom : le commerce dépend du réseau social et apparaît mal dans Google."
+    },
+    {
+      "url": "https://linktr.ee/martin",
+      "phrase": "Nous n'avons trouvé qu'une page Linktree, pas de site à son nom : le commerce dépend du réseau social et apparaît mal dans Google."
+    },
+    {
+      "url": "https://tiktok.com/martin",
+      "phrase": "Nous n'avons trouvé qu'une page TikTok, pas de site à son nom : le commerce dépend du réseau social et apparaît mal dans Google."
+    },
+    {
+      "url": "https://x.com/martin",
+      "phrase": "Nous n'avons trouvé qu'une page réseau social, pas de site à son nom : le commerce dépend du réseau social et apparaît mal dans Google."
+    },
+    {
+      "url": "https://twitter.com/martin",
+      "phrase": "Nous n'avons trouvé qu'une page réseau social, pas de site à son nom : le commerce dépend du réseau social et apparaît mal dans Google."
+    },
+    {
+      "url": "https://linkedin.com/martin",
+      "phrase": "Nous n'avons trouvé qu'une page réseau social, pas de site à son nom : le commerce dépend du réseau social et apparaît mal dans Google."
+    },
+    {
+      "url": "https://snapchat.com/martin",
+      "phrase": "Nous n'avons trouvé qu'une page réseau social, pas de site à son nom : le commerce dépend du réseau social et apparaît mal dans Google."
+    },
+    {
+      "url": "https://pinterest.com/martin",
+      "phrase": "Nous n'avons trouvé qu'une page réseau social, pas de site à son nom : le commerce dépend du réseau social et apparaît mal dans Google."
+    },
+    {
+      "url": "https://youtube.com/martin",
+      "phrase": "Nous n'avons trouvé qu'une page réseau social, pas de site à son nom : le commerce dépend du réseau social et apparaît mal dans Google."
+    },
+    {
+      "url": "https://wa.me/martin",
+      "phrase": "Nous n'avons trouvé qu'une page réseau social, pas de site à son nom : le commerce dépend du réseau social et apparaît mal dans Google."
+    },
+    {
+      "url": "https://www.fb.com/martin",
+      "phrase": "Nous n'avons trouvé qu'une page réseau social, pas de site à son nom : le commerce dépend du réseau social et apparaît mal dans Google."
+    }
+  ],
+  "sans_fixture": [
+    {
+      "regle": "certificat réel",
+      "raison": "Il faudrait un vrai serveur TLS avec des certificats expirés. Le cas « certificat_invalide » simule le refus. À vérifier à la main dans la version Rust sur expired.badssl.com, self-signed.badssl.com et incomplete-chain.badssl.com."
+    },
+    {
+      "regle": "durée totale bornée (B136)",
+      "raison": "Le Python ne s'arrête jamais. Voir tests/audit/test_analyseur.py."
+    },
+    {
+      "regle": "adresses locales refusées (B137)",
+      "raison": "Le Python les accepte, et les cas réels d'ici sont servis sur 127.0.0.1. La version Rust doit avoir une option de test qui autorise {SERVEUR}. Voir tests/audit/test_analyseur.py."
+    }
+  ]
+}

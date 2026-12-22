@@ -1,0 +1,8 @@
+{
+  "numero": 1,
+  "services": {
+    "nominatim": "",
+    "tuiles": "",
+    "geofabrik": ""
+  }
+}

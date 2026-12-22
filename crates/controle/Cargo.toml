@@ -1,0 +1,20 @@
+[package]
+name = "prospection-controle"
+description = "Refuse un paquet ou un dépôt qui contient un secret ou un identifiant de l'équipe."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "controle"
+path = "src/main.rs"
+
+[dependencies]
+flate2.workspace = true
+regex.workspace = true
+zip = { version = "9.10", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+tempfile.workspace = true

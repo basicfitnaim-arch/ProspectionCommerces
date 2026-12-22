@@ -93,7 +93,7 @@ En France, la CNIL admet la prospection par email entre professionnels si le mes
 
 ## 6. Mettre à jour l'app
 
-L'app ne cherche une nouvelle version que si vous cliquez sur « Rechercher une mise à jour » dans Réglages, « L'app ». Elle vérifie la signature du fichier avant de l'installer. Vos commerces, réglages et clés ne sont pas touchés.
+À partir de la version 2.0.1, l'app cherche une nouvelle version à chaque démarrage et vous propose de l'installer. Rien ne s'installe sans votre accord. Vous pouvez couper cette recherche dans Réglages, « L'app », ou la lancer avec « Rechercher une mise à jour ». La version 2.0.0 ne sait pas le faire : installez la suivante à la main. L'app vérifie la signature du fichier avant de l'installer. Vos commerces, réglages et clés ne sont pas touchés.
 
 ## 7. Vos données
 

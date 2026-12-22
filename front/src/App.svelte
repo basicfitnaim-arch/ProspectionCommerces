@@ -44,6 +44,7 @@
       try { await recherche.lancer(criteres); appli.aller("recherche"); } catch (e) { echouer(e); }
       break;
     }
+    if (reglages.vue?.reglages.maj_auto && appli.etat?.assistant.termine) await appli.proposerMiseAJour();
   });
 </script>
 

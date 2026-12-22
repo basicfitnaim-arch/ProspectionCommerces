@@ -495,7 +495,7 @@ Les tests utilisent des noms inventés et des domaines en `.test`. Jamais de vra
 
 - `src/main.rs` : ouvre l'app, transmet l'événement `tache`, lance la sauvegarde du jour et la surveillance hebdomadaire. Un second lancement montre la fenêtre déjà ouverte.
 - `src/coquille.rs` : traite `ouvrir_lien`, `enregistrer_fichier`, `quitter`, `rester`, `tout_effacer`, `chercher_mise_a_jour`, `installer_mise_a_jour`. Le reste va à `commandes::executer`. N'ajoute ici que ce qui a besoin de la fenêtre ou du système.
-- `src/maj.rs` : mises à jour signées, à la demande. Le dépôt vient de la variable de compilation `PROSPECTION_DEPOT`.
+- `src/maj.rs` : mises à jour signées, cherchées au démarrage (`proposerMiseAJour`, réglage `maj_auto`) ou sur demande. Le dépôt vient de la variable de compilation `PROSPECTION_DEPOT`.
 
 À la fermeture, `coquille::prevenir_la_fermeture` retient la fenêtre et envoie l'événement `fermeture`. L'interface enregistre la saisie en cours, puis appelle `quitter`. Si une tâche tourne, elle demande d'abord, et `rester` annule. Sans réponse en trois secondes et sans tâche, l'app se ferme.
 

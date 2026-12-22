@@ -1,4 +1,6 @@
-//! Mises à jour signées, à la demande de l'utilisateur (ANO-3, DIST-5).
+//! Mises à jour signées, cherchées au démarrage ou sur demande (ANO-3, DIST-5).
+//!
+//! Rien ne s'installe sans l'accord de l'utilisateur.
 
 use std::sync::Arc;
 

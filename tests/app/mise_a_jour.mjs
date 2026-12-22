@@ -45,13 +45,13 @@ await new Promise((r) => serveur.listen(0, "127.0.0.1", r));
 const marque = join(travail, "lance.txt");
 Object.assign(process.env, { PROSPECTION_VERSIONS: `http://127.0.0.1:${serveur.address().port}`, PROSPECTION_CLE_PUBLIQUE: bonne.publique, PROSPECTION_MARQUE: marque });
 
-const m = await monde(), d = dossier(m);
+const m = await monde(), d = dossier(m, { maj_auto: false });
 let f;
 try {
   f = await app(m, d.chemin);
   await jusqua(() => f.js("!!window.__TAURI__"), "page prête");
   await attendre(1500);
-  verifier(demandes === 0, "ANO-3 : aucune demande sans clic");
+  verifier(demandes === 0, "ANO-3 : recherche au démarrage coupée, aucune demande sans clic");
   const message = async (nom) => f.js(`window.__TAURI__.core.invoke(${JSON.stringify(nom)}).then((v) => JSON.stringify(v), (e) => e.error)`);
   verifier((await message("chercher_mise_a_jour")).includes("Aucune version n'est encore publiée"), "B88 : une page absente donne une phrase");
   const actuelle = JSON.parse((page.version = "0.0.1", await message("chercher_mise_a_jour"))).installee;

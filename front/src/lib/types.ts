@@ -156,7 +156,7 @@ export interface Reglages {
   analyse: { concurrence: number; delai_hote_s: number; timeout_site_s: number; reanalyse_apres_jours: number; chercher_sites: boolean; rayon_quartier_m: number };
   notion: { base_id: string; page_parente_id: string; synchro_auto: boolean; colonnes: Record<string, string>; colonnes_refusees: string[] };
   claude_modele: string; emails: ReglagesEmails; services: { nominatim: string; tuiles: string; geofabrik: string }; hebdo: Hebdo;
-  statuts: Libelles; a_plusieurs: boolean; assistant: Assistant;
+  statuts: Libelles; a_plusieurs: boolean; maj_auto: boolean; assistant: Assistant;
 }
 export interface VueReglages {
   reglages: Reglages; cles: Record<NomCle, EtatCle>; par_defaut: { nominatim: string; tuiles: string; geofabrik: string };

@@ -148,7 +148,7 @@ Les règles des services publics visent l'app entière, pas chaque utilisateur. 
 **OSM-2. Les adresses de Nominatim, des tuiles et des fichiers régionaux doivent être modifiables** dans les Réglages, avec un bouton « Tester » et un retour aux valeurs par défaut. Celle d'Overpass est vide par défaut (`OSM-12`).
 *Vérification :* remplacer chaque adresse par un serveur de test : toutes les requêtes y vont, sans redémarrage.
 
-**OSM-3. L'éditeur doit pouvoir changer les adresses par défaut sans publier de nouvelle version**, car Nominatim l'exige. L'app lit un petit fichier signé quand l'utilisateur recherche une mise à jour (`ANO-3`). Une adresse choisie par l'utilisateur reste prioritaire.
+**OSM-3. L'éditeur doit pouvoir changer les adresses par défaut sans publier de nouvelle version**, car Nominatim l'exige. L'app lit un petit fichier signé quand elle recherche une mise à jour (`ANO-3`). Une adresse choisie par l'utilisateur reste prioritaire.
 *Vérification :* publier un fichier de test avec une autre adresse : une app déjà installée l'utilise à la vérification suivante.
 
 **OSM-4. Nominatim** : une requête par seconde au maximum, seulement après une action de l'utilisateur, avec un cache conservé sur le disque. Pas de recherche pendant la frappe. La mise à jour hebdomadaire réutilise la zone enregistrée et n'appelle jamais Nominatim.
@@ -251,7 +251,7 @@ Deux pièges relevés sur le paquet actuel :
 **DIST-4. Le contrôle doit être testé à chaque build.** Des paquets piégés sont fabriqués avec de fausses valeurs : une clé de chaque type, un identifiant en UTF-8, un en UTF-16, un dans une archive, un `.env`, une base SQLite et un fichier non prévu. Chacun doit être refusé, et un paquet propre accepté.
 *Vérification :* le build échoue si un seul paquet piégé passe.
 
-**DIST-5. Les mises à jour doivent venir d'une adresse publique unique, sans token**, à la demande de l'utilisateur (`ANO-3`). L'app vérifie la signature du paquet avant de l'installer, ce que la version actuelle ne fait pas. Réglages, base et clés ne sont pas touchés.
+**DIST-5. Les mises à jour doivent venir d'une adresse publique unique, sans token** (`ANO-3`). L'installation demande l'accord de l'utilisateur. L'app vérifie la signature du paquet avant de l'installer, ce que la version actuelle ne fait pas. Réglages, base et clés ne sont pas touchés.
 *Vérification :* un paquet modifié d'un octet est refusé.
 
 **DIST-6. Les installateurs devraient être signés** pour Windows, et signés puis notariés pour macOS.
@@ -277,12 +277,12 @@ Deux pièges relevés sur le paquet actuel :
 | Geofabrik | Téléchargement d'une région | La région |
 | Sites des commerces | Analyse d'un site | Le nom et la version de l'app |
 | Notion, Anthropic, serveur SMTP, serveur Overpass personnel | Seulement si l'utilisateur les a configurés | Ce qu'il y envoie, avec son propre compte |
-| Page des versions | Seulement si l'utilisateur recherche une mise à jour | La version demandée |
+| Page des versions | Démarrage de l'app, sauf si l'utilisateur l'a coupé, ou recherche d'une mise à jour | La version demandée |
 
 *Vérification :* le build lance un parcours complet derrière un proxy de test. Il échoue si une requête part vers un destinataire absent de la liste.
 
-**ANO-3. La recherche de mises à jour doit être désactivée par défaut** et se faire avec un bouton. Les versions sont hébergées par un tiers, comme GitHub, qui ne donne à l'éditeur que des nombres globaux, jamais une adresse ou un nom. La requête ne contient aucun identifiant.
-*Vérification :* laisser l'app ouverte une journée sans toucher au bouton : aucune requête vers la page des versions.
+**ANO-3. La recherche de mises à jour se fait au démarrage, une fois l'assistant terminé, et doit pouvoir être coupée** dans les Réglages. Un bouton permet aussi de la lancer. Rien ne s'installe sans l'accord de l'utilisateur. Les versions sont hébergées par un tiers, comme GitHub, qui ne donne à l'éditeur que des nombres globaux, jamais une adresse ou un nom. La requête ne contient aucun identifiant.
+*Vérification :* couper la recherche au démarrage, puis laisser l'app ouverte une journée sans toucher au bouton : aucune requête vers la page des versions.
 
 **ANO-4. Les emails envoyés ne doivent rien contenir qui mène à l'éditeur** : ni lien, ni image, ni pixel de suivi, ni nom de l'app. La désinscription va chez l'utilisateur (`ID-2`).
 *Vérification :* lire la source complète d'un email reçu.

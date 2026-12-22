@@ -44,6 +44,8 @@ pub struct Reglages {
     pub statuts: Libelles,
     /// « Je travaille à plusieurs » : fait apparaître « Assigné à » (TXT-1).
     pub a_plusieurs: bool,
+    /// Chercher une nouvelle version au démarrage (ANO-3). L'installation demande toujours un accord.
+    pub maj_auto: bool,
     pub assistant: Assistant,
 }
 
@@ -188,6 +190,7 @@ impl Default for Reglages {
             hebdo: Hebdo::default(),
             statuts: Libelles::default(),
             a_plusieurs: false,
+            maj_auto: true,
             assistant: Assistant::default(),
         }
     }
@@ -572,6 +575,21 @@ mod tests {
     }
 
     #[test]
+    fn ano3_un_ancien_fichier_cherche_les_mises_a_jour_et_un_refus_est_garde() {
+        let (_d, chemin) = dossier();
+        std::fs::write(&chemin, "{\"ville\": \"Lyon\"}").unwrap();
+        let magasin = Magasin::ouvrir(&chemin);
+        assert!(magasin.lire().maj_auto && magasin.avertissement().is_none());
+        magasin
+            .modifier(|r| {
+                r.maj_auto = false;
+                Ok(())
+            })
+            .unwrap();
+        assert!(!Magasin::ouvrir(&chemin).lire().maj_auto);
+    }
+
+    #[test]
     fn b58_b80_un_fichier_illisible_reprend_la_derniere_copie() {
         for contenu in ["", "{\"ville\": \"Lyon\",}", "[]", "{\"emails\": {\"port\": \"abc\"}}", "\u{0}"] {
             let (_d, chemin) = dossier();
@@ -657,7 +675,7 @@ mod tests {
         let champs =
             [&r.nom, &r.entreprise, &r.activite, &r.ville, &r.contact_osm, &r.emails.adresse, &r.notion.base_id];
         assert!(champs.iter().all(|c| c.is_empty()));
-        assert!(r.emails.mode_test && !r.hebdo.actif && !r.a_plusieurs);
+        assert!(r.emails.mode_test && !r.hebdo.actif && !r.a_plusieurs && r.maj_auto);
         assert_eq!(r.emails.max_par_jour, 40);
         r.verifier().unwrap();
     }

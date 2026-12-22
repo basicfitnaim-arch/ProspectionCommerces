@@ -1,6 +1,6 @@
 /** État partagé par les écrans : écran courant, état général, tâche en cours. */
 import { api, suivre } from "./api";
-import { echouer, essayer } from "./messages.svelte";
+import { confirmer, dire, echouer, essayer, messages } from "./messages.svelte";
 import type { EtatGeneral, GenreTache, MiseAJour, Tache } from "./types";
 
 export const ECRANS = ["recherche", "resultats", "tournee", "emails", "tableau", "notion", "reglages"] as const;
@@ -71,10 +71,25 @@ class Appli {
     await essayer(async () => { this.recevoir(await api.annulerTache()); });
   }
 
-  /** Demande faite par l'utilisateur, jamais seule (ANO-2). */
+  /** Demande de l'utilisateur, ou du démarrage si `maj_auto` est actif (ANO-3). */
   async chercherMiseAJour() {
     this.miseAJour = await api.chercherMiseAJour();
     return this.miseAJour;
+  }
+  /** Au démarrage. Une panne ne dit rien : l'utilisateur n'a rien demandé. */
+  async proposerMiseAJour() {
+    if (this.occupee) return;
+    const m = await this.chercherMiseAJour().catch(() => null);
+    // Une recherche a pu commencer entre-temps, ou une autre question attend déjà : Réglages montre la version trouvée.
+    if (!m?.disponible || this.occupee || messages.question) return;
+    const oui = await confirmer({
+      titre: "Installer la mise à jour ?",
+      texte: `La version ${m.disponible} est disponible. Vous avez la ${m.installee}. L’app se fermera, puis se relancera.`,
+      oui: "Installer la mise à jour", non: "Plus tard",
+    });
+    if (!oui) return;
+    dire("Téléchargement de la mise à jour. L’app se relancera.");
+    await this.installerMiseAJour();
   }
   async installerMiseAJour() {
     try { await api.installerMiseAJour(); } catch (e) { echouer(e); }

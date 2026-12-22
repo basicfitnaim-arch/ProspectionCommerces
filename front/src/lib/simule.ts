@@ -2,6 +2,7 @@
  * Version simulée de l'app, pour dessiner et essayer les écrans dans un navigateur. Développement seulement.
  *
  * L'état de départ se choisit dans l'adresse : `?etat=normal|vide|long|premier|erreur|encours`, et `&theme=clair|sombre`.
+ * `&maj` montre la mise à jour proposée au démarrage.
  * Tout est inventé (téléphones et adresses réservés à la fiction) et reste en mémoire : recharger la page efface tout.
  */
 import type * as T from "./types";
@@ -334,6 +335,8 @@ const reglages: T.Reglages = {
   services: { nominatim: "", tuiles: "", geofabrik: "" },
   hebdo: { actif: qui, jour: 0, heure: 7, minute: 0, zones: qui ? [CENTRE_VILLE, "Lyon, 7ᵉ arrondissement"] : [], dernier_passage: qui ? instant(-7, "07:02") : "" },
   statuts: { a_contacter: "À contacter", contacte: "Contacté", relance: "À relancer", interesse: "Intéressé", client: "Client", pas_interesse: "Pas intéressé", ne_pas_contacter: "Ne pas contacter" },
+  // Coupé, sauf avec `?maj` : la question du démarrage cacherait l'écran à regarder.
+  maj_auto: adresse.has("maj"),
   a_plusieurs: qui, assistant: { termine: etat !== "premier", etape: 0 },
 };
 const cles: Record<T.NomCle, T.EtatCle> = {

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { appli } from "../../lib/appli.svelte";
   import { typo } from "../../lib/format";
+  import { reglages } from "../../lib/reglages.svelte";
   import { preferences, type Theme } from "../../lib/preferences.svelte";
   import Segments from "../Segments.svelte";
   import Essai from "./Essai.svelte";
@@ -39,7 +40,9 @@
     <h3 class="group-title">Version</h3>
     <div class="group lens">
       <div class="row"><span class="row-label">Version installée</span><span class="row-value num">{appli.etat!.version}</span></div>
-      <Essai libelle="Mises à jour" aide="L’app ne cherche que si vous le demandez." bouton="Rechercher une mise à jour" essayer={chercher} />
+      <Interrupteur libelle="Chercher une mise à jour au démarrage" aide="L’app demande la dernière version à GitHub. Elle n’installe rien sans votre accord."
+        actif={reglages.vue!.reglages.maj_auto} changer={(v) => reglages.enregistrer({ maj_auto: v })} />
+      <Essai libelle="Chercher maintenant" bouton="Rechercher une mise à jour" essayer={chercher} />
       {#if m?.disponible}
         <div class="row">
           <span class="row-label">Version {m.disponible}<small class="nouveautes">{m.nouveautes ? typo(m.nouveautes) : ""}</small>

@@ -117,7 +117,7 @@ Vous manipulez des coordonnées de commerçants. Ne donnez pas votre dossier de 
 | API Claude (Anthropic), payante | Vous préparez des emails avec votre clé. Sans clé, l'app remplit votre modèle | Non |
 | Notion | Vous synchronisez | Non |
 | Google PageSpeed | Vous mesurez la vitesse d'un site, avec votre clé | Non |
-| GitHub | Vous cliquez sur « Rechercher une mise à jour », si votre version a une adresse de mise à jour | Non |
+| GitHub | L'app démarre (réglable), ou vous cliquez sur « Rechercher une mise à jour », si votre version a une adresse de mise à jour | Non |
 
 La clé Claude de l'app sert à rédiger des emails. Elle n'a aucun rapport avec Claude Code, qui sert à modifier l'app. Comment obtenir chaque clé : [guide, partie 4](docs/guide/GUIDE.md#4-obtenir-les-clés).
 
@@ -249,7 +249,7 @@ Commencez par vous envoyer un email à vous-même, en mode test. Pour Notion, es
 **Autres limites :**
 
 - Windows seulement. La version macOS est prévue dans le code, mais n'a jamais été construite ni essayée.
-- Pas de mise à jour automatique : aucune version n'est publiée en ligne. Une nouvelle version s'installe à la main.
+- La version 2.0.0 ne se met pas à jour : installez la 2.0.1 à la main. Les suivantes sont proposées au démarrage. Une version construite sans adresse de mise à jour ne les cherche pas.
 - L'app ne connaît que les commerces présents dans OpenStreetMap. Il en manque, et certains ont fermé.
 - L'analyse d'un site peut se tromper. Ouvrez le site avant d'appeler.
 - Outlook.com et Hotmail ne marchent pas pour l'envoi : Microsoft n'y accepte plus l'envoi par mot de passe.

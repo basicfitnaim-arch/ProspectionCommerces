@@ -3195,7 +3195,7 @@ dependencies = [
 
 [[package]]
 name = "prospection-app"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "prospection-core",
  "serde",
@@ -3212,7 +3212,7 @@ dependencies = [
 
 [[package]]
 name = "prospection-controle"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "flate2",
  "regex",
@@ -3222,7 +3222,7 @@ dependencies = [
 
 [[package]]
 name = "prospection-core"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "base64 0.22.1",
  "chrono",

@@ -216,7 +216,12 @@ pub(super) async fn qui_recoit_quoi(app: &Arc<App>, _: Rien) -> Res<Vec<Destinat
             "L'adresse du site",
             app.secrets.present(Cle::PageSpeed),
         ),
-        ligne("Page des versions (GitHub)", "Vous cherchez une mise à jour", "Rien de plus que votre demande", true),
+        ligne(
+            "Page des versions (GitHub)",
+            "L'app démarre, ou vous cherchez une mise à jour",
+            "Rien de plus que votre demande",
+            true,
+        ),
     ])
 }
 

@@ -1,7 +1,7 @@
 //! Adresses par défaut publiées par l'éditeur, dans un fichier signé (OSM-3).
 //!
-//! Le fichier est lu seulement quand l'utilisateur recherche une mise à jour. Une adresse choisie dans les Réglages
-//! reste prioritaire.
+//! Le fichier est lu seulement avec la recherche d'une mise à jour. Une adresse choisie dans les Réglages reste
+//! prioritaire.
 
 use std::time::Duration;
 

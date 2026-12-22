@@ -1,6 +1,6 @@
 # ProspectionCommerces
 
-App Windows qui cherche les commerces d'une ville, regarde leur site et aide à les contacter. Les données restent sur l'ordinateur.
+App Windows et Mac qui cherche les commerces d'une ville, regarde leur site et aide à les contacter. Les données restent sur l'ordinateur.
 
 Elle s'adresse à ceux qui vendent des sites web, ou un service lié, aux commerces de leur ville. Elle répond à une question : **qui appeler en premier, et que lui dire de vrai ?**
 
@@ -13,11 +13,25 @@ Elle s'adresse à ceux qui vendent des sites web, ou un service lié, aux commer
 
 ## Installer
 
+**Sur Windows**
+
 1. Téléchargez l'installeur dans [les versions publiées](../../releases/latest), puis lancez-le. Dans le zip reçu d'un ami, c'est **`Installer ProspectionCommerces 2.0.0.exe`**, à la racine du dossier. Sans lui, voir [Construire l'app](#construire-lapp).
 2. Windows peut afficher « Windows a protégé votre ordinateur ». L'app n'a pas de certificat payant. Cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ».
 3. L'app s'installe pour votre compte Windows, sans mot de passe d'administrateur.
 
-Il faut Windows 10 ou 11, et 1 Go libre pour la première région. Aucun compte ni aucune clé ne sont obligatoires.
+**Sur Mac**, à partir de la version 2.0.1
+
+1. Ouvrez le Terminal (Applications, Utilitaires), collez cette commande et validez :
+
+```
+curl -fsSL https://apps.pansiot.com/prospection/installer-mac.sh | bash
+```
+
+2. L'app est téléchargée, contrôlée, rangée dans Applications, puis ouverte.
+
+L'app n'est pas enregistrée chez Apple, ce qui est payant. Téléchargée avec le navigateur, macOS refuserait de l'ouvrir : passez par la commande.
+
+Il faut Windows 10 ou 11, ou macOS 14.2 ou plus (Mac Apple ou Intel), et 1 Go libre pour la première région. Aucun compte ni aucune clé ne sont obligatoires.
 
 Au premier lancement, un assistant pose six questions. Une seule est obligatoire : votre ville, avec un contact (email ou page web) pour OpenStreetMap, qui demande à pouvoir joindre ses utilisateurs.
 
@@ -97,8 +111,8 @@ Vous êtes responsable de vos envois et de vos appels. Les règles sont résumé
 
 ## Données et vie privée
 
-- Vos commerces, votre suivi et vos réglages sont dans `%APPDATA%\org.prospectioncommerces.app`. L'app y garde aussi 14 sauvegardes, une par jour d'utilisation.
-- Vos clés et mots de passe sont dans le Gestionnaire d'identification de Windows, jamais dans un fichier. L'app ne les affiche plus après la saisie.
+- Vos commerces, votre suivi et vos réglages sont dans `%APPDATA%\org.prospectioncommerces.app` sous Windows, dans `~/Library/Application Support/org.prospectioncommerces.app` sur Mac. L'app y garde aussi 14 sauvegardes, une par jour d'utilisation.
+- Vos clés et mots de passe sont dans le Gestionnaire d'identification de Windows ou le Trousseau du Mac, jamais dans un fichier. L'app ne les affiche plus après la saisie.
 - **Aucun pistage.** Pas de compte, pas de statistiques, pas de rapport envoyé. L'auteur de l'app ne reçoit rien et ne peut pas savoir qui l'utilise.
 - Réglages, « Données », « Qui reçoit quoi » : la liste des services contactés, quand, et ce qu'ils reçoivent.
 - « Tout effacer », au même endroit, supprime les données et les clés de l'ordinateur. C'est définitif. Ce qui est dans Notion ne change pas.
@@ -248,7 +262,7 @@ Commencez par vous envoyer un email à vous-même, en mode test. Pour Notion, es
 
 **Autres limites :**
 
-- Windows seulement. La version macOS est prévue dans le code, mais n'a jamais été construite ni essayée.
+- La version Mac est neuve : elle est construite et testée automatiquement par GitHub, mais personne ne l'a encore utilisée au quotidien.
 - La version 2.0.0 ne se met pas à jour : installez la 2.0.1 à la main. Les suivantes sont proposées au démarrage. Une version construite sans adresse de mise à jour ne les cherche pas.
 - L'app ne connaît que les commerces présents dans OpenStreetMap. Il en manque, et certains ont fermé.
 - L'analyse d'un site peut se tromper. Ouvrez le site avant d'appeler.

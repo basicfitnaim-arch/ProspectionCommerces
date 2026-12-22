@@ -1,0 +1,5 @@
+# Liste exacte des fichiers de l'app macOS. Un fichier de plus fait échouer la publication.
+ProspectionCommerces.app/Contents/Info.plist
+ProspectionCommerces.app/Contents/MacOS/ProspectionCommerces
+ProspectionCommerces.app/Contents/Resources/icon.icns
+ProspectionCommerces.app/Contents/_CodeSignature/CodeResources

@@ -46,6 +46,10 @@
     "shortDescription": "Trouver les commerces qui ont besoin d'un site.",
     "copyright": "Licence MIT",
     "publisher": "ProspectionCommerces",
+    "macOS": {
+      "minimumSystemVersion": "14.2",
+      "signingIdentity": "-"
+    },
     "windows": {
       "allowDowngrades": false,
       "nsis": {

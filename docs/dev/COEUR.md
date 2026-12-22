@@ -133,7 +133,7 @@ Cas particuliers :
 | `base/commerces.rs` | Lire et écrire un commerce | `Commerce`, `lire`, `exiger`, `choisir`, `enregistrer`, `changer_site` |
 | `base/filtres.rs` | Filtres et tri, partagés par la liste, la carte, l'export, la tournée, les emails et Notion | `Filtres`, `page`, `commerces`, `identifiants`, `points` |
 | `reglages.rs` | Réglages et leurs contrôles | `Reglages`, `Magasin::lire`, `Magasin::modifier` |
-| `secrets.rs` | Clés dans le trousseau Windows | `Cle`, `Secrets`, `Secret::reveler` |
+| `secrets.rs` | Clés dans le trousseau du système | `Cle`, `Secrets`, `Secret::reveler` |
 | `taches.rs` | Une tâche longue à la fois | `Gestionnaire::lancer`, `Tache`, `Genre` |
 | `reseau.rs` | Clients HTTP, DNS, politesse par hébergeur | `Reseau`, `Politesse::tour`, `cause` |
 | `erreur.rs` | L'erreur unique | `Erreur`, `Res` |
@@ -237,7 +237,7 @@ Le thème clair ou sombre n'est pas ici : il est dans le front, `front/src/lib/p
 
 ## 6. Secrets
 
-Les clés sont dans le Gestionnaire d'identification de Windows, jamais dans un fichier ni dans la base. Cinq clés, dans `secrets::Cle` : `Notion`, `Anthropic`, `Smtp`, `Overpass`, `PageSpeed`.
+Les clés sont dans le Gestionnaire d'identification de Windows ou le Trousseau du Mac, jamais dans un fichier ni dans la base. Cinq clés, dans `secrets::Cle` : `Notion`, `Anthropic`, `Smtp`, `Overpass`, `PageSpeed`.
 
 - `app.secrets.lire(Cle::Notion)` rend `Option<Secret>`. `present(cle)` suffit pour savoir si elle existe.
 - `Secret` ne s'affiche pas : son `Debug` est masqué. `reveler()` ne s'appelle qu'au moment de parler au service.

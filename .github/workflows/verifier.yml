@@ -44,3 +44,26 @@ jobs:
           fi
         env:
           IDENTIFIANTS_EQUIPE: ${{ secrets.IDENTIFIANTS_EQUIPE }}
+
+  # Ce que Windows ne voit pas : le menu, le trousseau et les certificats de macOS.
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --component clippy
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: front
+      - run: npm run build
+        working-directory: front
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: verifier-mac-${{ hashFiles('Cargo.lock') }}
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace

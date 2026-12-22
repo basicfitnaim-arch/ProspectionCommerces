@@ -1,4 +1,4 @@
-//! `controle paquet <dossier>` ou `controle depot`.
+//! `controle paquet <dossier>`, `controle paquet-mac <dossier>` ou `controle depot`.
 //!
 //! La liste des identifiants de l'équipe vient de la variable `IDENTIFIANTS_EQUIPE`, sinon du fichier
 //! `identifiants-equipe.txt`, qui n'est jamais dans le dépôt.
@@ -9,6 +9,7 @@ use std::process::{Command, ExitCode};
 use prospection_controle::{Controle, Identifiants};
 
 const AUTORISES: &str = include_str!("../fichiers-autorises.txt");
+const AUTORISES_MAC: &str = include_str!("../fichiers-autorises-mac.txt");
 
 fn identifiants() -> Result<Identifiants, String> {
     let texte = std::env::var("IDENTIFIANTS_EQUIPE").ok().filter(|t| !t.trim().is_empty());
@@ -32,13 +33,14 @@ fn travailler() -> Result<bool, String> {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
     let lecture = |e: std::io::Error| format!("lecture impossible : {e}");
     let refus = match arguments.iter().map(String::as_str).collect::<Vec<_>>()[..] {
-        ["paquet", dossier] => {
+        [genre @ ("paquet" | "paquet-mac"), dossier] => {
+            let liste = if genre == "paquet" { AUTORISES } else { AUTORISES_MAC };
             let autorises: Vec<&str> =
-                AUTORISES.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')).collect();
+                liste.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')).collect();
             Controle::du_paquet(identifiants()?).paquet(Path::new(dossier), &autorises).map_err(lecture)?
         }
         ["depot"] => Controle::du_depot(identifiants()?).depot(Path::new("."), &fichiers_de_git()?).map_err(lecture)?,
-        _ => return Err("usage : controle paquet <dossier> | controle depot".into()),
+        _ => return Err("usage : controle paquet <dossier> | controle paquet-mac <dossier> | controle depot".into()),
     };
     for r in &refus {
         eprintln!("REFUSÉ  {r}");

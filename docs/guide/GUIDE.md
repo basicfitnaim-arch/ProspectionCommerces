@@ -8,7 +8,9 @@ L'app cherche les commerces d'une ville ou d'un quartier, regarde leur site et v
 2. Lancez-le. Il s'installe pour votre compte Windows, sans mot de passe d'administrateur.
 3. Windows peut afficher « Windows a protégé votre ordinateur », car l'installateur n'est pas signé par un certificat payant. Cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ».
 
-Il faut Windows 10 ou 11. Prévoyez 1 Go libre pour la première région.
+**Sur Mac**, ouvrez le Terminal, collez `curl -fsSL https://apps.pansiot.com/prospection/installer-mac.sh | bash` et validez. L'app s'installe, puis s'ouvre. Pour l'enlever, utilisez « Tout effacer » dans les Réglages, puis mettez l'app à la corbeille.
+
+Il faut Windows 10 ou 11, ou macOS 14.2 ou plus. Prévoyez 1 Go libre pour la première région.
 
 ## 2. Premier lancement
 
@@ -42,7 +44,7 @@ Pour ceux qu'on ne peut pas appeler, le bouton « Tournée terrain » de l'écra
 
 ## 4. Obtenir les clés
 
-Aucune n'est obligatoire. Elles se collent dans l'écran **Réglages**. Elles sont rangées dans le Gestionnaire d'identification de Windows et ne sont plus jamais affichées.
+Aucune n'est obligatoire. Elles se collent dans l'écran **Réglages**. Elles sont rangées dans le Gestionnaire d'identification de Windows ou le Trousseau du Mac, et ne sont plus jamais affichées. Après une mise à jour, le Mac peut demander le mot de passe de votre session pour les relire : choisissez « Toujours autoriser ».
 
 ### Email
 

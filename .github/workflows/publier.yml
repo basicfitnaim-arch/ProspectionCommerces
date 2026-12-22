@@ -1,4 +1,5 @@
-# À chaque étiquette « v2.0.1 » : construit l'installateur, le contrôle, puis publie la version.
+# À chaque étiquette « v2.0.1 » : construit les versions Windows et macOS, les contrôle, puis publie les deux ensemble.
+# Si l'une échoue, rien n'est publié.
 #
 # Secrets à créer dans le dépôt : IDENTIFIANTS_EQUIPE, TAURI_SIGNING_PRIVATE_KEY, TAURI_SIGNING_PRIVATE_KEY_PASSWORD.
 name: Publier
@@ -7,7 +8,7 @@ on:
     tags: ["v*"]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   windows:
@@ -55,19 +56,24 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
 
-      - name: Publier
-        shell: pwsh
-        run: outils/publier.ps1
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          if-no-files-found: error
+          path: |
+            target/release/bundle/nsis/*-setup.exe
+            target/release/bundle/nsis/*-setup.exe.sig
+            publication/services.json
+            publication/services.json.sig
 
-  # Prêt mais désactivé : il faut un compte développeur Apple pour signer et notarier.
+  # Une seule app pour les Mac Apple et Intel. Signée sur place (« ad hoc », dans tauri.conf.json), pas par Apple : il
+  # faudrait un compte développeur payant. Voir docs/dev/CONSTRUIRE.md, partie 9.
   macos:
-    if: false
     runs-on: macos-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       PROSPECTION_DEPOT: ${{ github.repository }}
+      IDENTIFIANTS_EQUIPE: ${{ secrets.IDENTIFIANTS_EQUIPE }}
     steps:
       - uses: actions/checkout@v7
       - run: rustup toolchain install stable --profile minimal --target aarch64-apple-darwin --target x86_64-apple-darwin
@@ -80,18 +86,35 @@ jobs:
       - run: npm run build
         working-directory: front
       - run: cargo test --workspace
-      - name: Construire, signer et notarier
+      - name: Construire et signer
         working-directory: crates/app
-        run: npx --yes @tauri-apps/cli@2.13.1 build --target universal-apple-darwin --bundles app,dmg
+        run: npx --yes @tauri-apps/cli@2.13.1 build --target universal-apple-darwin --bundles app
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
-          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      - name: Contrôler l'app déballée
+        run: bash outils/verifier-paquet-mac.sh target/universal-apple-darwin/release/bundle/macos/*.app.tar.gz
       - uses: actions/upload-artifact@v7
         with:
           name: macos
-          path: target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          if-no-files-found: error
+          path: |
+            target/universal-apple-darwin/release/bundle/macos/*.app.tar.gz
+            target/universal-apple-darwin/release/bundle/macos/*.app.tar.gz.sig
+
+  publier:
+    needs: [windows, macos]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          path: paquets
+      - name: Publier
+        shell: pwsh
+        run: outils/publier.ps1 paquets
+        env:
+          GH_TOKEN: ${{ github.token }}

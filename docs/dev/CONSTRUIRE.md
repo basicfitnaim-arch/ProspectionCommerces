@@ -112,7 +112,7 @@ Ce script compile l'app d'essai et la parcourt seul. Il ouvre une fenêtre à l'
 Deux signatures différentes :
 
 - **Celle des mises à jour**, propre à Tauri. L'app installée refuse toute mise à jour qui n'est pas signée avec la clé privée de l'auteur. `tauri.conf.json` contient la clé publique (`plugins.updater.pubkey`), et `createUpdaterArtifacts` à `true` demande de signer.
-- **Celle de Windows**, un certificat payant. Le projet n'en a pas. Windows affiche donc « Windows a protégé votre ordinateur » à l'installation : Informations complémentaires, puis Exécuter quand même.
+- **Celle du système**, un certificat payant. Pour le Mac, voir la partie 9. Le projet n'en a pas. Windows affiche donc « Windows a protégé votre ordinateur » à l'installation : Informations complémentaires, puis Exécuter quand même.
 
 Essais faits avec la CLI 2.13.1 du projet :
 
@@ -148,7 +148,7 @@ Changer l'identifiant d'une app déjà utilisée la fait s'ouvrir vide. Les donn
 
 ### Ce qu'il faut changer
 
-1. **Le nom** : `productName`, `publisher` et `title` dans `crates/app/tauri.conf.json`, `[[bin]] name` dans `crates/app/Cargo.toml`, l'exe dans `crates/controle/fichiers-autorises.txt`, `NOM_APP` dans `crates/core/src/lib.rs`. Les autres endroits et les tests concernés : [RECETTES.md](RECETTES.md), partie 12.
+1. **Le nom** : `productName`, `publisher` et `title` dans `crates/app/tauri.conf.json`, `[[bin]] name` dans `crates/app/Cargo.toml`, l'exe dans `crates/controle/fichiers-autorises.txt` et `fichiers-autorises-mac.txt`, le nom affiché dans `crates/app/nsis/` et `crates/app/src/mac.rs`, `NOM_APP` dans `crates/core/src/lib.rs`. Les autres endroits et les tests concernés : [RECETTES.md](RECETTES.md), partie 12.
 2. **L'identifiant** : `identifier` dans `tauri.conf.json`, par exemple `fr.monnom.prospection`. Choisis-le une fois pour toutes.
 3. **La version** : `version` sous `[workspace.package]`, dans `Cargo.toml`. C'est le seul endroit. L'installeur refuse de remplacer une version par une plus ancienne : augmente-la à chaque diffusion. Au-delà de `2.0.x`, les tests qui citent `ProspectionCommerces/2.0` sont à corriger.
 4. **La clé des mises à jour** : crée la tienne.
@@ -229,12 +229,12 @@ Une fausse clé dans un test doit porter une marque, comme `FAUX` ou `factice`. 
 
 | Fichier | Quand | Ce qu'il fait |
 |---|---|---|
-| `.github/workflows/verifier.yml` | Chaque envoi et chaque demande de fusion | Interface, style, clippy, tests. Sur un envoi, aussi le contrôle des secrets |
-| `.github/workflows/publier.yml` | Étiquette `v*` | Tests, contrôle, installeur signé, essai d'installation, puis version publiée avec `latest.json` |
+| `.github/workflows/verifier.yml` | Chaque envoi et chaque demande de fusion | Interface, style, clippy, tests, sous Windows et macOS. Sur un envoi, aussi le contrôle des secrets |
+| `.github/workflows/publier.yml` | Étiquette `v*` | Tests, contrôle, installeur Windows et app Mac signés, essai d'installation, puis version publiée avec `latest.json`. Si un des deux systèmes échoue, rien n'est publié |
 
 - Sans le secret `IDENTIFIANTS_EQUIPE`, `verifier.yml` saute le contrôle des secrets et l'écrit dans son résumé. `publier.yml`, lui, échoue : crée le secret avant de publier.
 - Une copie faite avec « Fork » a ses workflows arrêtés. L'utilisateur les active dans l'onglet Actions.
-- La tâche macOS est écrite mais arrêtée (`if: false`) : il faut un compte développeur Apple.
+- Attends que « Vérifier » soit vert sous Windows et macOS avant de pousser l'étiquette.
 
 ## 8. Dépannage
 
@@ -257,3 +257,30 @@ Une fausse clé dans un test doit porter une marque, comme `FAUX` ou `factice`. 
 | L'image d'une page externe marche dans le navigateur, pas dans l'app | La CSP de `tauri.conf.json` la bloque. C'est voulu : passer par Rust |
 | Disque plein | Efface `target/debug/` avant de faire l'installeur, qui ne s'en sert pas. `cargo clean` efface tout `target/`. Ce qui est effacé se recompile ensuite |
 | Avertissement SmartScreen à l'installation | Normal sans certificat Windows (partie 4) |
+| Mac : « l'app est endommagée » ou « Apple n'a pas pu vérifier » | Elle vient du navigateur, donc en quarantaine. Passer par la commande d'installation (partie 9) |
+
+## 9. Installateur Windows et version Mac
+
+### L'installateur Windows
+
+| Fichier de `crates/app/nsis/` | Rôle |
+|---|---|
+| `installateur.nsi` | Le gabarit de Tauri 2.13.1. Un seul changement, marqué `PROSPECTION` : les pages |
+| `pages.nsh` | Nos écrans : accueil, avancement, fin, et les mêmes pour la désinstallation. Textes, couleurs, tailles |
+| `francais.nsh` | Les messages d'erreur, corrigés à partir de ceux de Tauri |
+| `fond-*.png`, `bouton-*.png` | Le décor, pour un écran à 100, 125, 150 et 200 %. Dessiné par `node outils/dessiner-installateur.mjs` |
+
+- **Quand Tauri change de version**, reprends son gabarit (adresse en tête d'`installateur.nsi`) et remets notre bloc. Sinon l'installateur garde l'ancien.
+- La mise à jour depuis l'app lance l'installateur avec `/P /UPDATE` : seul l'avancement s'affiche. Une nouvelle page doit s'effacer si `$PassiveMode` vaut 1, sinon la mise à jour attend un clic.
+- `/S`, `/D=` et `_?=` servent à `outils/verifier-paquet.ps1`.
+- Dans une macro NSIS, un paramètre masque la couleur du même nom, sans tenir compte des majuscules : pas de paramètre `texte` ni `fond`.
+- Pour voir le résultat sans tout recompiler : `tauri.js bundle --bundles nsis --no-sign`, une fois l'exe construit.
+
+### La version Mac
+
+- Se construit seulement sur un Mac, donc sur les machines de GitHub : `build --target universal-apple-darwin --bundles app`. Une seule app pour Apple et Intel.
+- **Pas de compte développeur Apple.** `signingIdentity: "-"` signe sur place, ce que les Mac Apple exigent. macOS bloque quand même une telle app si elle vient du navigateur. L'installation passe donc par `curl`, qui ne met pas en quarantaine. Le script est fabriqué par le serveur d'apps.pansiot.com, pas dans ce dépôt.
+- Avec un compte, mets l'identité dans `signingIdentity`, ajoute les secrets `APPLE_*` à la tâche `macos`, et `dmg` à `--bundles`.
+- La signature change à chaque version : macOS peut redemander l'accès au trousseau après une mise à jour.
+- `crates/app/src/mac.rs` : les menus. « Quitter » y prévient l'interface, comme la croix. Quitter depuis le Dock ne le fait pas : un champ en cours de saisie n'est pas enregistré.
+- macOS 14.2 au moins : l'interface demande Safari 17.2 (`front/vite.config.ts`).

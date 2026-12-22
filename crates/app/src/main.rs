@@ -12,6 +12,8 @@ use tauri::{Emitter, Manager, RunEvent, WindowEvent};
 use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
 
 mod coquille;
+#[cfg(target_os = "macos")]
+mod mac;
 mod maj;
 
 fn main() {
@@ -19,7 +21,10 @@ fn main() {
     let mut contexte = tauri::generate_context!();
     #[cfg(feature = "essais")]
     placer(contexte.config_mut());
-    let app = tauri::Builder::default()
+    let fabrique = tauri::Builder::default();
+    #[cfg(target_os = "macos")]
+    let fabrique = fabrique.menu(mac::menu).on_menu_event(mac::choisir);
+    let app = fabrique
         // Une seconde ouverture montre la fenêtre déjà ouverte.
         .plugin(tauri_plugin_single_instance::init(|app, _, _| coquille::montrer(app)))
         .plugin(tauri_plugin_dialog::init())

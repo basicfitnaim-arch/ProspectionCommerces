@@ -1,6 +1,6 @@
 # ProspectionCommerces : consignes pour Claude
 
-App Windows (Tauri 2, Rust, Svelte 5) qui trouve les commerces d'une ville, regarde leur site web et dit lesquels contacter en premier. Tout est en français : code, commentaires, textes, documents. Garde cette langue.
+App Windows et macOS (Tauri 2, Rust, Svelte 5) qui trouve les commerces d'une ville, regarde leur site web et dit lesquels contacter en premier. Tout est en français : code, commentaires, textes, documents. Garde cette langue.
 
 La personne qui te parle n'est sans doute pas développeuse. Elle a reçu ce dossier, elle veut ajouter ou changer des choses, et elle ne lira pas le code. C'est toi qui vérifies.
 
@@ -44,7 +44,7 @@ Le code fait foi sur les documents. `docs/spec/`, `docs/audit/` et `tests/audit/
 | `crates/core/src/base/` | SQLite, migrations `schema_*.sql`, filtres |
 | `crates/core/src/{osm,analyse,emails,notion}/` | Recherche des commerces, jugement des sites, emails, Notion |
 | `crates/core/tests/` | Tests d'ensemble, avec des serveurs simulés |
-| `crates/app/` | Fenêtre Tauri. Seulement ce qui a besoin de Windows |
+| `crates/app/` | Fenêtre Tauri. Seulement ce qui a besoin du système. `nsis/` : l'installateur Windows |
 | `crates/controle/` | Cherche des secrets avant une publication |
 | `front/src/` | Interface : `ecrans/`, `composants/`, `lib/`, `styles/` |
 | `front/src/lib/simule.ts` | Fausse app en mémoire, pour travailler dans un navigateur |
@@ -110,7 +110,7 @@ Si une demande en contredit une, dis-le en une phrase simple, explique le risque
 
 **Vie privée**
 
-7. Les clés vont dans le trousseau Windows (`secrets.rs`), nulle part ailleurs : ni code, ni réglages, ni journal, ni `localStorage`, ni adresse. L'interface sait si une clé existe, jamais sa valeur.
+7. Les clés vont dans le trousseau du système (`secrets.rs`), nulle part ailleurs : ni code, ni réglages, ni journal, ni `localStorage`, ni adresse. L'interface sait si une clé existe, jamais sa valeur.
 8. Aucun pistage : pas de statistiques, pas d'identifiant, pas de rapport d'erreur envoyé. L'auteur ne peut pas savoir qui utilise l'app, et c'est voulu.
 9. L'interface n'appelle jamais internet. Tout passe par Rust et `app.reseau`. Une nouvelle adresse se déclare dans `crates/core/tests/adresses.rs` **et** dans `qui_recoit_quoi` (`commandes/entretien.rs`), que l'utilisateur lit. Aucun test ne rattrape l'oubli du second.
 10. Pas de nom, d'email, de ville ou de clé réels dans le code, les valeurs de départ ou les tests.
